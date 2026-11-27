@@ -1,0 +1,104 @@
+/*
+ * 디자인 토큰.
+ * html[data-theme="light|dark"]로 전환한다. 시스템 설정은 따르지 않는다.
+ *
+ * WCAG AA 대비 조정 기록 (라이트, 원래 값 → 바뀐 값):
+ *   --muted        #607070 → #5A6A6A  (surface-2 위 4.48 → 4.90)
+ *   --accent       #007A7A → #007373  (surface-2 위 4.47 → 4.91, 흰 글자 5.68)
+ *   --accent-hover #008B8B → #005F5F  (흰 글자 4.15 → 7.49. hover 때 더 진해지게)
+ *   --correct      #3A8F2A → #2E7A20  (흰 배경 4.08 → 5.36)
+ *   --wrong        #D4512A → #B5421E  (흰 배경 4.19 → 5.58)
+ * #008B8B는 --brand-cyan으로 남겨서 파형·그래프 같은 텍스트가 아닌 요소에만 쓴다.
+ * --line, --line-strong은 장식용 구분선이다. 조작해야 하는 테두리(그래프 축 등)에는 --control-line을 쓴다(3:1 이상).
+ */
+
+:root {
+  --brand-cyan: #008b8b;
+  --brand-red: #c8102e; /* 로고 마크 전용. 다른 곳에는 쓰지 않는다. */
+
+  --font-sans: 'Noto Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic',
+    sans-serif;
+
+  --header-h: 64px;
+  --max-w: 1200px;
+  --gutter: 16px;
+  --tap: 44px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-2: #f4f8f8;
+  --surface: #f7fafa;
+  --surface-2: #e8f0f0;
+  --line: #d5e2e2;
+  --line-strong: #a9c1c1;
+  --control-line: #768c8c; /* bg 3.6 · surface 3.4 · surface-2 3.1:1 (비텍스트 UI 기준 3:1) */
+  --text: #121a1c;
+  --text-2: #33403f;
+  --muted: #5a6a6a;
+  --accent: #007373;
+  --accent-hover: #005f5f;
+  --accent-ink: #006b6b;
+  --accent-soft: rgba(0, 139, 139, 0.12);
+  --on-accent: #ffffff;
+  --correct: #2e7a20;
+  --correct-soft: rgba(46, 122, 32, 0.12);
+  --wrong: #b5421e;
+  --wrong-soft: rgba(181, 66, 30, 0.12);
+  --overlay: rgba(18, 26, 28, 0.45);
+
+  /* 히어로 파형 */
+  --wave-a: #008b8b;
+  --wave-b: #33a9a9;
+  --wave-c: #7cc7c7;
+  --wave-opacity: 1;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e1416;
+  --bg-2: #121a1c;
+  --surface: #172022;
+  --surface-2: #1f2a2c;
+  --line: #2a3638;
+  --line-strong: #415253;
+  --control-line: #6a7e7f; /* bg 4.3 · surface 3.9:1 */
+  --text: #eef5f5;
+  --text-2: #c3d1d1;
+  --muted: #849494;
+  --accent: #2bb8b8;
+  --accent-hover: #45caca;
+  --accent-ink: #5fd3d3;
+  --accent-soft: rgba(43, 184, 184, 0.16);
+  --on-accent: #0e1416;
+  --correct: #7bcb5e;
+  --correct-soft: rgba(123, 203, 94, 0.14);
+  --wrong: #f08458;
+  --wrong-soft: rgba(240, 132, 88, 0.14);
+  --overlay: rgba(0, 0, 0, 0.6);
+
+  --wave-a: #45caca;
+  --wave-b: #5fd3d3;
+  --wave-c: #9ae4e4;
+  --wave-opacity: 1;
+}

@@ -1,0 +1,32 @@
+.wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(140px, 22vw, 260px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: var(--wave-opacity);
+}
+
+.stopa {
+  stop-color: var(--wave-a);
+}
+
+.stopb {
+  stop-color: var(--wave-b);
+}
+
+.stopc {
+  stop-color: var(--wave-c);
+}
+
+.axis {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}

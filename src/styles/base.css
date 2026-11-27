@@ -1,0 +1,180 @@
+/* 규칙: 둥근 모서리 전면 금지. 직선 · 사각 · 삼각 · 사선 컷 형태만 사용 (unluxiddream.com과 같은 규칙) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 키보드 포커스: 두꺼운 링을 분명하게. 마우스 클릭 때는 표시하지 않는다. */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* 바뀌는 숫자(Hz, dB, 점수, 팬 값)는 폭을 고정한다 */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 언어별 글꼴: 같은 한자라도 한국, 일본, 중국 자형이 다르므로 언어에 맞는 Noto Sans를 앞에 둔다.
+   Google Fonts는 글자 범위별로 나눠 내려주므로, 실제로 화면에 쓰인 글자만 내려받는다. */
+html:lang(ja) {
+  --font-sans: 'Noto Sans JP', 'Noto Sans KR', system-ui, -apple-system, 'Hiragino Sans', sans-serif;
+}
+
+html:lang(zh) {
+  --font-sans: 'Noto Sans SC', 'Noto Sans KR', system-ui, -apple-system, 'PingFang SC', sans-serif;
+}
+
+/* 줄바꿈: 한국어용 keep-all(단어 단위)은 띄어쓰기가 없는 일본어, 중국어에서
+   문장 전체를 한 덩어리로 만들어 넘치게 하므로 해제한다 */
+:lang(ja),
+:lang(zh) {
+  word-break: normal;
+  line-break: strict;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 체크박스: 브라우저 기본(둥근 모서리) 대신 사각 박스 + 직선 체크 */
+input[type='checkbox'] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--control-line);
+  background: var(--bg);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+
+input[type='checkbox']::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  background: var(--on-accent);
+  clip-path: polygon(14% 44%, 0 59%, 40% 100%, 100% 23%, 86% 9%, 40% 70%);
+  transform: scale(0);
+  transition: transform 0.12s;
+}
+
+input[type='checkbox']:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+input[type='checkbox']:checked::before {
+  transform: scale(1);
+}
+
+input[type='checkbox']:hover {
+  border-color: var(--accent);
+}

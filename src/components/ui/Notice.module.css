@@ -1,0 +1,39 @@
+.notice {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.caution {
+  border-left-color: var(--wrong);
+}
+
+.icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--accent);
+}
+
+.caution .icon {
+  color: var(--wrong);
+}
+
+/* 경고 문구 자체를 경고색으로 (라이트 5.4:1 / 다크 6.4:1, AA 통과) */
+.danger {
+  border-color: var(--wrong);
+  border-left-width: 3px;
+  background: var(--surface);
+  color: var(--wrong);
+  font-weight: 500;
+}
+
+.body {
+  min-width: 0;
+}

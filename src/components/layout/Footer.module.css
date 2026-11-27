@@ -1,0 +1,122 @@
+/* 공식 사이트(unluxiddream.com) 푸터와 같은 배치 */
+.footer {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-5);
+  padding-block: 40px;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mark {
+  flex: none;
+  width: 38px;
+  height: 38px;
+}
+
+.name {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.alias {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.social {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 0 -10px;
+  padding: 0;
+  list-style: none;
+}
+
+/* 보이는 아이콘은 22px, 터치 영역은 44px */
+.social a {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  color: var(--text-2);
+  transition:
+    color 0.2s,
+    transform 0.2s;
+}
+
+.social svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+@media (hover: hover) {
+  .social a:hover {
+    color: var(--accent-ink);
+    transform: translateY(-2px);
+  }
+}
+
+.social a:focus-visible {
+  color: var(--accent-ink);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin-left: auto;
+  text-align: right;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.meta a {
+  color: var(--text-2);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.meta a:hover {
+  color: var(--accent-ink);
+}
+
+/* SNS 아이콘 줄(터치 영역 44px)과 같은 높이로 만들어 세로 가운데를 맞춘다 */
+.copy {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+/* 좁은 화면: 오른쪽 묶음을 아래로 내리고 왼쪽 정렬 */
+@media (max-width: 560px) {
+  .meta {
+    align-items: flex-start;
+    margin-left: 0;
+    text-align: left;
+  }
+}

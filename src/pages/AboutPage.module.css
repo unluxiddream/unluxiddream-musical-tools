@@ -1,0 +1,224 @@
+.page {
+  display: grid;
+  gap: var(--space-7);
+  padding-block: var(--space-7) var(--space-8);
+}
+
+/* 다른 페이지와 왼쪽 시작선은 맞추고, 읽기 좋은 폭으로 제한 */
+.page > * {
+  max-width: 860px;
+}
+
+/* ── 머리: 큰 굵은 문장 + 소개 ── */
+.head {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 120px;
+  height: 3px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+.headline {
+  font-size: clamp(2.25rem, 1.3rem + 4vw, 3.75rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-1);
+  color: var(--text-2);
+  font-size: var(--fs-lg);
+  line-height: 1.75;
+}
+
+/* ── 섹션 ── */
+.section {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-xl);
+}
+
+/* 제목 앞 사선 막대 */
+.h2::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 22px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 6px));
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--text-2);
+}
+
+.prose strong,
+.intro strong,
+.note strong,
+.linkDesc strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ── 알아두면 좋은 것 ── */
+.notes {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.note {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  color: var(--text-2);
+}
+
+.h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  font-size: var(--fs-lg);
+  color: var(--text);
+}
+
+/* 귀 보호: 제목을 경고색(빨강)으로 */
+.danger {
+  border-left-color: var(--wrong);
+}
+
+.danger .h3 {
+  color: var(--wrong);
+}
+
+/* ── 제작 ── */
+.maker {
+  display: grid;
+  gap: 2px;
+}
+
+.makerName {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.makerName b {
+  color: var(--accent-ink);
+}
+
+.makerRoles {
+  color: var(--text-2);
+}
+
+/* ── 링크 줄 ── */
+.links {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 64px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.linkText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.linkLabel {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+
+.linkDesc {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.linkArrow {
+  flex: none;
+  color: var(--muted);
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+  .link:hover .linkLabel,
+  .link:hover .linkArrow {
+    color: var(--accent-ink);
+  }
+  .link:hover .linkArrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-7) var(--space-5);
+}
+
+.credit {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 700px) {
+  .twoCol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .intro {
+    font-size: var(--fs-md);
+  }
+  .note {
+    padding: var(--space-4);
+  }
+}

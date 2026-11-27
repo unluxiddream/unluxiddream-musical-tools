@@ -1,0 +1,27 @@
+/* 정답/오답 라벨: 사각형 + 왼쪽 굵은 띠. 색과 함께 ✓/✗ 아이콘·글자를 항상 표시 */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 12px 2px 8px;
+  border: 1px solid currentColor;
+  border-left-width: 4px;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.lg {
+  font-size: var(--fs-lg);
+  padding: 4px 16px 4px 10px;
+}
+
+.correct {
+  color: var(--correct);
+  background: var(--correct-soft);
+}
+
+.wrong {
+  color: var(--wrong);
+  background: var(--wrong-soft);
+}

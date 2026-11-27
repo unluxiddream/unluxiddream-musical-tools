@@ -1,0 +1,63 @@
+.wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 92px;
+  height: var(--tap);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  --fill: 50%;
+}
+
+/* 트랙: 2px 직선 / 손잡이: 세로로 긴 사각형 */
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--line-strong) var(--fill));
+}
+
+.range::-moz-range-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--accent) var(--fill), var(--line-strong) var(--fill));
+}
+
+.range[data-muted]::-webkit-slider-runnable-track {
+  background: var(--line-strong);
+}
+
+.range[data-muted]::-moz-range-track {
+  background: var(--line-strong);
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 8px;
+  height: 18px;
+  margin-top: -8px;
+  border: 0;
+  background: var(--accent);
+}
+
+.range::-moz-range-thumb {
+  width: 8px;
+  height: 18px;
+  border: 0;
+  background: var(--accent);
+}
+
+.range:focus-visible {
+  outline-offset: 0;
+}
+
+.value {
+  min-width: 4.5ch;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  text-align: right;
+}

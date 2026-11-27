@@ -1,75 +1,180 @@
-# React + TypeScript + Vite
+# unluxidTOOLS
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**음악 제작자를 위한 청감 훈련 + 실무 도구 웹앱** · [tools.unluxiddream.com](https://tools.unluxiddream.com)
 
-Currently, two official plugins are available:
+작곡가 UnluXidDream이 직접 기획·디자인·개발했습니다. 설치나 가입 없이 브라우저에서 바로 쓰는 도구이고,
+서버 없이 동작하며 분석·광고·추적 스크립트를 넣지 않았습니다.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| 지금 쓸 수 있는 것 | 설명 |
+|---|---|
+| 사인파 주파수 찾기 | 2초 동안 들린 사인파의 주파수를 20Hz~20kHz 로그 그래프에서 고릅니다. 오차를 cent와 Hz로 보여 줍니다. |
+| 패닝 위치 찾기 | 핑크노이즈가 L100~R100 중 어디에 놓였는지 맞힙니다. 음량으로 위치를 짐작하지 못하게 매 문제 음량을 조금씩 바꿉니다. |
 
-## React Compiler
+절대음감, 음색, EQ 대역, 음량 차이 훈련과 지판·운지·음역 레퍼런스, BPM 계산기, 라우드니스 미터 등은 차례로 추가할 예정입니다.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 무엇을, 어떻게 만들었나
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 1. 음악가의 문제를 코드로 정의하기
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+이 프로젝트에서 가장 많이 고민한 부분은 "귀로 듣는 감각을 어떻게 공정하게 채점할 것인가"였습니다.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **주파수는 로그로 다룹니다.** 사람은 100→200Hz와 5000→10000Hz를 같은 간격(한 옥타브)으로 듣습니다.
+  그래서 답 입력 그래프도 로그 눈금이고, 문제를 낼 때도 옥타브마다 같은 확률이 되게 뽑습니다
+  (선형으로 뽑으면 문제가 대부분 고음역에서 나옵니다). 정답 인정 범위도 Hz가 아니라 옥타브로 정합니다.
+- **패닝에는 사람의 지각 특성을 반영했습니다.** 사람의 귀는 가운데보다 가장자리에서 위치 차이를 덜 예민하게 느낍니다.
+  그래서 정답이 L70/R70보다 바깥이면 인정 범위를 1.25배로 넓혔고, 메뉴(☰)에서 끌 수 있습니다.
+- **요령으로 맞히지 못하게 했습니다.** 패닝 문제마다 전체 음량을 ±1.5dB 안에서 무작위로 바꿉니다.
+  "왼쪽이 더 크게 들리니 왼쪽"이 아니라 정말 위치를 듣게 하려는 장치입니다.
+- **안전을 먼저 생각했습니다.** 처음 소리를 낼 때 볼륨, 헤드폰, 아이폰 무음 스위치를 안내하고,
+  출력은 −18dBFS를 기준으로 합니다. 마지막 단에는 리미터를 두어 갑자기 큰 소리가 나지 않게 막습니다.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 2. 오디오 엔진 (Web Audio API 직접 사용)
+
+외부 오디오 라이브러리 없이 브라우저 내장 Web Audio API로 신호 흐름을 직접 짰습니다.
 
 ```
+소스(사인파 / 핑크노이즈)
+  → 보이스 gain   15ms 페이드 인·아웃 (클릭 노이즈 제거)
+  → StereoPanner  (패닝 훈련만)
+  → 툴별 gain
+  → 마스터 gain   설정의 볼륨 (dB 곡선)
+  → 리미터        DynamicsCompressor, 안전장치
+  → 스피커
+```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+- **iOS 자동재생 정책 대응**: 오디오 엔진은 사용자가 처음 버튼을 누르는 순간에만 만들고 깨웁니다.
+  iOS 17 이상에서는 무음 스위치를 켜 둬도 소리가 나도록 재생 세션도 지정합니다.
+- **핑크노이즈를 코드로 생성**: 음원 파일 없이 화이트 노이즈를 필터에 통과시켜 −3dB/oct 기울기의 핑크노이즈를 만들고,
+  RMS −18dBFS로 정규화합니다.
+- **볼륨 슬라이더는 dB에 선형**: 사람은 음량을 로그로 느끼므로, 슬라이더를 이득값이 아니라 dB에 비례하게 움직여야 손에 자연스럽습니다.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 3. "한 줄 추가하면 새 툴" 구조
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+사이트에 보이는 툴 목록은 전부 [`src/tools/registry.ts`](src/tools/registry.ts) 파일 하나에서 나옵니다.
+
+```ts
+{ id: 'frequency', category: 'train', status: 'ready', icon: 'sine',
+  Component: lazy(() => import('./train/frequency/FrequencyTool')) },
+{ id: 'bpm-ms', category: 'tools', status: 'soon', icon: 'tempo' },   // "준비 중" 카드
+```
+
+- 첫 화면 카드, 분류별 목록 페이지, 라우팅(`/train/:id`, `/tools/:id`)이 모두 이 목록을 따라 자동으로 만들어집니다.
+- 툴마다 코드를 **따로 내려받도록** 나눠서(code splitting), 첫 화면에는 툴 코드가 포함되지 않습니다.
+  툴을 아무리 많이 추가해도 첫 화면 로딩은 가벼운 상태로 유지됩니다.
+
+### 4. 공통 퀴즈 엔진
+
+훈련 툴은 모두 같은 틀을 씁니다. 새 훈련 툴을 만들 때는 다음 세 가지만 작성하면 됩니다.
+
+1. **문제 생성 함수**: 난이도를 받아 문제 하나를 만든다
+2. **채점 함수**: 문제와 답을 받아 정답 여부와 오차를 돌려준다
+3. **답 입력 화면**: 그래프, 바, 버튼 등
+
+난이도 5단계, 10문제 세트, 진행도, 점수, 연속 정답, 결과 요약(정답률·평균 오차), 난이도별 최고·최근 기록 저장,
+단축키(Space 다시 듣기 / Enter 다음 문제)는 틀이 모두 처리합니다. 주파수 그래프와 패닝 바도 같은 입력 부품을 공유하고,
+마우스(올리면 값 표시, 클릭하면 제출), 터치(누른 채 움직여 확인, 떼면 제출), 키보드(화살표 이동, Enter 제출)를 모두 지원합니다.
+
+### 5. 디자인 시스템
+
+- **디자인 토큰**: 색, 간격, 모서리, 글자 크기를 모두 CSS 변수로 정의하고([`tokens.css`](src/styles/tokens.css)),
+  `html[data-theme]` 값 하나로 라이트/다크를 전환합니다. 기본은 라이트이고, 사용자의 선택은 기억합니다.
+  다크 모드로 들어왔을 때 첫 화면이 흰색으로 번쩍이지 않도록 렌더링 전에 테마를 적용합니다.
+- **직선적인 조형**: 둥근 모서리를 전면 금지하고(전역 CSS 규칙으로 강제), 직선 · 사각 · 삼각 · 사선 컷만 씁니다.
+  주 버튼의 우상단 사선 컷, 활성 탭 위의 작은 삼각형, 끝이 사선인 제목 밑줄, 제비꼬리 모양 태그, 다이아몬드 모양 답 표시 등
+  공식 사이트(unluxiddream.com)와 같은 조형 언어를 공유합니다.
+- **메인 색**: DarkCyan(#008B8B) 기반의 청록 계열입니다. 장식은 첫 화면의 파형(여러 겹의 사인파가 천천히 흐르는 SVG 애니메이션)에만 쓰고,
+  툴 화면은 조용하고 정보 위주로 만들었습니다.
+- **접근성 기준(WCAG AA)을 계산으로 확인했습니다.** 모든 글자·배경 조합의 대비를 계산해서, 기준(본문 4.5:1)에 못 미치는 색은
+  조정했습니다(조정 내역은 `tokens.css` 상단에 기록). 그 밖에 정답/오답은 색만이 아니라 ✓/✗ 아이콘과 글자로 함께 표시하고,
+  키보드 포커스를 분명하게 보여 주며, 모든 버튼의 터치 영역은 44px 이상이고, 움직임을 줄이는 설정(reduced motion)을 존중합니다.
+- **반응형**: 360px 폭 휴대폰부터 데스크톱까지 가로 스크롤 없이 동작합니다.
+- **파비콘**: 원본은 `public/favicon.svg` 하나이고, 브라우저와 기기별로 필요한 파일
+  (`favicon.ico`, iOS 홈 화면용 `apple-touch-icon.png`, Android용 `icon-192/512.png`와 매니페스트)을 그것으로 그려 만들었습니다.
+
+### 6. 품질 관리
+
+- **자동 테스트(Vitest, 53개)**: 로그 좌표 ↔ 주파수 변환, 옥타브와 cent 오차, 정답 경계값, 출제 분포(로그 균등성),
+  패닝 채점과 가장자리 보정, 볼륨 곡선, 기록 비교와 저장, 브라우저 언어 감지, 언어별 주소 변환을 검증합니다.
+- **타입 검사(TypeScript)와 린트(ESLint)** 를 모두 통과한 상태를 유지합니다.
+- **실제 브라우저 확인**: 헤드리스 Chrome으로 모바일(360px, 터치)과 데스크톱(1280px), 라이트/다크 조합마다
+  세트 하나를 처음부터 끝까지 풀어 보고, 네 언어 모두 320px~1280px 폭에서 가로 넘침과 콘솔 오류가 없는지 확인했습니다.
+
+### 7. 4개 언어 지원 (한국어, English, 日本語, 简体中文)
+
+- **언어별 주소**: `/ko/`, `/en/`, `/ja/`, `/zh/`로 주소를 나눠, 검색엔진이 언어마다 페이지를 따로 색인합니다.
+  상단바의 언어 드롭다운으로 바꾸면 같은 페이지의 다른 언어 주소로 이동합니다.
+- **첫 방문 언어**: 브라우저 언어가 한국어면 한국어, 일본어면 일본어, 중국어면 중국어, 그 외는 영어로 시작합니다.
+  메뉴에서 직접 고른 언어는 기억해 두고 다음 방문에 우선합니다.
+- **문구 사전**: 화면 문구는 언어별 파일 하나씩([`src/i18n/`](src/i18n/))에 모았고, 모든 언어 파일이 같은 구조를 따르는지
+  타입 검사가 확인합니다. 외부 번역 위젯이나 번역 라이브러리 없이 직접 만들었습니다.
+- **언어별 글꼴과 줄바꿈**: 같은 한자라도 나라마다 자형이 달라서 언어에 맞는 Noto Sans(KR, JP, SC)를 씁니다.
+  일본어, 중국어에서는 한국어용 단어 단위 줄바꿈을 끕니다.
+
+### 8. 개인정보와 가벼움
+
+- 백엔드가 없습니다. 설정과 기록은 사용자 브라우저의 localStorage에만 저장되고 어디로도 전송되지 않습니다.
+  저장소가 막힌 환경(사파리 비공개 모드 등)에서도 앱이 멈추지 않도록 모든 저장 작업에 예외 처리를 했습니다.
+- 분석 도구, 광고, 외부 추적 스크립트가 없습니다. 외부에서 불러오는 것은 Google Fonts(Noto Sans KR, JP, SC)뿐입니다.
+
+---
+
+## 기술 스택
+
+| 영역 | 사용 기술 |
+|---|---|
+| 앱 | React 19, TypeScript, Vite, React Router |
+| 스타일 | 일반 CSS + CSS 변수(디자인 토큰) + CSS Modules (UI 라이브러리 없음) |
+| 오디오 | Web Audio API (직접 구현) |
+| 테스트 | Vitest |
+| 배포 | GitHub Actions → GitHub Pages (커스텀 도메인) |
+
+## 배포 방식
+
+`main` 브랜치에 push하면 GitHub Actions가 빌드한 결과물을 GitHub Pages(tools.unluxiddream.com)에 자동으로 올립니다.
+서버가 없는 정적 호스팅이라 두 가지를 처리합니다.
+
+- **언어별 HTML 파일 생성**: 빌드 마지막 단계([`scripts/prerender.mjs`](scripts/prerender.mjs))에서 페이지마다
+  `dist/{언어}/{경로}/index.html`을 만들고, 각 파일에 그 언어의 제목, 설명, 다른 언어 주소(hreflang)를 미리 적습니다.
+  파일이 없는 주소는 GitHub Pages가 404 상태로 응답해 검색엔진이 색인하지 않기 때문입니다. `sitemap.xml`도 함께 만듭니다.
+- **나머지 주소**: 빌드 결과의 `index.html`을 `404.html`로 복사해 두어([`deploy.yml`](.github/workflows/deploy.yml)),
+  어떤 주소로 들어와도 앱이 뜨게 합니다.
+
+## 폴더 구조
 
 ```
+src/
+  tools/registry.ts     ★ 툴 목록 (여기에 한 줄 추가)
+  tools/train/<툴>/     툴별 화면 + logic.ts(계산) + logic.test.ts(테스트)
+  quiz/                 공통 퀴즈 엔진 (진행, 기록, 결과, 단축키, 답 입력 부품)
+  audio/                오디오 엔진, 소리 소스, 첫 재생 안전 안내
+  components/           헤더, ☰ 메뉴(모든 설정), 파형 히어로, 카드, 버튼 등 공통 UI
+  pages/                첫 화면, 목록, 툴 화면, 소개
+  i18n/                 언어별 문구 사전(ko, en, ja, zh), 언어 감지, 언어별 주소 규칙
+  styles/               디자인 토큰, 기본 스타일
+  lib/                  설정 저장, localStorage 래퍼, 테마, 외부 링크
+scripts/prerender.mjs   빌드 후 언어별 HTML 파일과 sitemap.xml 생성
+```
+
+## 개발 명령어
+
+```bash
+npm install
+npm run dev        # 개발 서버
+npm test           # 테스트
+npm run lint       # 린트
+npm run typecheck  # 타입 검사
+npm run build      # 배포용 빌드 (dist/)
+```
+
+### 새 툴 추가하기
+
+1. `src/tools/registry.ts`에 항목을 한 줄 추가합니다 (`status: 'soon'`이면 카드만 보입니다).
+2. `src/i18n/`의 각 언어 파일(ko, en, ja, zh)의 `tools`에 이름과 설명을 넣습니다. 빠진 언어가 있으면 타입 검사가 알려 줍니다.
+3. 훈련 툴이라면 `QuizDefinition`(문제 생성, 채점, 답 입력)을 만들어 `QuizShell`에 넘기고,
+   status를 `'ready'`로 바꾼 뒤 `Component: lazy(() => import(...))`로 연결합니다.
+
+---
+
+© UnluXidDream · 이 사이트의 코드, 디자인, 기획은 UnluXidDream이 직접 만들었습니다.

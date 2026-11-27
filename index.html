@@ -1,10 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>unluxiddream-musical-tools</title>
+    <!-- 파비콘: 브라우저, 기기별로 쓰는 파일이 다르다 (원본은 favicon.svg, 나머지는 그것을 그려 만든 것)
+         ico: 구형 브라우저, /favicon.ico를 직접 찾는 프로그램 / svg: 최신 브라우저(Safari는 26부터)
+         apple-touch-icon: iOS 홈 화면(180px, 투명 없음) / manifest: Android 홈 화면, 앱 설치 -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>unluxidTOOLS | 음악 제작자를 위한 청감 훈련, 실무 도구</title>
+    <meta
+      name="description"
+      content="작곡가 UnluXidDream이 만든 음악 제작자용 청감 훈련과 실무 도구 모음. 주파수 찾기, 패닝 위치 찾기 등."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <!-- 첫 화면이 그려지기 전에 저장된 테마와 주소의 언어를 적용한다 (다크 모드 깜빡임, 글꼴 깜빡임 방지).
+         테마 저장값이 없으면 항상 라이트. -->
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem('unluxid:settings') || '{}')
+        if (s && s.theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark')
+      } catch (e) {}
+      var l = location.pathname.split('/')[1]
+      var map = { ko: 'ko', en: 'en', ja: 'ja', zh: 'zh-Hans' }
+      if (map[l]) document.documentElement.setAttribute('lang', map[l])
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div id="root"></div>

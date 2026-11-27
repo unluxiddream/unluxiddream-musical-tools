@@ -1,0 +1,384 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-6) var(--space-8);
+}
+
+/* 페이지 머리: 아래 구분선 + 끝이 사선인 굵은 막대 */
+.head {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 120px;
+  height: 3px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+.head > * {
+  max-width: 760px;
+}
+
+.title {
+  font-size: var(--fs-2xl);
+}
+
+.intro {
+  color: var(--text-2);
+}
+
+.notices {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 860px;
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  background: var(--bg);
+  min-width: 0;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.diff {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.info {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.idle {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.setup {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.startRow {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.records {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+}
+
+.recordsTitle {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+}
+
+.recordList {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.recordList > div {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  gap: var(--space-3);
+}
+
+.recordList dt {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  padding-top: 1px;
+}
+
+.recordList dd {
+  margin: 0;
+}
+
+.recentList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* ── 진행 중 ── */
+.session {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+}
+
+.progressWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.statusText {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.progress {
+  flex: 1;
+  height: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s var(--ease);
+}
+
+.stats {
+  display: flex;
+  gap: var(--space-5);
+  margin: 0;
+}
+
+.stats > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.stats dt {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.stats dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  min-width: 1.5ch;
+}
+
+.playRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.prompt {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.answer {
+  min-width: 0;
+}
+
+.feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  min-height: 32px;
+}
+
+.feedbackDetail {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+/* ── 결과 ── */
+.summary {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.summaryTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-xl);
+}
+
+/* 제목 앞 사선 막대 */
+.summaryTitle::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 22px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 6px));
+}
+
+.summaryLevel {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.newBest {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+
+.summaryStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.summaryStats > div {
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  min-width: 0;
+}
+
+.summaryStats dt {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.summaryStats dd {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.sub {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dots li {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid currentColor;
+}
+
+.dotOk {
+  color: var(--correct);
+  background: var(--correct-soft);
+}
+
+.dotNo {
+  color: var(--wrong);
+  background: var(--wrong-soft);
+}
+
+/* 단축키 안내: 한 줄에 하나씩 (문구의 \n을 줄바꿈으로) */
+.shortcuts {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  white-space: pre-line;
+  line-height: 1.7;
+}
+
+@media (max-width: 560px) {
+  .diff {
+    width: 100%;
+  }
+  .panel {
+    padding: var(--space-4);
+    margin-inline: calc(var(--gutter) * -1 + 8px);
+  }
+  .summaryStats {
+    grid-template-columns: 1fr;
+  }
+  .summaryStats > div {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+  }
+  .shortcuts {
+    display: none;
+  }
+}
+
+@media (hover: none) {
+  .shortcuts {
+    display: none;
+  }
+}

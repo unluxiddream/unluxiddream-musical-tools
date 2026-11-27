@@ -1,0 +1,47 @@
+.toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+/* 터치 영역 44px */
+.toggle::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+.toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.frame {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.on {
+  fill: var(--accent);
+}
+
+.off {
+  fill: transparent;
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}

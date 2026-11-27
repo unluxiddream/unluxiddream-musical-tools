@@ -1,0 +1,196 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+/* 하단 헤어라인: 가운데가 진하고 양 끝이 사라지는 선 */
+.header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-soft) 20%, var(--accent-soft) 80%, transparent);
+  pointer-events: none;
+}
+
+/* 키보드로 포커스했을 때만 보이는 '본문으로 건너뛰기' */
+.skip {
+  position: fixed;
+  left: 8px;
+  top: 8px;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+  z-index: 60;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.skip:focus-visible {
+  clip-path: none;
+  opacity: 1;
+  pointer-events: auto;
+  color: var(--on-accent);
+}
+
+.bar {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-4);
+  height: var(--header-h);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  text-decoration: none;
+  flex: none;
+}
+
+.logo:hover {
+  color: var(--text);
+}
+
+.wordmark {
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.03em;
+}
+
+
+/* ── 탭: 하단 3px 막대 + 활성 탭 상단의 작은 삼각형 ── */
+.tabs {
+  display: flex;
+  align-items: stretch;
+  margin-left: var(--space-3);
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-4);
+  color: var(--text-2);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.tab::after {
+  content: '';
+  position: absolute;
+  left: var(--space-4);
+  right: var(--space-4);
+  bottom: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s var(--ease);
+}
+
+.tab::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  margin-left: -5px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.tab.active {
+  color: var(--text);
+}
+
+.tab.active::after {
+  transform: scaleX(1);
+}
+
+.tab.active::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--text);
+  }
+  .tab:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* ── 볼륨 (테마 버튼 바로 왼쪽) ── */
+.volume {
+  display: flex;
+  align-items: center;
+  margin-right: var(--space-1);
+}
+
+/* ── 오른쪽 컨트롤 ── */
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.theme,
+.lang {
+  display: inline-flex;
+}
+
+/* ☰ 버튼 + 메뉴 패널 (패널은 이 요소 기준으로 오른쪽 정렬해 펼쳐진다) */
+.menuWrap {
+  position: relative;
+  display: inline-flex;
+}
+
+/* ── 반응형: 좁아질수록 상단바의 빠른 조작을 숨긴다 (메뉴 안에서 같은 조작 가능) ── */
+@media (max-width: 719px) {
+  .volume {
+    display: none;
+  }
+}
+
+@media (max-width: 559px) {
+  .theme,
+  .lang {
+    display: none;
+  }
+}
+
+/* 좁은 화면: 로고, 탭 간격을 줄여 한 줄에 맞춘다 (영어 'Train' 기준으로 검증) */
+@media (max-width: 479px) {
+  .bar {
+    gap: var(--space-2);
+  }
+  .wordmark {
+    font-size: 1rem;
+  }
+  .tabs {
+    margin-left: 0;
+  }
+  .tab {
+    padding: 0 8px;
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+  }
+  .tab::after {
+    left: 8px;
+    right: 8px;
+  }
+}

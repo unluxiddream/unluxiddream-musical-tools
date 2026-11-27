@@ -1,0 +1,111 @@
+/* 버튼: 모서리 둥글림 없음. primary는 우상단 사선 컷, 나머지는 선(라인) 버튼 */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 var(--space-5);
+  border: 1px solid transparent;
+  background: transparent;
+  font-weight: 700;
+  font-size: var(--fs-md);
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.lg {
+  min-height: 52px;
+  padding: 0 28px;
+  font-size: var(--fs-lg);
+}
+
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+
+/* clip-path가 포커스 링을 잘라내므로 키보드 포커스 때는 컷을 푼다 */
+.primary:focus-visible {
+  clip-path: none;
+}
+
+.secondary {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.ghost {
+  color: var(--text-2);
+  padding: 0 var(--space-3);
+}
+
+/* 상단바 등의 사각 컨트롤: 보이는 크기 36px, 터치 영역은 44px */
+.ctrl {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-color: var(--line-strong);
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+
+.ctrl::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
+.ctrl[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (hover: hover) {
+  .primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+  .secondary:hover:not(:disabled),
+  .ctrl:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .ghost:hover:not(:disabled) {
+    color: var(--accent-ink);
+  }
+}
+
+.primary:active:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.secondary:active:not(:disabled),
+.ctrl:active:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+}
+
+.iconOnly {
+  padding: 0;
+  width: var(--tap);
+}
+
+.ctrl.iconOnly {
+  width: 36px;
+}
