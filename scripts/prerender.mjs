@@ -36,6 +36,18 @@ const PAGES = [
     desc: (s, lang) => `${s.tools[t.id].desc}${lang === 'ja' || lang === 'zh' ? '。' : '. '}${s.meta.description}`,
     sitemap: true,
   })),
+  // 툴 안의 하위 주소 (메트로놈의 폴리리듬, 변박 등). 새로고침해도 200으로 응답되게 파일을 만든다.
+  // 아직 준비 중인 화면(ready: false)은 색인하지 않는다 (noindex, sitemap 제외, canonical은 툴 첫 화면)
+  ...TOOLS.filter((t) => t.status === 'ready' && t.subpaths).flatMap((t) =>
+    t.subpaths.map((sub) => ({
+      path: `/${t.category}/${t.id}/${sub.id}`,
+      canonical: sub.ready ? undefined : `/${t.category}/${t.id}`,
+      title: (s) => s.tools[t.id].name,
+      desc: (s, lang) => `${s.tools[t.id].desc}${lang === 'ja' || lang === 'zh' ? '。' : '. '}${s.meta.description}`,
+      sitemap: sub.ready,
+      noindex: !sub.ready,
+    })),
+  ),
 ]
 
 const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -78,7 +90,8 @@ for (const lang of LANGS) {
     const title = pageTitle(s.meta.siteName, s.home.eyebrow, page.title(s))
     const desc = page.desc(s, lang)
     const head = [
-      `<link rel="canonical" href="${url(lang, page.path)}" />`,
+      `<link rel="canonical" href="${url(lang, page.canonical ?? page.path)}" />`,
+      ...(page.noindex ? ['<meta name="robots" content="noindex" />'] : []),
       ...alternates(page.path),
       `<meta property="og:type" content="website" />`,
       `<meta property="og:title" content="${esc(title)}" />`,

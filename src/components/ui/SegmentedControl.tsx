@@ -1,9 +1,14 @@
-import { useRef, type KeyboardEvent } from 'react'
+import { useRef, type KeyboardEvent, type ReactNode } from 'react'
 import s from './SegmentedControl.module.css'
 
 interface Option<T extends string | number> {
   value: T
-  label: string
+  /** 글자 또는 아이콘(SVG). 아이콘이면 ariaLabel을 함께 준다 */
+  label: ReactNode
+  ariaLabel?: string
+  /** 이 선택지만 비활성화 (title로 이유를 보여 준다) */
+  disabled?: boolean
+  title?: string
 }
 
 interface Props<T extends string | number> {
@@ -26,13 +31,21 @@ export function SegmentedControl<T extends string | number>({
 }: Props<T>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([])
 
+  // 화살표 이동은 비활성 선택지를 건너뛴다
+  const step = (from: number, dir: 1 | -1) => {
+    for (let k = 1; k <= options.length; k++) {
+      const j = (from + dir * k + options.length * k) % options.length
+      if (!options[j].disabled) return j
+    }
+    return -1
+  }
   const onKey = (e: KeyboardEvent, i: number) => {
     let next = -1
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % options.length
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + options.length) % options.length
-    if (e.key === 'Home') next = 0
-    if (e.key === 'End') next = options.length - 1
-    if (next >= 0) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = step(i, 1)
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = step(i, -1)
+    if (e.key === 'Home') next = step(options.length - 1, 1)
+    if (e.key === 'End') next = step(0, -1)
+    if (next >= 0 && next !== i) {
       e.preventDefault()
       onChange(options[next].value)
       refs.current[next]?.focus()
@@ -59,8 +72,10 @@ export function SegmentedControl<T extends string | number>({
               type="button"
               role="radio"
               aria-checked={checked}
+              aria-label={o.ariaLabel}
+              title={o.title}
               tabIndex={checked ? 0 : -1}
-              disabled={disabled}
+              disabled={disabled || o.disabled}
               className={s.item}
               onClick={() => onChange(o.value)}
               onKeyDown={(e) => onKey(e, i)}

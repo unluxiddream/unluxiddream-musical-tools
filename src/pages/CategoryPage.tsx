@@ -1,7 +1,7 @@
-import { ToolGrid } from '../components/ToolCard'
+import { ToolBrowser } from '../components/ToolBrowser'
 import { useStrings } from '../i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
-import { toolsIn, type ToolCategory } from '../tools/registry'
+import type { ToolCategory } from '../tools/registry'
 import s from './Page.module.css'
 
 export default function CategoryPage({ category }: { category: ToolCategory }) {
@@ -12,7 +12,7 @@ export default function CategoryPage({ category }: { category: ToolCategory }) {
       <header className={s.head}>
         <h1 className={s.title}>{t.title}</h1>
       </header>
-      <ToolGrid tools={toolsIn(category)} />
+      <ToolBrowser category={category} />
     </div>
   )
 }

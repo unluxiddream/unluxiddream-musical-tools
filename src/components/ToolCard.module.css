@@ -70,9 +70,15 @@
   outline-offset: 2px;
 }
 
+/* 준비 중: 누를 수 없는 카드. 줄무늬는 --line과 --bg-2를 반씩 섞은 옅은 색으로,
+ * 줄무늬 위의 설명 글자도 대비 4.5:1 이상을 유지한다 (라이트, 다크 모두 계산으로 확인) */
 .disabled {
   background:
-    repeating-linear-gradient(135deg, transparent 0 14px, var(--line) 14px 15px),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 14px,
+      color-mix(in srgb, var(--line) 50%, var(--bg-2)) 14px 15px
+    ),
     var(--bg-2);
 }
 

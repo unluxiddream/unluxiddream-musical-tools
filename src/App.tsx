@@ -23,10 +23,10 @@ export default function App() {
         <Route path=":lang" element={<LangRoot />}>
           <Route element={<Layout />}>
             <Route index element={<HomePage />} />
-            <Route path="train" element={<CategoryPage category="train" />} />
-            <Route path="train/:toolId" element={<ToolPage category="train" />} />
-            <Route path="tools" element={<CategoryPage category="tools" />} />
-            <Route path="tools/:toolId" element={<ToolPage category="tools" />} />
+            <Route path="train" element={<CategoryPage key="train" category="train" />} />
+            <Route path="train/:toolId/*" element={<ToolPage category="train" />} />
+            <Route path="tools" element={<CategoryPage key="tools" category="tools" />} />
+            <Route path="tools/:toolId/*" element={<ToolPage category="tools" />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

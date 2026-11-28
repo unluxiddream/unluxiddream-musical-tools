@@ -4,7 +4,7 @@ import { WaveHero } from '../components/WaveHero'
 import { Icon } from '../components/ui/Icon'
 import { useLangPath, useStrings } from '../i18n'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
-import { toolsIn } from '../tools/registry'
+import { featuredIn } from '../tools/registry'
 import s from './HomePage.module.css'
 
 export default function HomePage() {
@@ -47,7 +47,7 @@ export default function HomePage() {
               {t.more} <Icon name="arrowRight" size={16} />
             </Link>
           </div>
-          <ToolGrid tools={toolsIn('train')} />
+          <ToolGrid tools={featuredIn('train')} />
         </section>
 
         <section aria-labelledby="home-tools" className={s.section}>
@@ -57,7 +57,7 @@ export default function HomePage() {
               {t.more} <Icon name="arrowRight" size={16} />
             </Link>
           </div>
-          <ToolGrid tools={toolsIn('tools')} />
+          <ToolGrid tools={featuredIn('tools')} />
         </section>
       </div>
     </>

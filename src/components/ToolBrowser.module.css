@@ -1,0 +1,200 @@
+/* 훈련/도구 탭의 툴 목록: 검색창, 그룹 이동 버튼, 그룹별 목록 (기존 토큰만 사용) */
+.browser {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* ── 검색창: 사각 입력칸 + 왼쪽 청록 막대 ── */
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 560px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 48px 0 44px;
+  border: 1px solid var(--control-line);
+  border-left: 3px solid var(--accent);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-md);
+}
+
+.input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* 브라우저 기본 지우기 버튼 대신 아래 .clear 사용 */
+.input::-webkit-search-cancel-button,
+.input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+
+.clear {
+  position: absolute;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.clear:hover {
+  color: var(--accent-ink);
+}
+
+/* ── 그룹 이동 버튼 ── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+
+.chip svg {
+  flex: none;
+  color: var(--accent-ink);
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+/* 모바일: 칩 줄만 가로 스크롤 (페이지는 넘치지 않음). 양옆 여백까지 스크롤되게 컨테이너 밖으로 넓힌다 */
+@media (max-width: 559px) {
+  .nav {
+    margin-inline: calc(var(--gutter) * -1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+  .chips {
+    flex-wrap: nowrap;
+    width: max-content;
+    padding-inline: var(--gutter);
+  }
+  /* 터치 영역 44px */
+  .chip {
+    min-height: var(--tap);
+  }
+}
+
+/* ── 섹션 ── */
+.sections {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  /* 고정 상단바에 제목이 가려지지 않게 */
+  scroll-margin-top: calc(var(--header-h) + var(--space-4));
+}
+
+/* 그룹 제목: 사각 아이콘 칸 + 제목 + 아래 구분선 */
+.groupHeading,
+.heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-xl);
+  letter-spacing: -0.02em;
+}
+
+.groupHeading:focus {
+  outline: none;
+}
+
+.groupHeading:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.groupIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-left: 3px solid var(--accent);
+}
+
+/* 검색 결과의 탭 제목: 앞의 사선 막대 */
+.heading::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 0.9em;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 5px));
+}
+
+/* 결과 없음 */
+.empty {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-6);
+  border: 1px dashed var(--line-strong);
+  color: var(--text-2);
+}
+
+.emptyTitle {
+  color: var(--text);
+  font-weight: 700;
+}
