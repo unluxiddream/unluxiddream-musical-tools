@@ -26,7 +26,6 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* 제목 앞 사선 막대 */
 .title::before {
   content: '';
   flex: none;

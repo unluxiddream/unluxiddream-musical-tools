@@ -23,7 +23,6 @@ import s from '../MetronomeTool.module.css'
 import { NoteGlyph } from './NoteGlyph'
 import { MeterFields, Section } from './Panels'
 
-/** 블록 요약: "7/8 (2+2+3) × 2" */
 function BlockSummary({ block, ref_ }: { block: Block; ref_: NoteValue }) {
   const t = useStrings().metronome.sequence
   return (
@@ -51,14 +50,9 @@ interface ListProps {
   onDuplicate: (id: string) => void
   onRemove: (id: string) => void
   onRepeat: (v: boolean) => void
-  /** 재생 중인 블록과 블록 안 마디 (정지 중이면 null) */
   current: { block: number; bar: number } | null
 }
 
-/**
- * 블록 목록. 손잡이를 끌어 순서를 바꾸고(마우스, 터치), ↑↓ 버튼으로도 옮길 수 있다(키보드, 화면 낭독기).
- * 재생 중인 블록은 강조하고 블록 안 진행 막대(마디 단위)를 보여 준다.
- */
 export function BlockList({ settings, selectedId, onSelect, onBlocks, onAdd, onDuplicate, onRemove, onRepeat, current }: ListProps) {
   const t = useStrings().metronome.sequence
   const { blocks } = settings
@@ -74,7 +68,6 @@ export function BlockList({ settings, selectedId, onSelect, onBlocks, onAdd, onD
     if (!dragId || !listRef.current) return
     const items = [...listRef.current.querySelectorAll<HTMLElement>(':scope > li')]
     const from = blocks.findIndex((b) => b.id === dragId)
-    // 포인터가 이웃 블록의 가운데를 넘으면 그 자리로
     let to = from
     items.forEach((el, i) => {
       const r = el.getBoundingClientRect()
@@ -165,19 +158,15 @@ export function BlockList({ settings, selectedId, onSelect, onBlocks, onAdd, onD
   )
 }
 
-// ── 블록 편집 ─────────────────────────────────────
-
 interface EditorProps {
   block: Block
   index: number
   unit: ClickUnit
   ref_: NoteValue
-  /** 블록 템포를 처음 켤 때의 값 (지금 전체 템포) */
   globalQuarterBpm: number
   onChange: (patch: Partial<Omit<Block, 'id'>>) => void
 }
 
-/** 블록 하나 편집: 박자, 마디 수, 강세 그룹, 블록 템포 */
 export function BlockEditor({ block, index, unit, ref_, globalQuarterBpm, onChange }: EditorProps) {
   const strings = useStrings()
   const t = strings.metronome.sequence
@@ -345,8 +334,6 @@ export function BlockEditor({ block, index, unit, ref_, globalQuarterBpm, onChan
   )
 }
 
-// ── 텍스트 빠른 입력 ─────────────────────────────
-
 function errorText(t: ReturnType<typeof useStrings>['metronome']['sequence'], e: ParseError): string {
   switch (e.kind) {
     case 'empty':
@@ -370,10 +357,6 @@ interface TextProps {
   onUndo: () => void
 }
 
-/**
- * 텍스트로 입력: "4/4*2, 7/8(2+2+3), 5/4(3+2)@90". 적용하면 시퀀스를 통째로 바꾸고, 바로 되돌릴 수 있다.
- * 블록 목록이 바뀌면 부모가 key를 바꿔 이 칸을 새 텍스트로 다시 채운다.
- */
 export function SequenceText({ blocks, ref_, onApply, canUndo, onUndo }: TextProps) {
   const t = useStrings().metronome.sequence
   const [text, setText] = useState(() => serializeSequence(blocks, ref_))
@@ -435,8 +418,6 @@ export function SequenceText({ blocks, ref_, onApply, canUndo, onUndo }: TextPro
     </Section>
   )
 }
-
-// ── 소리와 세분 (시퀀스 전체) ───────────────────────
 
 interface SoundSubProps {
   settings: SequenceSettings

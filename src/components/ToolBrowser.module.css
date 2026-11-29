@@ -1,11 +1,9 @@
-/* 훈련/도구 탭의 툴 목록: 검색창, 그룹 이동 버튼, 그룹별 목록 (기존 토큰만 사용) */
 .browser {
   display: grid;
   gap: var(--space-5);
   min-width: 0;
 }
 
-/* ── 검색창: 사각 입력칸 + 왼쪽 청록 막대 ── */
 .search {
   position: relative;
   display: flex;
@@ -37,7 +35,6 @@
   opacity: 1;
 }
 
-/* 브라우저 기본 지우기 버튼 대신 아래 .clear 사용 */
 .input::-webkit-search-cancel-button,
 .input::-webkit-search-decoration {
   -webkit-appearance: none;
@@ -67,7 +64,6 @@
   color: var(--accent-ink);
 }
 
-/* ── 그룹 이동 버튼 ── */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -107,7 +103,6 @@
   }
 }
 
-/* 모바일: 칩 줄만 가로 스크롤 (페이지는 넘치지 않음). 양옆 여백까지 스크롤되게 컨테이너 밖으로 넓힌다 */
 @media (max-width: 559px) {
   .nav {
     margin-inline: calc(var(--gutter) * -1);
@@ -123,13 +118,11 @@
     width: max-content;
     padding-inline: var(--gutter);
   }
-  /* 터치 영역 44px */
   .chip {
     min-height: var(--tap);
   }
 }
 
-/* ── 섹션 ── */
 .sections {
   display: grid;
   gap: var(--space-7);
@@ -139,11 +132,9 @@
   display: grid;
   gap: var(--space-4);
   min-width: 0;
-  /* 고정 상단바에 제목이 가려지지 않게 */
   scroll-margin-top: calc(var(--header-h) + var(--space-4));
 }
 
-/* 그룹 제목: 사각 아이콘 칸 + 제목 + 아래 구분선 */
 .groupHeading,
 .heading {
   display: flex;
@@ -175,7 +166,6 @@
   border-left: 3px solid var(--accent);
 }
 
-/* 검색 결과의 탭 제목: 앞의 사선 막대 */
 .heading::before {
   content: '';
   flex: none;
@@ -185,7 +175,6 @@
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 5px));
 }
 
-/* 결과 없음 */
 .empty {
   display: grid;
   gap: var(--space-1);

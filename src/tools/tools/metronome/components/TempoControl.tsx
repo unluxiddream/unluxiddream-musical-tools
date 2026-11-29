@@ -6,14 +6,12 @@ import s from '../MetronomeTool.module.css'
 import { NoteGlyph } from './NoteGlyph'
 
 interface Props {
-  /** 화면 템포 숫자 */
   shown: number
   ref_: NoteValue
   onTempo: (display: number) => void
   onInvalid: () => void
 }
 
-/** 큰 템포 숫자 (누르면 키보드로 직접 입력), 기준 음표, 템포 용어, −1 / +1 */
 export function TempoControl({ shown, ref_, onTempo, onInvalid }: Props) {
   const strings = useStrings()
   const t = strings.metronome.tempo

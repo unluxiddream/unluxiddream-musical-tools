@@ -1,18 +1,6 @@
-/**
- * 화면에 보이는 모든 한국어 문구.
- * 다른 언어 파일(en.ts, ja.ts, zh.ts)은 이 파일과 같은 구조를 따른다.
- * 타입(Strings)이 같은 구조를 강제하므로 빠진 키는 타입 검사에서 잡힌다.
- * {name} 형태의 자리표시는 fmt()로 채운다.
- *
- * 문체 규칙:
- *   - 문장은 "~합니다 / ~하십시오" (꼭 지켜야 하는 당부는 "~해 주세요"도 허용)
- *   - 짧은 라벨·카드 설명은 명사형 ("기록 없음", "~에서 찾기")
- *   - "~해요", "~있어요" 같은 친근체는 쓰지 않는다
- */
 export const ko = {
   meta: {
     siteName: 'unluxidTOOLS',
-    /** 검색엔진, 링크 미리보기용 설명 */
     description: '음악 제작자를 위한 청감 훈련 및 실무 도구 모음. 사인파 주파수 찾기, 패닝 위치 찾기 등을 브라우저에서 바로 무료로 사용할 수 있습니다.',
   },
 
@@ -409,27 +397,138 @@ export const ko = {
     },
   },
 
+  chordFinder: {
+    intro: '건반을 누르거나 음을 입력하면 코드 이름과 해석 후보, 화성 분석을 보여 줍니다.',
+    key: {
+      tonic: '으뜸음',
+      none: '조 지정 없음',
+      mode: '선법',
+      notation: '표기',
+      classical: '클래식',
+      jazz: '재즈',
+    },
+    modes: {
+      major: '장조 (이오니안)',
+      minor: '단조 (화성단음계)',
+      dorian: '도리안',
+      phrygian: '프리지안',
+      lydian: '리디안',
+      mixolydian: '믹솔리디안',
+      aeolian: '에올리안 (자연단음계)',
+      locrian: '로크리안',
+    },
+    modeShort: {
+      major: '장조',
+      minor: '화성단음계',
+      dorian: '도리안',
+      phrygian: '프리지안',
+      lydian: '리디안',
+      mixolydian: '믹솔리디안',
+      aeolian: '에올리안',
+      locrian: '로크리안',
+    },
+    empty: '건반을 누르거나 음을 입력하십시오.',
+    unknown: '알려진 코드로 판별할 수 없는 음 조합입니다.',
+    chordName: '코드 이름',
+    staff: '오선보: {notes}',
+    analysis: '화성 분석',
+    candidates: '해석 후보',
+    candidatesEmpty: '코드를 판별하면 해석 후보가 여기에 나옵니다.',
+    more: '더보기 ({n})',
+    less: '접기',
+    func: {
+      diatonic: '다이아토닉',
+      secondaryV: '세컨더리 도미넌트 ({roman})',
+      secondaryVii: '세컨더리 이끎음화음 ({roman})',
+      borrowed: '{mode} 차용',
+      neapolitan: '나폴리 6화음',
+      It: '이탈리아 6화음',
+      Fr: '프랑스 6화음',
+      Ger: '독일 6화음',
+      cad64: '종지 6/4 (V의 장식)',
+      other: 'Key 밖의 화음',
+    },
+    interval: {
+      quality: { P: '완전', M: '장', m: '단', A: '증', d: '감', AA: '겹증', dd: '겹감' },
+      name: '{quality}{number}도',
+    },
+    history: {
+      title: '코드 진행',
+      clear: '지우기',
+      empty: '기록이 없습니다.',
+      load: '{label} 다시 불러오기',
+    },
+    input: {
+      label: '음 입력',
+      placeholder: '낮은 음부터 입력하세요 (예: C E A)',
+      german: '독일식',
+      movable: '이동도',
+      submit: '판별',
+      errors: {
+        unknown: '알 수 없는 음입니다.',
+        german: '독일식 음이름은 설정에서 켜십시오.',
+        range: '88건반(A0~C8) 밖의 음입니다.',
+        accidental: '임시표가 너무 많습니다.',
+      },
+    },
+    keyboard: {
+      label: '화면 건반',
+      octaveDown: '한 옥타브 아래로',
+      octaveUp: '한 옥타브 위로',
+      below: '왼쪽 화면 밖에 누적된 음 {n}개 쪽으로 이동',
+      above: '오른쪽 화면 밖에 누적된 음 {n}개 쪽으로 이동',
+      middleC: '가온 다',
+      reset: '리셋',
+      resetHint: 'Backspace: 리셋',
+      play: '코드 듣기',
+    },
+    midi: {
+      title: 'MIDI 키보드',
+      unsupported: '이 브라우저는 MIDI 키보드를 지원하지 않습니다. Chrome 또는 Edge를 사용하거나 화면 건반을 이용하십시오.',
+      connect: 'MIDI 연결',
+      requesting: 'MIDI 권한을 요청하는 중입니다.',
+      denied: 'MIDI 권한이 거부되었습니다. 주소창의 사이트 설정에서 MIDI를 허용한 뒤 다시 연결하십시오.',
+      ready: '연결됨',
+      noDevice: '연결된 MIDI 기기가 없습니다. 기기를 연결하면 자동으로 인식합니다.',
+      device: '기기',
+      all: '모든 기기',
+      sustain: '서스테인 페달 반영',
+    },
+    settings: {
+      title: '설정',
+      style: '표기 스타일',
+      maj7: '메이저 7',
+      minor: '마이너',
+      halfDim: '하프 디미니시 (재즈 표기에만 적용, 클래식은 ø7)',
+      dim: '디미니시',
+      aug: '어그먼트',
+      octave: '옥타브 이름',
+      scientific: '가온 다 = C4(기본)',
+      yamaha: '가온 다 = C3(MIDI)',
+      german: '독일식 음이름 (B = B♭, H = B)',
+      movable: '계이름을 이동도로 해석 (도 = Key의 으뜸음)',
+      movableDisabled: '조를 지정하면 켤 수 있습니다.',
+      keySound: '건반을 누를 때 소리 내기',
+    },
+  },
+
   settings: {
     title: '설정',
     audio: '오디오',
-    volumeHelp: '모든 툴에 공통적으로 적용됩니다. 반드시 낮은 볼륨에서 시작해 주세요.',
+    volumeHelp: '모든 툴에 공통적으로 적용됩니다.',
+    volumeWarn: '반드시 낮은 볼륨에서 시작해 주세요.',
     appearance: '화면',
     themeLabel: '테마',
-    training: '훈련',
-    panEdgeBonus: '패닝: 가장자리 인정 범위 보정',
-    panEdgeBonusHelp: '정답 위치가 L70/R70보다 바깥일 경우, 인정 범위를 1.25배로 넓힙니다.',
     data: '데이터',
     resetRecords: '훈련 기록 전체 삭제',
     resetConfirm: '모든 훈련 기록을 삭제합니다. 되돌릴 수 없습니다. 계속하시겠습니까?',
     resetDone: '기록을 삭제했습니다.',
     resetSafety: '첫 재생 안내 다시 보기',
-    resetSafetyDone: '다음 재생 시 안내를 다시 표시합니다.',
     storageNote: '설정과 기록은 로컬에만 저장되며, 서버로 전송하지 않습니다.',
   },
 
   about: {
     title: '소개',
-    // **굵게** 표시는 RichText 컴포넌트가 <strong>으로 바꾼다
     headline: '훈련이 사람을 만든다.',
     intro: [
       '음악 제작자를 위한 청감 훈련 및 실무 도구 모음입니다.',
@@ -477,6 +576,11 @@ export const ko = {
     contactDesc: '메일로 작업 의뢰를 보내 주시기 바랍니다.',
     creditHeading: '크레딧',
     credit: '© 2026 UnluXidDream',
+    creditLibs: [
+      '오선보: VexFlow (MIT), 악보 글꼴 Bravura (SIL OFL 1.1)',
+      '피아노 소리: smplr (MIT), Splendid Grand Piano 샘플 (Akai, 퍼블릭 도메인)',
+      '음 계산: Tonal (MIT)',
+    ],
     newWindow: '(새 창)',
   },
 
@@ -494,7 +598,6 @@ export const ko = {
   },
 }
 
-/** 모든 말단 값을 string으로 바꾼 같은 모양의 타입. 다른 언어 파일이 이 타입을 따르게 한다. */
 type DeepStrings<T> = T extends string
   ? string
   : T extends readonly string[]

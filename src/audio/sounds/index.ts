@@ -6,10 +6,6 @@ import type { SampleSound, SoundDef } from './types'
 
 export type { SoundDef } from './types'
 
-/**
- * 클릭 소리 목록. 배열 순서가 화면 순서, 첫 항목이 기본값.
- * 녹음된 샘플로 바꾸려면 def를 { kind: 'sample', url: '/audio/woodblock.wav' }처럼 바꾸면 된다.
- */
 export const SOUNDS = [
   { id: 'woodblock', def: SYNTHS.woodblock },
   { id: 'clave', def: SYNTHS.clave },
@@ -29,8 +25,6 @@ export function getSound(id: SoundId): SoundDef {
   return (SOUNDS.find((s) => s.id === id) ?? SOUNDS[0]).def
 }
 
-// ── 샘플 불러오기 ─────────────────────────────────
-
 const buffers = new Map<string, AudioBuffer>()
 const loading = new Map<string, Promise<void>>()
 
@@ -38,7 +32,6 @@ function sampleUrl(def: SampleSound, level: ClickLevel): string {
   return def.levels?.[level] ?? def.url
 }
 
-/** 샘플 파일을 미리 내려받아 디코드한다 (합성 소리는 할 일 없음). 실패하면 그 소리만 조용히 빠진다 */
 export function prepareSound(def: SoundDef, ctx: BaseAudioContext): Promise<void> {
   if (def.kind !== 'sample') return Promise.resolve()
   const urls = new Set([def.url, ...Object.values(def.levels ?? {})])
@@ -64,13 +57,11 @@ export interface PlayClickOptions {
   def: SoundDef
   time: number
   level: ClickLevel
-  /** 레벨 볼륨 등을 반영한 선형 이득 */
   gain: number
   pan: number
   out: AudioNode
 }
 
-/** 소리 하나를 예약한다. 취소하면 아직 울리지 않은 소리는 나지 않는다 */
 export function playClick({ ctx, def, time, level, gain, pan, out }: PlayClickOptions): Booking {
   const g = ctx.createGain()
   g.gain.value = gain
@@ -108,7 +99,6 @@ export function playClick({ ctx, def, time, level, gain, pan, out }: PlayClickOp
       /* 이미 끊김 */
     }
   }
-  // 모든 소스가 끝나면 연결을 끊는다
   let left = sources.length
   if (left === 0) cleanup()
   for (const s of sources) {
@@ -119,7 +109,6 @@ export function playClick({ ctx, def, time, level, gain, pan, out }: PlayClickOp
 
   return {
     cancel() {
-      // 이득을 먼저 0으로 (stop을 두 번 부를 수 없는 브라우저 대비)
       g.gain.cancelScheduledValues(0)
       g.gain.setValueAtTime(0, ctx.currentTime)
       for (const s of sources) {

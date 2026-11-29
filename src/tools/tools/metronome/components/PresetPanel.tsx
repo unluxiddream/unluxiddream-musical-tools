@@ -7,17 +7,13 @@ import s from '../MetronomeTool.module.css'
 import { Section } from './Panels'
 
 interface Props<T> {
-  /** 저장소 키 (모드마다 따로) */
   storageKey: string
-  /** 저장된 설정 검증 */
   sanitize: (v: unknown) => T
   settings: T
   onLoad: (settings: T) => void
-  /** 결과 안내 (화면의 안내 줄에 표시) */
   onMessage: (msg: string) => void
 }
 
-/** 내 프리셋: 현재 설정에 이름을 붙여 저장, 불러오기, 삭제 (localStorage) */
 export function PresetPanel<T>({ storageKey, sanitize, settings, onLoad, onMessage }: Props<T>) {
   const t = useStrings().metronome.presets
   const [presets, setPresets] = useState<UserPreset<T>[]>(() => sanitizePresets(readJSON<unknown>(storageKey, []), sanitize))

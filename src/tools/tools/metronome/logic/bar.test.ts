@@ -29,12 +29,10 @@ describe('세분 선택지', () => {
   })
 
   it('클릭 간격이 60ms보다 짧아지면 쓸 수 없다', () => {
-    // 4분음표 250 → 박 240ms. 4분할 60ms(가능), 6분할 40ms(불가)
     const b = beatSeconds(250, { num: 4, den: 4 }, 'unit')
     expect(subdivisionAllowed(4, b)).toBe(true)
     expect(subdivisionAllowed(1, 0.01)).toBe(true)
     expect(subdivisionAllowed(4, beatSeconds(251, { num: 4, den: 4 }, 'unit'))).toBe(false)
-    // 6/8 큰 박, 점4분음표 = 200 → 박 300ms, 6분할 50ms(불가), 3분할 100ms(가능)
     const big = beatSeconds(300, { num: 6, den: 8 }, 'big')
     expect(big).toBeCloseTo(0.3)
     expect(subdivisionAllowed(6, big)).toBe(false)
@@ -76,7 +74,6 @@ describe('일반 메트로놈 마디', () => {
   })
 
   it('6/8 큰 박: 2번 클릭, 점4분음표 길이', () => {
-    // 4분음표 60 = 점4분음표 40 → 큰 박 1.5초
     const bar = buildBasicBar({ ...base, quarterBpm: 60, meter: { num: 6, den: 8 }, unit: 'big', accents: ['strong', 'medium'] })
     expect(bar.duration).toBe(3)
     expect(bar.clicks.map((c) => c.at)).toEqual([0, 1.5])
@@ -90,7 +87,6 @@ describe('일반 메트로놈 마디', () => {
   it('무음 박은 세분 클릭도 내지 않는다', () => {
     const bar = buildBasicBar({ ...base, accents: ['strong', 'mute', 'weak', 'weak'], sub: 2 })
     expect(bar.clicks.map((c) => +c.at.toFixed(3))).toEqual([0, 0.25, 1, 1.25, 1.5, 1.75])
-    // 무음이어도 박 표시 지점은 남는다
     expect(bar.cuts.length).toBe(4)
   })
 

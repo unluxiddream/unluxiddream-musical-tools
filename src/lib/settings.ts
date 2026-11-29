@@ -6,14 +6,10 @@ export type Theme = 'light' | 'dark'
 
 export interface Settings {
   theme: Theme
-  /** 마스터 볼륨 0~1 (슬라이더 위치. 실제 이득은 audio/engine에서 dB 곡선으로 변환) */
   volume: number
   muted: boolean
-  /** 패닝 훈련: |정답| > 70일 때 인정 범위 ×1.25 */
   panEdgeBonus: boolean
-  /** 첫 재생 안전 안내를 이미 봤는지 */
   safetyNoticeSeen: boolean
-  /** 사용자가 언어 메뉴에서 직접 고른 언어. 없으면 브라우저 언어를 따른다. */
   lang: Lang | null
 }
 

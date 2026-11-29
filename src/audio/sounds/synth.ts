@@ -1,9 +1,3 @@
-/**
- * 메트로놈 클릭 소리 합성 (Web Audio, 오디오 파일 없음)
- *
- * 레벨마다 음높이를 다르게 한다: 강 > 중 > 약 > 세분 (강 기준 0, -3, -5, -7반음)
- * 각 소리는 피크 약 0.5 이하, 꼬리는 짧게.
- */
 import type { ClickLevel } from '../scheduler/types'
 import type { SynthSound } from './types'
 
@@ -15,13 +9,11 @@ export function levelRatio(level: ClickLevel): number {
 
 const noiseCache = new WeakMap<BaseAudioContext, AudioBuffer>()
 
-/** 0.25초 백색 잡음 버퍼 (컨텍스트마다 한 번 만든다) */
 function noiseBuffer(ctx: BaseAudioContext): AudioBuffer {
   let b = noiseCache.get(ctx)
   if (!b) {
     b = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.25), ctx.sampleRate)
     const d = b.getChannelData(0)
-    // 고정 시드: 매번 같은 소리가 나도록
     let seed = 12345
     for (let i = 0; i < d.length; i++) {
       seed = (seed * 1103515245 + 12345) & 0x7fffffff
@@ -32,7 +24,6 @@ function noiseBuffer(ctx: BaseAudioContext): AudioBuffer {
   return b
 }
 
-/** 빠른 어택 + 지수 감쇠 엔벨로프. 감쇠 시간(decay) 뒤에 거의 0 */
 function envelope(ctx: BaseAudioContext, time: number, peak: number, decay: number, attack = 0.0007): GainNode {
   const g = ctx.createGain()
   g.gain.setValueAtTime(0, time)
@@ -76,11 +67,6 @@ function filter(ctx: BaseAudioContext, type: BiquadFilterType, freq: number, q: 
   return f
 }
 
-/**
- * 우드블록 높음 (기본값): 단단한 나무 막대를 친 소리.
- * 짧은 대역 잡음으로 날카로운 어택을 만들고, 기음과 비정수배 배음을 짧게 감쇠시킨다.
- * 기음이 처음 몇 ms 동안 살짝 위에서 내려와 "똑" 하는 타격감이 난다.
- */
 const woodblock: SynthSound = {
   kind: 'synth',
   play(ctx, t, level, out) {
@@ -106,7 +92,6 @@ const woodblock: SynthSound = {
   },
 }
 
-/** 클라베: 맑고 높은 단일 음, 우드블록보다 조금 긴 울림 */
 const clave: SynthSound = {
   kind: 'synth',
   play(ctx, t, level, out) {
@@ -121,7 +106,6 @@ const clave: SynthSound = {
   },
 }
 
-/** 비프: 전자음 사인파 */
 const beep: SynthSound = {
   kind: 'synth',
   play(ctx, t, level, out) {
@@ -136,7 +120,6 @@ const beep: SynthSound = {
   },
 }
 
-/** 림샷: 스네어 테를 친 짧고 단단한 소리 */
 const rimshot: SynthSound = {
   kind: 'synth',
   play(ctx, t, level, out) {
@@ -154,11 +137,6 @@ const rimshot: SynthSound = {
   },
 }
 
-/**
- * 하이햇(닫힘): 고역 잡음. 레벨이 높을수록 밝다.
- * 고역 잡음은 같은 피크에서도 에너지가 작아 묻히기 쉬우므로, 대역을 넓히고 레벨과 꼬리를 늘려
- * 60ms RMS를 우드블록과 비슷하게 맞췄다 (피크는 약 -3dBFS 이하)
- */
 const hihat: SynthSound = {
   kind: 'synth',
   play(ctx, t, level, out) {

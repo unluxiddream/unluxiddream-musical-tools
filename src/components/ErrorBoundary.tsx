@@ -6,7 +6,6 @@ interface State {
   error: Error | null
 }
 
-/** 툴 청크를 내려받지 못했을 때(배포 직후 옛 파일 요청, 오프라인 등) 안내를 보여 준다 */
 export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
   state: State = { error: null }
 

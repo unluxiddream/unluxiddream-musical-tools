@@ -1,6 +1,3 @@
-/**
- * 메트로놈 모드(일반, 폴리리듬)가 함께 쓰는 훅과 상수
- */
 import { lazy, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react'
 import { fmt, useStrings } from '../../../i18n'
 import { readJSON, writeJSON } from '../../../lib/storage'
@@ -8,14 +5,11 @@ import type { FlashMode } from './logic/settings'
 import { scaleTempo, tap, type TapState } from './logic/tap'
 import { TEMPO_MAX, TEMPO_MIN } from './logic/tempo'
 
-/** 일반 모드 설정. 템포와 기준 음표는 폴리리듬 모드와 공유한다 (폴리리듬이 이 값에 써 넣는다) */
 export const SETTINGS_KEY = 'metronome:settings'
 export const UI_KEY = 'metronome:ui'
 
-/** 개발 모드에서만 불러온다. 배포 빌드에서는 이 import 자체가 빠진다 */
 export const TimingDebug = import.meta.env.DEV ? lazy(() => import('./components/TimingDebug')) : null
 
-/** 템포 표 펼침 상태 (모드 공통) */
 export function useGridOpen() {
   const [open, setOpen] = useState(() => readJSON<{ gridOpen?: unknown }>(UI_KEY, {}).gridOpen === true)
   useEffect(() => {
@@ -26,7 +20,6 @@ export function useGridOpen() {
 
 const REDUCED = '(prefers-reduced-motion: reduce)'
 
-/** 기기의 "동작 줄이기" 설정 */
 export function useReducedMotion(): boolean {
   return useSyncExternalStore(
     (cb) => {
@@ -39,7 +32,6 @@ export function useReducedMotion(): boolean {
   )
 }
 
-/** 화면의 안내 줄: 5초 뒤에 지운다 */
 export function useMessage() {
   const [message, setMessage] = useState<{ text: string; n: number } | null>(null)
   useEffect(() => {
@@ -51,12 +43,10 @@ export function useMessage() {
   return { message, say }
 }
 
-/** 깜빡임: 최대 불투명도, 사라지는 시간, 최소 간격(1초에 3번 이하) */
 const FLASH_OPACITY = 0.15
 const FLASH_MS = 150
 const FLASH_MIN_GAP_MS = 334
 
-/** 화면 전체 깜빡임. flash(cut)를 박마다 부른다. cut 0 = 첫 박 */
 export function useFlash(
   mode: FlashMode,
   reducedMotion: boolean,
@@ -74,7 +64,6 @@ export function useFlash(
   return { ref, flash }
 }
 
-/** 단축키를 받지 않는 곳: 글자 입력, 선택, 슬라이더, 라디오, 체크박스, 모달 안 */
 function ignoreShortcut(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false
   if (target.isContentEditable) return true
@@ -83,12 +72,10 @@ function ignoreShortcut(target: EventTarget | null): boolean {
 
 interface ShortcutHandlers {
   toggle: () => void
-  /** 템포를 d만큼 (±1, ±10) */
   step: (d: number) => void
   tap: () => void
 }
 
-/** 단축키: Space 재생/정지, →↑ +1, ←↓ −1 (Shift는 10씩), T 탭 */
 export function useShortcuts(handlers: ShortcutHandlers) {
   const ref = useRef(handlers)
   useEffect(() => {
@@ -102,7 +89,6 @@ export function useShortcuts(handlers: ShortcutHandlers) {
         if (!e.repeat) ref.current.toggle()
         return true
       }
-      // 화면의 −(왼쪽), +(오른쪽)와 같은 방향인 ←/→, 그리고 ↑/↓ 둘 다 받는다
       const dir =
         e.key === 'ArrowUp' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowDown' || e.key === 'ArrowLeft' ? -1 : 0
       if (dir) {
@@ -122,7 +108,6 @@ export function useShortcuts(handlers: ShortcutHandlers) {
         if (e.key === ' ') spaceHandled = true
       }
     }
-    // 버튼에 포커스가 있을 때 Space를 떼면 버튼이 눌리므로 막는다
     const up = (e: KeyboardEvent) => {
       if (e.key === ' ' && spaceHandled) {
         spaceHandled = false
@@ -138,7 +123,6 @@ export function useShortcuts(handlers: ShortcutHandlers) {
   }, [])
 }
 
-/** 탭 템포, ×2, ÷2. setTempo는 화면 숫자를 받아 각 모드의 규칙대로 적용한다 */
 export function useTempoActions(shown: number, setTempo: (display: number) => void, say: (msg: string) => void) {
   const t = useStrings().metronome
   const tapRef = useRef<TapState>([])

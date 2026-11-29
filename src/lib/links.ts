@@ -1,4 +1,3 @@
-/** 외부 링크 주소 모음 (푸터, About 등에서 함께 쓴다) */
 export const LINKS = {
   site: 'https://unluxiddream.com',
   youtube: 'https://www.youtube.com/@UnluXidDream',

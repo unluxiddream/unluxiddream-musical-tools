@@ -1,11 +1,3 @@
-/**
- * 검색용 태그.
- * 레지스트리의 tags에는 아래 한국어 태그만 쓸 수 있다 (목록에 없는 태그를 쓰면 타입 오류).
- * 다른 언어 화면에서도 찾을 수 있도록 태그마다 en, ja, zh 번역을 둔다.
- * 검색은 한국어 태그와 현재 언어 번역을 함께 본다 → 영어 화면에서 "딜레이", "delay" 모두 찾아진다.
- * 번역을 여러 개 두면 모두 검색어로 쓰인다 (예: 팬 → pan, panning).
- */
-
 type TagTranslation = { en: readonly string[]; ja: readonly string[]; zh: readonly string[] }
 
 export const TAGS = {

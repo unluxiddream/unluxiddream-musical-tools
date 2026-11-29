@@ -5,7 +5,6 @@ import { updateSettings, useSettings } from '../../lib/settings'
 import { Button } from '../ui/Button'
 import s from './VolumeControl.module.css'
 
-/** 마스터 볼륨. 값은 설정에 저장되고 오디오 엔진의 마스터 gain에 바로 반영된다. */
 export function VolumeControl({ showValue = false }: { showValue?: boolean }) {
   const strings = useStrings()
   const { volume, muted } = useSettings()

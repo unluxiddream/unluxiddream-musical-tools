@@ -3,7 +3,6 @@ import { LINKS } from '../../lib/links'
 import { Wordmark } from './Wordmark'
 import s from './Footer.module.css'
 
-/* 소셜 아이콘: 공식 사이트(unluxiddream.com) 푸터와 같은 SVG */
 const SOCIAL = [
   {
     label: 'YouTube',

@@ -66,12 +66,9 @@ describe('강세', () => {
     expect(defaultAccents(m(4, 4), 'unit')).toEqual(['strong', 'weak', 'weak', 'weak'])
     expect(defaultAccents(m(5, 4), 'unit')).toEqual(['strong', 'weak', 'weak', 'medium', 'weak'])
     expect(defaultAccents(m(7, 8), 'unit')).toEqual(['strong', 'weak', 'medium', 'weak', 'medium', 'weak', 'weak'])
-    // 6/8 분모 음표마다: 1, 4번째
     expect(defaultAccents(m(6, 8), 'unit')).toEqual(['strong', 'weak', 'weak', 'medium', 'weak', 'weak'])
-    // 12/8: 1, 4, 7, 10번째
     const a = defaultAccents(m(12, 8), 'unit')
     expect(a.map((l, i) => (l !== 'weak' ? i + 1 : 0)).filter(Boolean)).toEqual([1, 4, 7, 10])
-    // 큰 박: 첫 박 강, 나머지 큰 박 중
     expect(defaultAccents(m(6, 8), 'big')).toEqual(['strong', 'medium'])
     expect(defaultAccents(m(9, 8), 'unit')).toEqual(accentsFromGroups([3, 3, 3]))
     expect(defaultAccents(m(1, 4), 'unit')).toEqual(['strong'])

@@ -1,20 +1,6 @@
-/*
- * 디자인 토큰.
- * html[data-theme="light|dark"]로 전환한다. 시스템 설정은 따르지 않는다.
- *
- * WCAG AA 대비 조정 기록 (라이트, 원래 값 → 바뀐 값):
- *   --muted        #607070 → #5A6A6A  (surface-2 위 4.48 → 4.90)
- *   --accent       #007A7A → #007373  (surface-2 위 4.47 → 4.91, 흰 글자 5.68)
- *   --accent-hover #008B8B → #005F5F  (흰 글자 4.15 → 7.49. hover 때 더 진해지게)
- *   --correct      #3A8F2A → #2E7A20  (흰 배경 4.08 → 5.36)
- *   --wrong        #D4512A → #B5421E  (흰 배경 4.19 → 5.58)
- * #008B8B는 --brand-cyan으로 남겨서 파형·그래프 같은 텍스트가 아닌 요소에만 쓴다.
- * --line, --line-strong은 장식용 구분선이다. 조작해야 하는 테두리(그래프 축 등)에는 --control-line을 쓴다(3:1 이상).
- */
-
 :root {
   --brand-cyan: #008b8b;
-  --brand-red: #c8102e; /* 로고 마크 전용. 다른 곳에는 쓰지 않는다. */
+  --brand-red: #c8102e;
 
   --font-sans: 'Noto Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic',
     sans-serif;
@@ -52,7 +38,7 @@
   --surface-2: #e8f0f0;
   --line: #d5e2e2;
   --line-strong: #a9c1c1;
-  --control-line: #768c8c; /* bg 3.6 · surface 3.4 · surface-2 3.1:1 (비텍스트 UI 기준 3:1) */
+  --control-line: #768c8c;
   --text: #121a1c;
   --text-2: #33403f;
   --muted: #5a6a6a;
@@ -67,7 +53,6 @@
   --wrong-soft: rgba(181, 66, 30, 0.12);
   --overlay: rgba(18, 26, 28, 0.45);
 
-  /* 히어로 파형 */
   --wave-a: #008b8b;
   --wave-b: #33a9a9;
   --wave-c: #7cc7c7;
@@ -82,7 +67,7 @@
   --surface-2: #1f2a2c;
   --line: #2a3638;
   --line-strong: #415253;
-  --control-line: #6a7e7f; /* bg 4.3 · surface 3.9:1 */
+  --control-line: #6a7e7f;
   --text: #eef5f5;
   --text-2: #c3d1d1;
   --muted: #849494;

@@ -1,5 +1,3 @@
-/* 사이트 이름: "unluxid"는 본문 글자색, "TOOLS"는 청록 박스
- * 박스 글자색은 --on-accent: 라이트 #007373 위 흰색(대비 5.9:1), 다크 #2bb8b8 위 검정(대비 8.5:1) */
 .mark {
   display: inline-flex;
   align-items: center;

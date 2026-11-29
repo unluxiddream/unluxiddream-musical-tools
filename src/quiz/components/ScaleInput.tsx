@@ -4,13 +4,11 @@ import { useStrings } from '../../i18n'
 import s from './ScaleInput.module.css'
 
 export interface ScaleTick {
-  /** 0~1 위치 */
   ratio: number
   label?: string
 }
 
 export interface ScaleResult {
-  /** 정답 인정 범위 [시작, 끝] (0~1) */
   band: [number, number]
   target: number
   pick: number
@@ -23,32 +21,20 @@ interface Props {
   label: string
   keyboardHint: string
   ticks: readonly ScaleTick[]
-  /** 0~1 위치를 화면 표기 값으로 */
   format: (ratio: number) => string
-  /** 위치 스냅 (예: 패닝은 정수 단위) */
   snap?: (ratio: number) => number
-  /** 키보드 이동 폭 (0~1 기준) */
   step: number
   bigStep: number
-  /** 키보드 커서 시작 위치 */
   initial?: number
   locked: boolean
   onSubmit: (ratio: number) => void
   result?: ScaleResult | null
-  /** 가운데 기준선 표시 (패닝 C) */
   centerLine?: boolean
 }
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
 const pct = (r: number) => `${(r * 100).toFixed(3)}%`
 
-/**
- * 가로 축 위에서 위치를 골라 제출하는 입력.
- * - 마우스: 올리면 값 표시, 클릭하면 제출
- * - 터치: 누른 채 움직이며 값 확인, 손을 떼면 제출 (세로로 쓸면 스크롤로 취급해 취소)
- * - 키보드: ←/→ 이동, Shift+←/→ 크게, Home/End, Enter 제출
- * 퀴즈의 공통 부품이라 주파수(로그 축)와 패닝(선형 축)이 같이 쓴다.
- */
 export function ScaleInput({
   label,
   keyboardHint,
@@ -155,7 +141,6 @@ export function ScaleInput({
         onPointerLeave={onPointerLeave}
         onBlur={() => setKb(null)}
       >
-        {/* 커서 값 말풍선 (축 위) */}
         <div className={s.above}>
           {cursor !== null && (
             <span className={`${s.bubble} tnum`} style={{ left: pct(cursor), translate: `${-cursor * 100}% 0` }}>

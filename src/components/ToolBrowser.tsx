@@ -6,11 +6,6 @@ import { ToolGrid } from './ToolCard'
 import { Icon } from './ui/Icon'
 import s from './ToolBrowser.module.css'
 
-/**
- * 훈련/도구 탭의 툴 목록.
- *   [검색창] → [그룹 이동 버튼] → [그룹 제목 + 카드]
- * 검색 중에는 그룹 구분 없이 두 탭 전체의 결과를 훈련 → 도구 순서로 나눠 보여 준다.
- */
 export function ToolBrowser({ category }: { category: ToolCategory }) {
   const strings = useStrings()
   const lang = useLang()
@@ -55,7 +50,6 @@ export function ToolBrowser({ category }: { category: ToolCategory }) {
         )}
       </div>
 
-      {/* 결과 개수는 화면 낭독기에 알린다 */}
       <p className="visually-hidden" role="status">
         {searching ? fmt(t.count, { n: results.length }) : ''}
       </p>
@@ -98,7 +92,6 @@ function Groups({ category }: { category: ToolCategory }) {
   const strings = useStrings()
   const groups = groupsIn(category)
 
-  // 앵커 이동: 주소는 그대로 두고 부드럽게 스크롤한 뒤, 키보드 사용자를 위해 제목으로 포커스를 옮긴다
   const jump = (e: MouseEvent<HTMLAnchorElement>, id: GroupId) => {
     const target = document.getElementById(id)
     if (!target) return

@@ -4,12 +4,10 @@
   padding-block: var(--space-7) var(--space-8);
 }
 
-/* 다른 페이지와 왼쪽 시작선은 맞추고, 읽기 좋은 폭으로 제한 */
 .page > * {
   max-width: 860px;
 }
 
-/* ── 머리: 큰 굵은 문장 + 소개 ── */
 .head {
   position: relative;
   display: grid;
@@ -44,7 +42,6 @@
   line-height: 1.75;
 }
 
-/* ── 섹션 ── */
 .section {
   display: grid;
   gap: var(--space-4);
@@ -60,7 +57,6 @@
   font-size: var(--fs-xl);
 }
 
-/* 제목 앞 사선 막대 */
 .h2::before {
   content: '';
   flex: none;
@@ -84,7 +80,6 @@
   font-weight: 700;
 }
 
-/* ── 알아두면 좋은 것 ── */
 .notes {
   display: grid;
   gap: var(--space-3);
@@ -109,7 +104,6 @@
   color: var(--text);
 }
 
-/* 귀 보호: 제목을 경고색(빨강)으로 */
 .danger {
   border-left-color: var(--wrong);
 }
@@ -118,7 +112,6 @@
   color: var(--wrong);
 }
 
-/* ── 제작 ── */
 .maker {
   display: grid;
   gap: 2px;
@@ -138,7 +131,6 @@
   color: var(--text-2);
 }
 
-/* ── 링크 줄 ── */
 .links {
   display: grid;
   gap: var(--space-2);
@@ -221,4 +213,14 @@
   .note {
     padding: var(--space-4);
   }
+}
+
+.creditLibs {
+  display: grid;
+  gap: 2px;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+  color: var(--muted);
 }

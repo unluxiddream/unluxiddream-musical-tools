@@ -3,7 +3,6 @@ import { Icon } from './Icon'
 import s from './Notice.module.css'
 
 interface Props {
-  /** danger: 아이콘·테두리·글자까지 모두 경고색 (청력 보호처럼 반드시 읽어야 하는 문구) */
   tone?: 'info' | 'caution' | 'danger'
   children: ReactNode
 }

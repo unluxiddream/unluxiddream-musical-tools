@@ -3,10 +3,8 @@ import s from './SegmentedControl.module.css'
 
 interface Option<T extends string | number> {
   value: T
-  /** 글자 또는 아이콘(SVG). 아이콘이면 ariaLabel을 함께 준다 */
   label: ReactNode
   ariaLabel?: string
-  /** 이 선택지만 비활성화 (title로 이유를 보여 준다) */
   disabled?: boolean
   title?: string
 }
@@ -20,7 +18,6 @@ interface Props<T extends string | number> {
   disabledHint?: string
 }
 
-/** 라디오 그룹 방식의 세그먼트 버튼. 화살표 키로 이동한다. */
 export function SegmentedControl<T extends string | number>({
   label,
   options,
@@ -31,7 +28,6 @@ export function SegmentedControl<T extends string | number>({
 }: Props<T>) {
   const refs = useRef<(HTMLButtonElement | null)[]>([])
 
-  // 화살표 이동은 비활성 선택지를 건너뛴다
   const step = (from: number, dir: 1 | -1) => {
     for (let k = 1; k <= options.length; k++) {
       const j = (from + dir * k + options.length * k) % options.length

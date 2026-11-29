@@ -5,7 +5,6 @@
   align-content: start;
 }
 
-/* 페이지 머리: 아래 구분선 + 끝이 사선인 굵은 막대 */
 .head {
   position: relative;
   display: grid;

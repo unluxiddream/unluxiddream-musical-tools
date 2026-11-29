@@ -2,10 +2,6 @@ import { useStrings } from '../../i18n'
 import { updateSettings, useSettings } from '../../lib/settings'
 import s from './ThemeToggle.module.css'
 
-/**
- * 테마 전환 버튼. 사각 프레임 안을 대각선으로 나눈 두 삼각형 중
- * 현재 테마 쪽이 채워진다 (unluxiddream.com 테마 토글과 같은 조형).
- */
 export function ThemeToggle() {
   const strings = useStrings()
   const { theme } = useSettings()

@@ -65,8 +65,8 @@ describe('출제 주파수', () => {
   it('20Hz~20kHz 로그 균등: 같은 옥타브 폭의 구간은 비슷한 빈도', () => {
     const rng = seededRng(9)
     const n = 50000
-    let low = 0 // 20~200Hz
-    let high = 0 // 2k~20kHz
+    let low = 0
+    let high = 0
     for (let i = 0; i < n; i++) {
       const f = randomLogFrequency(20, 20000, rng)
       if (f < 200) low++

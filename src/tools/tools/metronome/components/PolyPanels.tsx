@@ -31,7 +31,6 @@ interface RatioProps {
   onReference: (r: NoteValue) => void
 }
 
-/** 비율 N:M, 자주 쓰는 비율, A/B 맞바꾸기, 구간(1박 / 1마디), 박자(1마디일 때), 기준 음표 */
 export function RatioPanel({ settings, onRatio, onSwap, onSpan, onMeter, onReference }: RatioProps) {
   const t = useStrings().metronome.poly
   const [a, b] = settings.layers.map((l) => l.count)
@@ -122,7 +121,6 @@ interface LayerProps {
   onPreview: (id: SoundId) => void
 }
 
-/** 레이어 하나: 소리(미리 듣기), 볼륨, 팬, 솔로, 뮤트 */
 export function LayerPanel({ name, layer, onChange, onPreview }: LayerProps) {
   const strings = useStrings()
   const t = strings.metronome.poly

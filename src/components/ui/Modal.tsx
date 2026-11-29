@@ -9,9 +9,6 @@ interface Props {
   footer?: ReactNode
 }
 
-/**
- * 네이티브 <dialog> 기반 모달. showModal()이 포커스 가두기와 Esc 닫기를 처리한다.
- */
 export function Modal({ open, title, onClose, children, footer }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
 

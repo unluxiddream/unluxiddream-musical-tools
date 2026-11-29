@@ -1,20 +1,15 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
-import { Icon, type IconName } from '../../../../components/ui/Icon'
-import s from '../MetronomeTool.module.css'
+import { Icon, type IconName } from './Icon'
+import s from './IconMenu.module.css'
 
-export interface ToolbarItem {
+export interface IconMenuItem {
   id: string
   icon: IconName
   label: string
-  /** 드롭다운 내용 (열려 있을 때만 그린다) */
   content: () => ReactNode
 }
 
-/**
- * 사각 아이콘 버튼 줄. 누르면 아래에 드롭다운이 열린다.
- * 한 번에 하나만 열리고, 같은 버튼을 다시 누르거나, 바깥(다른 버튼 포함)을 누르거나, Esc를 누르면 닫힌다.
- */
-export function Toolbar({ label, items }: { label: string; items: readonly ToolbarItem[] }) {
+export function IconMenu({ label, items, className }: { label: string; items: readonly IconMenuItem[]; className?: string }) {
   const [open, setOpen] = useState<string | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({})
@@ -31,7 +26,6 @@ export function Toolbar({ label, items }: { label: string; items: readonly Toolb
       setOpen(null)
       btnRefs.current[current]?.focus()
     }
-    // 키보드로 드롭다운 밖으로 포커스가 나가도 닫는다
     const onFocus = (e: FocusEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(null)
     }
@@ -48,7 +42,7 @@ export function Toolbar({ label, items }: { label: string; items: readonly Toolb
   const current = items.find((i) => i.id === open)
 
   return (
-    <div className={s.toolbar} ref={rootRef} role="group" aria-label={label}>
+    <div className={`${s.menu} ${className ?? ''}`} ref={rootRef} role="group" aria-label={label}>
       <div className={s.toolbarBtns}>
         {items.map((item) => (
           <button

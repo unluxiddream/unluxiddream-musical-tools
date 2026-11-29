@@ -11,7 +11,6 @@ interface Props {
   onPick: (v: number) => void
 }
 
-/** 전통 템포 용어별 접이식 그리드. 숫자를 누르면 바로 설정 */
 export function TempoGrid({ open, onToggle, shown, onPick }: Props) {
   const t = useStrings().metronome.grid
   const id = useId()

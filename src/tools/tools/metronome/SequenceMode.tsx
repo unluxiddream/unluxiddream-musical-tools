@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useRef, useState } from 'react'
 import { dbToGain } from '../../../audio/gain'
 import type { ClickLevel } from '../../../audio/scheduler/types'
+import { IconMenu } from '../../../components/ui/IconMenu'
 import { fmt, useStrings } from '../../../i18n'
 import { readJSON, writeJSON } from '../../../lib/storage'
 import { FlashOverlay, MessageLine, Transport } from './common'
@@ -10,7 +11,6 @@ import { PresetPanel } from './components/PresetPanel'
 import { BlockEditor, BlockList, SequenceSubPanel, SequenceText } from './components/SequencePanels'
 import { TempoControl } from './components/TempoControl'
 import { TempoGrid } from './components/TempoGrid'
-import { Toolbar } from './components/Toolbar'
 import {
   SETTINGS_KEY,
   TimingDebug,
@@ -45,7 +45,6 @@ import s from './MetronomeTool.module.css'
 const SEQ_KEY = 'metronome:sequence'
 const PRESETS_KEY = 'metronome:sequence:presets'
 
-/** 재생 위치: 박, 블록, 블록 안 마디 */
 interface SeqPosition extends Position {
   block: number
   barInBlock: number
@@ -53,12 +52,10 @@ interface SeqPosition extends Position {
 
 const IDLE: SeqPosition = { beat: null, bar: 0, countLeft: null, block: 0, barInBlock: 0 }
 
-/** 마디에 영향을 주는 설정 (볼륨, 깜빡임, 카운트인은 다시 계획하지 않는다) */
 function barKey(q: SequenceSettings): string {
   return JSON.stringify([q.quarterBpm, q.ref, q.blocks, q.repeat, q.unit, q.sub, q.swing, q.sound])
 }
 
-/** 저장된 시퀀스 + 다른 모드와 공유하는 템포, 기준 음표 */
 function loadSequence(): SequenceSettings {
   const basic = sanitizeSettings(readJSON<unknown>(SETTINGS_KEY, null))
   const raw = readJSON<Record<string, unknown> | null>(SEQ_KEY, null) ?? {}
@@ -83,7 +80,6 @@ export default function SequenceMode() {
   const { ref: flashRef, flash } = useFlash(settings.flash, reducedMotion)
   const stopRef = useRef<() => void>(() => {})
 
-  // 자동 저장 (화면 식별자는 빼고). 템포와 기준 음표는 일반 모드 설정에도 써 넣는다 (모드 공유)
   useEffect(() => {
     writeJSON(SEQ_KEY, stripIds(settings))
   }, [settings])
@@ -103,7 +99,6 @@ export default function SequenceMode() {
     onStop: () => setPos(IDLE),
     onEvent: (e, countInOn) => {
       if (e.kind === 'end') {
-        // 반복이 꺼져 있을 때 시퀀스가 끝나면 자동으로 멈춘다
         stopRef.current()
         say(t.sequence.ended)
         return
@@ -125,7 +120,6 @@ export default function SequenceMode() {
     stopRef.current = player.stop
   })
 
-  /** 블록 편집. 텍스트 되돌리기는 다른 편집을 하면 사라진다 */
   const setBlocks = (blocks: Block[], keepUndo = false) => {
     setSettings((q) => ({ ...q, blocks }))
     if (!keepUndo) setUndo(null)
@@ -157,7 +151,8 @@ export default function SequenceMode() {
   return (
     <>
       <FlashOverlay flashRef={flashRef} />
-      <Toolbar
+      <IconMenu
+        className={s.toolbar}
         label={t.toolbar}
         items={[
           {

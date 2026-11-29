@@ -1,0 +1,8 @@
+Piano samples: Splendid Grand Piano, MF velocity layer (62 files, ogg + m4a)
+
+Original samples: Akai, released into the public domain (according to the sfzinstruments/SplendidGrandPiano README).
+  https://github.com/sfzinstruments/SplendidGrandPiano
+Encoded files mirrored from the smplr sample set:
+  https://github.com/smpldsnds/sfzinstruments-splendid-grand-piano
+
+Mirrored here so the site does not request audio from third-party servers.

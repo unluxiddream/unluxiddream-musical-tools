@@ -36,7 +36,6 @@ const layerTimes = (s: PolySettings, layer: number) =>
 describe('구간 길이', () => {
   it('1박 = 기준 음표 하나', () => {
     expect(spanSeconds({ ...d, quarterBpm: 60, ref: 'quarter' })).toBe(1)
-    // 6/8에서 온 점4분음표 = 40 (4분음표 60): 1박 1.5초
     expect(spanSeconds({ ...d, quarterBpm: 60, ref: 'quarter.' })).toBe(1.5)
   })
   it('1마디 = 박자의 마디 길이', () => {
@@ -96,16 +95,13 @@ describe('비율 제한과 60ms 조건', () => {
   })
 
   it('레이어 안 간격이 60ms보다 짧아지는 비율은 고를 수 없다', () => {
-    // 4분음표 120, 1박 = 0.5초: 8분할 62.5ms(가능), 9분할 55.6ms(불가)
     const s = ratio(3, 2, { quarterBpm: 120 })
     expect(countOptionAllowed(s, 0, 8)).toBe(true)
     expect(countOptionAllowed(s, 0, 9)).toBe(false)
   })
 
   it('템포 최댓값', () => {
-    // 3:2, 1박: 60 / (0.06 × 3) = 333.3 → 300
     expect(maxPolyTempo(ratio(3, 2))).toBe(300)
-    // 9:2, 1박: 60 / (0.06 × 9) = 111.1
     expect(maxPolyTempo(ratio(9, 2))).toBe(111.1)
   })
 
@@ -120,10 +116,8 @@ describe('비율 제한과 60ms 조건', () => {
   })
 
   it('구간을 바꿔 조건에 걸려도 템포를 맞춘다', () => {
-    // 9:2, 1마디(4/4) 4분음표 110 → 1박으로 바꾸면 111.1 이하라 그대로
     const a = setPolySpan(ratio(9, 2, { span: 'bar', quarterBpm: 110 }), 'beat')
     expect(a.notices).toEqual([])
-    // 기준 음표를 8분음표로 바꾸면 1박이 짧아져 조건에 걸린다: 8분음표 220 → 111.1
     const b = setPolyReference(ratio(9, 2, { quarterBpm: 110 }), 'eighth')
     expect(displayTempo(b.settings.quarterBpm, b.settings.ref)).toBe(111.1)
     expect(b.notices.some((n) => n.kind === 'polyMax')).toBe(true)
@@ -240,14 +234,12 @@ describe('스케줄러와 함께 (엔진은 그대로, 공급자만 새로)', ()
   it('재생 중 템포를 바꾸면 레이어 A의 다음 박부터 두 레이어 모두 새 템포', () => {
     let s = ratio(2, 3, { quarterBpm: 60 })
     const r = run({ barAt: () => buildPolyBar(s) }, (h) => {
-      h.advance(0.3) // A: 0.1 울림, 다음 A 박 0.6
-      s = { ...s, quarterBpm: 120 } // 구간 0.5초
+      h.advance(0.3)
+      s = { ...s, quarterBpm: 120 }
       h.replan()
       h.advance(1.5)
     })
-    // A의 2번째 박(0.6)부터 새 구간: 구간 시작 = 0.6 - 0.25 = 0.35 → A 0.6, 0.85, 1.1 ...
     expect(r.audible(0).slice(0, 4)).toEqual([0.1, 0.6, 0.85, 1.1])
-    // B는 0.1, 0.4333(기존, 기준점 전), 그 뒤 새 구간 기준 0.35 + 0.3333 = 0.6833, 0.85, ...
     expect(r.audible(1).slice(0, 4)).toEqual([0.1, 0.4333, 0.6833, 0.85])
   })
 })

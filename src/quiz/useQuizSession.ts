@@ -19,7 +19,6 @@ export interface SessionResult {
   isNewBest: boolean
 }
 
-/** 한 세트(10문제)의 진행 상태와 동작 */
 export function useQuizSession<Q, A, G extends Grade>(def: QuizDefinition<Q, A, G>, difficulty: Difficulty) {
   const [phase, setPhase] = useState<Phase>('idle')
   const [items, setItems] = useState<QuizItem<Q, A, G>[]>([])
@@ -37,7 +36,6 @@ export function useQuizSession<Q, A, G extends Grade>(def: QuizDefinition<Q, A, 
 
   const playQuestion = useCallback(
     async (q: Q) => {
-      // requestAudio는 내부에서 동기적으로 AudioContext를 깨운다(클릭 핸들러 안이어야 함)
       const ok = await requestAudio()
       if (!ok) return
       voiceRef.current?.stop()
@@ -110,7 +108,6 @@ export function useQuizSession<Q, A, G extends Grade>(def: QuizDefinition<Q, A, 
     setPhase('idle')
   }, [stopSound])
 
-  // 화면을 떠나면 소리를 멈춘다
   useEffect(() => () => voiceRef.current?.stop(), [])
 
   return { phase, items, playing, result, start, replay, submit, next, quit }

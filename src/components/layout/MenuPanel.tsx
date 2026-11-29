@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { openSafetyNotice } from '../../audio/safetyGate'
 import { NavLink } from 'react-router-dom'
 import { LANG_META, LANGS, useLang, useLangPath, useStrings } from '../../i18n'
 import { LINKS } from '../../lib/links'
@@ -16,12 +17,6 @@ interface Props {
   onClose: () => void
 }
 
-/**
- * ☰ 메뉴 내용. 별도 설정 페이지 없이 모든 설정을 여기서 바로 바꾼다.
- *   오디오(마스터 볼륨) / 화면(테마, 좁은 화면에선 언어) / 훈련(패닝 보정) / 데이터(기록 삭제, 안내 다시 보기)
- *   ─ 구분선 ─
- *   소개 페이지 / 개발자 홈페이지, 개발자 GitHub
- */
 export function MenuPanel({ id, onClose }: Props) {
   const strings = useStrings()
   const t = strings.settings
@@ -52,7 +47,9 @@ export function MenuPanel({ id, onClose }: Props) {
           <span className={s.label}>{strings.volume.label}</span>
           <VolumeControl showValue />
         </div>
-        <p className={s.help}>{t.volumeHelp}</p>
+        <p className={s.help}>
+          {t.volumeHelp} <strong className={s.warn}>{t.volumeWarn}</strong>
+        </p>
       </section>
 
       <section className={s.group} aria-labelledby={`${id}-display`}>
@@ -68,7 +65,6 @@ export function MenuPanel({ id, onClose }: Props) {
             onChange={(theme) => updateSettings({ theme })}
           />
         </div>
-        {/* 언어: 넓은 화면에선 상단바 드롭다운으로 충분하므로 좁은 화면에서만 */}
         <div className={`${s.row} ${s.langRow}`}>
           <span className={s.label}>{strings.langMenu.label}</span>
           <SegmentedControl
@@ -83,23 +79,6 @@ export function MenuPanel({ id, onClose }: Props) {
         </div>
       </section>
 
-      <section className={s.group} aria-labelledby={`${id}-training`}>
-        <h2 id={`${id}-training`} className={s.heading}>
-          {t.training}
-        </h2>
-        <label className={s.check}>
-          <span className={s.checkText}>
-            <span className={s.label}>{t.panEdgeBonus}</span>
-            <span className={s.help}>{t.panEdgeBonusHelp}</span>
-          </span>
-          <input
-            type="checkbox"
-            checked={settings.panEdgeBonus}
-            onChange={(e) => updateSettings({ panEdgeBonus: e.target.checked })}
-          />
-        </label>
-      </section>
-
       <section className={s.group} aria-labelledby={`${id}-data`}>
         <h2 id={`${id}-data`} className={s.heading}>
           {t.data}
@@ -109,8 +88,8 @@ export function MenuPanel({ id, onClose }: Props) {
           <Button onClick={resetRecords}>{t.resetRecords}</Button>
           <Button
             onClick={() => {
-              updateSettings({ safetyNoticeSeen: false })
-              setMessage(t.resetSafetyDone)
+              onClose()
+              openSafetyNotice()
             }}
           >
             {t.resetSafety}

@@ -3,7 +3,6 @@ import type { AccentLevel } from '../logic/meter'
 import type { Position } from '../useMetronome'
 import s from '../MetronomeTool.module.css'
 
-/** 강세 레벨별 동그라미: 강 = 크고 채움, 중 = 중간 채움, 약 = 작은 테두리, 무음 = 점선 테두리 */
 const SHAPE: Record<AccentLevel, { r: number; fill: boolean; dash?: string }> = {
   strong: { r: 13, fill: true },
   medium: { r: 9.5, fill: true },
@@ -14,13 +13,10 @@ const SHAPE: Record<AccentLevel, { r: number; fill: boolean; dash?: string }> = 
 interface Props {
   accents: readonly AccentLevel[]
   pos: Position
-  /** 없으면 읽기 전용 (변박: 강세는 블록의 그룹으로만 정한다) */
   onCycle?: (beat: number) => void
-  /** 카운터 문구를 바꿀 때 (변박: "블록 2/3, 1/2마디") */
   counterText?: string
 }
 
-/** 박 표시 (onCycle이 있으면 눌러서 강세 순환) + 마디 카운터 */
 export function BeatRow({ accents, pos, onCycle, counterText }: Props) {
   const t = useStrings().metronome
   const counter =

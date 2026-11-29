@@ -1,10 +1,5 @@
-/**
- * 핑크노이즈(1/f) 버퍼를 코드로 만든다. 음원 파일이 필요 없다.
- * Paul Kellet의 정밀 필터(화이트 노이즈를 7개 1차 필터로 걸러 -3dB/oct 기울기)를 쓴다.
- * RMS가 TARGET_RMS가 되도록 정규화해서, 다른 소스와 레벨 기준을 맞춘다.
- */
 const SECONDS = 4
-const TARGET_RMS = 0.125 // ≈ -18 dBFS RMS
+const TARGET_RMS = 0.125
 
 const cache = new WeakMap<BaseAudioContext, AudioBuffer>()
 
@@ -22,7 +17,6 @@ export function generatePinkNoise(length: number, random: () => number = Math.ra
     out[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362
     b6 = w * 0.115926
   }
-  // RMS 정규화 + 피크가 1을 넘지 않게
   let sum = 0
   let peak = 0
   for (let i = 0; i < length; i++) {

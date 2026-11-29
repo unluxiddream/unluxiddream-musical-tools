@@ -7,7 +7,6 @@ import { SafetyModal } from './SafetyModal'
 export function Layout() {
   const { pathname } = useLocation()
 
-  // 페이지가 바뀌면 맨 위로
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])

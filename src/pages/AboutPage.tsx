@@ -17,7 +17,6 @@ function Paragraphs({ lines }: { lines: readonly string[] }) {
   )
 }
 
-/** 링크 한 줄: 왼쪽 굵은 띠 + 이름/설명 + 오른쪽 화살표 */
 function LinkRow({ href, label, desc, external = true }: { href: string; label: string; desc: string; external?: boolean }) {
   const t = useStrings().about
   return (
@@ -122,6 +121,11 @@ export default function AboutPage() {
           {t.creditHeading}
         </h2>
         <p className={s.credit}>{t.credit}</p>
+        <ul className={s.creditLibs}>
+          {t.creditLibs.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
       </section>
     </div>
   )

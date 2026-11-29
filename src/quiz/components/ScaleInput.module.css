@@ -94,7 +94,6 @@
   transform: translateX(-1px);
 }
 
-/* 내 답 표시: 45° 돌린 사각형(다이아몬드) */
 .pick::after {
   content: '';
   position: absolute;

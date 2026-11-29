@@ -1,6 +1,3 @@
-/**
- * 메트로놈 모드(일반, 폴리리듬)가 함께 쓰는 화면 부품
- */
 import type { RefObject } from 'react'
 import { Button } from '../../../components/ui/Button'
 import { useStrings } from '../../../i18n'
@@ -18,7 +15,6 @@ export function FlashOverlay({ flashRef }: { flashRef: RefObject<HTMLDivElement 
   return <div ref={flashRef} className={s.flash} aria-hidden="true" />
 }
 
-/** 재생/정지, ×2, ÷2, 탭 */
 export function Transport({
   playing,
   onToggle,

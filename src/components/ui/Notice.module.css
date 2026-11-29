@@ -25,7 +25,6 @@
   color: var(--wrong);
 }
 
-/* 경고 문구 자체를 경고색으로 (라이트 5.4:1 / 다크 6.4:1, AA 통과) */
 .danger {
   border-color: var(--wrong);
   border-left-width: 3px;

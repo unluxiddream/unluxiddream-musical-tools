@@ -1,12 +1,9 @@
-/* 메트로놈. 사이트 규칙대로 둥근 모서리 없음 (박 표시 동그라미만 SVG로 그린다) */
-
 .page {
   display: grid;
   gap: var(--space-5);
   padding-block: var(--space-4) var(--space-8);
 }
 
-/* ── 모드 전환 (링크) ─────────────────────────── */
 .modes ul {
   display: flex;
   margin: 0;
@@ -67,7 +64,6 @@
   z-index: 3;
 }
 
-/* ── 머리 ─────────────────────────────────────── */
 .head {
   position: relative;
   display: grid;
@@ -105,80 +101,10 @@
   line-height: 1.5;
 }
 
-/* ── 상단 아이콘 버튼 + 드롭다운 ───────────────── */
 .toolbar {
-  position: relative;
-  z-index: 20;
   margin-bottom: calc(var(--space-5) * -1 + var(--space-3));
 }
 
-.toolbarBtns {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--space-2);
-}
-
-.toolBtn {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: var(--tap);
-  height: var(--tap);
-  padding: 0;
-  border: 1px solid var(--line-strong);
-  background: var(--bg);
-  color: var(--text);
-  touch-action: manipulation;
-  transition:
-    border-color 0.2s,
-    background-color 0.2s,
-    color 0.2s;
-}
-
-@media (hover: hover) {
-  .toolBtn:hover {
-    border-color: var(--accent);
-    color: var(--accent-ink);
-  }
-}
-
-.toolBtn[aria-expanded='true'] {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-
-/* 열린 버튼 아래 작은 삼각형 */
-.toolBtn[aria-expanded='true']::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -7px;
-  margin-left: -5px;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 6px solid var(--accent);
-}
-
-.popover {
-  position: absolute;
-  top: calc(100% + var(--space-3));
-  right: 0;
-  width: min(440px, 100%);
-  max-height: min(70vh, 560px);
-  overflow-y: auto;
-  border: 1px solid var(--line-strong);
-  border-top: 3px solid var(--accent);
-  background: var(--bg);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-}
-
-/* 드롭다운 안에서는 설정 묶음의 테두리를 빼고 드롭다운 테두리만 쓴다 */
-.popover > .section {
-  border: 0;
-}
-
-/* ── 화면 깜빡임 ───────────────────────────────── */
 .flash {
   position: fixed;
   inset: 0;
@@ -188,7 +114,6 @@
   pointer-events: none;
 }
 
-/* ── 배치: 넓은 화면은 왼쪽 재생부(고정), 오른쪽 설정 ── */
 .layout {
   display: grid;
   gap: var(--space-5);
@@ -222,7 +147,6 @@
   min-width: 0;
 }
 
-/* ── 템포 ─────────────────────────────────────── */
 .tempo {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -301,7 +225,6 @@
   letter-spacing: 0.02em;
 }
 
-/* ── 재생, 탭 ──────────────────────────────────── */
 .transport {
   display: flex;
   flex-wrap: wrap;
@@ -341,7 +264,6 @@
   text-align: center;
 }
 
-/* ── 박 표시 ───────────────────────────────────── */
 .beats {
   display: grid;
   gap: var(--space-2);
@@ -426,7 +348,6 @@
   }
 }
 
-/* ── 템포 그리드 ───────────────────────────────── */
 .grid {
   display: grid;
   gap: var(--space-2);
@@ -513,7 +434,6 @@
   font-weight: 700;
 }
 
-/* ── 설정 묶음 ─────────────────────────────────── */
 .section {
   display: grid;
   gap: var(--space-4);
@@ -600,7 +520,6 @@
   padding-inline: var(--space-1);
 }
 
-/* 기준 음표 7개: 좁은 화면에서는 터치 영역(44px)을 지키며 두 줄로 */
 .refControl :global([role='radiogroup']) {
   flex-wrap: wrap;
   row-gap: 0;
@@ -668,7 +587,6 @@
   margin-left: calc(var(--space-2) * -1);
 }
 
-/* 소리 */
 .soundList {
   display: grid;
   margin: 0;
@@ -703,7 +621,6 @@
   accent-color: var(--accent);
 }
 
-/* 볼륨 */
 .volumes {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 4.5em;
@@ -736,7 +653,6 @@
   accent-color: var(--accent);
 }
 
-/* 내 프리셋 */
 .confirm {
   display: grid;
   gap: var(--space-2);
@@ -783,7 +699,6 @@
   color: var(--text-2);
 }
 
-/* ── 개발 모드 타이밍 디버그 ──────────────────────── */
 .debug {
   display: grid;
   gap: var(--space-2);
@@ -820,7 +735,6 @@
   color: var(--wrong);
 }
 
-/* ── 폴리리듬 ─────────────────────────────────── */
 .ratioRow {
   display: flex;
   flex-wrap: wrap;
@@ -885,7 +799,6 @@
   opacity: 0.4;
 }
 
-/* ── 변박 ─────────────────────────────────────── */
 .beatStatic {
   cursor: default;
 }
@@ -1032,7 +945,6 @@
   border-color: var(--wrong);
 }
 
-/* ── 좁은 화면 ─────────────────────────────────── */
 @media (max-width: 480px) {
   .main {
     padding: var(--space-4) var(--space-3);
@@ -1056,7 +968,6 @@
   .beat {
     min-width: 38px;
   }
-  /* 블록 행: 이동, 복제, 삭제 버튼을 요약 아래 줄로 */
   .blockItem {
     flex-wrap: wrap;
   }

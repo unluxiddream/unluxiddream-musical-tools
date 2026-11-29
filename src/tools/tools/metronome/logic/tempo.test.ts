@@ -44,9 +44,7 @@ describe('기준 음표 환산', () => {
   })
 
   it('환산 결과가 범위를 벗어나면 경계값으로 맞추고 실제 속도도 바뀐다', () => {
-    // 4분음표 200 → 8분음표 400은 범위 밖 → 8분음표 300 = 4분음표 150
     expect(changeReference(200, 'eighth')).toEqual({ quarterBpm: 150, display: 300, clamped: true })
-    // 4분음표 30 → 2분음표 15 → 20 (= 4분음표 40)
     expect(changeReference(30, 'half')).toEqual({ quarterBpm: 40, display: 20, clamped: true })
   })
 
@@ -98,14 +96,11 @@ describe('탭 템포', () => {
 
   it('간격 평균으로 계산하고 정수로 반올림한다 (소수점 없음)', () => {
     expect(run([0, 500, 1000, 1500]).tempo).toEqual({ value: 120, clamped: false })
-    // 평균 간격 (0 → 1490) / 3 = 496.67ms → 120.8 → 121
     expect(run([0, 490, 1000, 1490]).tempo?.value).toBe(121)
-    // 120.4 → 120
     expect(run([0, 498.3]).tempo?.value).toBe(120)
   })
 
   it('최근 8개 간격만 쓴다', () => {
-    // 처음 몇 번은 느리게(1000ms), 그 뒤 8번은 500ms
     const times = [0, 1000, 2000]
     for (let i = 1; i <= 8; i++) times.push(2000 + i * 500)
     const r = run(times)
@@ -117,7 +112,6 @@ describe('탭 템포', () => {
     const r = run([0, 500, 1000, 1000 + TAP_RESET_MS + 1])
     expect(r.state.length).toBe(1)
     expect(r.tempo).toBeNull()
-    // 2초 정각은 이어서 계산
     expect(run([0, TAP_RESET_MS]).tempo?.value).toBe(30)
   })
 

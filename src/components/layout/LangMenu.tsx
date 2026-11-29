@@ -3,11 +3,6 @@ import { fmt, LANG_META, LANGS, useLang, useStrings, type Lang } from '../../i18
 import { useSwitchLang } from './useSwitchLang'
 import s from './LangMenu.module.css'
 
-/**
- * 언어 드롭다운 (unluxiddream.com의 언어 메뉴와 같은 형태).
- * 버튼에는 현재 언어 코드(KO/EN/JP/CN), 펼치면 코드 + 언어 이름 목록.
- * 키보드: ↑/↓ 이동, Home/End, Esc 닫기.
- */
 export function LangMenu() {
   const strings = useStrings()
   const lang = useLang()
@@ -18,7 +13,6 @@ export function LangMenu() {
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([])
   const listId = useId()
 
-  // 바깥을 누르면 닫기
   useEffect(() => {
     if (!open) return
     const onDown = (e: PointerEvent) => {
@@ -28,7 +22,6 @@ export function LangMenu() {
     return () => document.removeEventListener('pointerdown', onDown)
   }, [open])
 
-  // 열리면 현재 언어 항목에 포커스
   useEffect(() => {
     if (open) itemRefs.current[LANGS.indexOf(lang)]?.focus({ preventScroll: true })
   }, [open, lang])

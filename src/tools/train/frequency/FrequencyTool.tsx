@@ -59,8 +59,8 @@ function FrequencyAnswer({ question, answer, grade, locked, onSubmit }: AnswerIn
       keyboardHint={t.keyboardHint}
       ticks={TICKS}
       format={formatRatio}
-      step={1 / 120} // 약 1/12 옥타브
-      bigStep={1 / 10} // 약 1 옥타브
+      step={1 / 120}
+      bigStep={1 / 10}
       initial={freqToRatio(1000)}
       locked={locked}
       onSubmit={(r) => onSubmit(ratioToFreq(r))}
@@ -83,14 +83,12 @@ function FrequencyFeedback({ grade }: FeedbackProps<FrequencyQuestion, number, F
 
 const frequencyQuiz: QuizDefinition<FrequencyQuestion, number, FrequencyGrade> = {
   toolId: TOOL_ID,
-  // 출제 범위는 난이도와 무관하게 20Hz~20kHz
   makeQuestion: (_d, rng) => ({ frequency: randomLogFrequency(QUESTION_RANGE.lo, QUESTION_RANGE.hi, rng) }),
   play: (q) =>
     playVoice({ toolId: TOOL_ID, createSource: sineSource(q.frequency), duration: DURATION, gainDb: LEVEL_DB }),
   grade: (q, a, d) => gradeFrequency(q.frequency, a, LEVELS[d].tol),
   AnswerInput: FrequencyAnswer,
   Feedback: FrequencyFeedback,
-  // 채점·기록은 옥타브로 저장하고, 화면에는 센트로 보여 준다 (예전 기록도 그대로 변환됨)
   formatError: (oct, strings) => fmt(strings.frequency.errorCents, { value: Math.round(octavesToCents(oct)) }),
 }
 

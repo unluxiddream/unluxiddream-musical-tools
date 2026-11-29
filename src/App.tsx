@@ -6,15 +6,9 @@ import CategoryPage from './pages/CategoryPage'
 import HomePage from './pages/HomePage'
 import ToolPage from './pages/ToolPage'
 
-// 자주 안 여는 페이지는 따로 불러온다 (툴 화면은 registry에서 각각 lazy)
 const AboutPage = lazy(() => import('./pages/AboutPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
-/**
- * 주소 구조: /{언어}/...  (ko, en, ja, zh)
- *   /ko/  /en/train/  /ja/train/frequency/  /zh/about/
- * 언어 접두사가 없는 주소는 LangRedirect가 알맞은 언어로 옮긴다.
- */
 export default function App() {
   return (
     <Suspense fallback={null}>

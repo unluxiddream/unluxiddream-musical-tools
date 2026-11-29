@@ -1,25 +1,14 @@
 import { useEffect, useRef } from 'react'
 import s from './WaveHero.module.css'
 
-/**
- * 첫 화면 히어로의 파형 모티프.
- * 서로 다른 주기·진폭·투명도의 사인파를 SVG로 겹쳐 그리고, 위상을 천천히 흘린다.
- * - 좌우 끝은 그라데이션으로 사라지게 해서 화면 가장자리에서 잘린 느낌이 없게 한다
- * - prefers-reduced-motion이면 정지한 한 장면만 그린다
- * - React 상태를 거치지 않고 path의 d 속성만 직접 바꿔서 리렌더 비용이 없다
- */
-
 const W = 1200
 const H = 280
 const MID = H / 2
 const POINTS = 160
 
 interface Wave {
-  /** 화면 폭 안의 주기 수 */
   cycles: number
-  /** 진폭 (높이의 절반 대비 비율) */
   amp: number
-  /** 위상 속도 (rad/s), 음수면 반대 방향 */
   speed: number
   phase: number
   width: number

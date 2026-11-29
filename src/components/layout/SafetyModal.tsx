@@ -7,7 +7,6 @@ import s from './SafetyModal.module.css'
 
 const ICONS = ['volume', 'headphones', 'alert'] as const
 
-/** 처음 소리를 낼 때 한 번만 보이는 안내 */
 export function SafetyModal() {
   const strings = useStrings()
   const open = useSafetyModalOpen()

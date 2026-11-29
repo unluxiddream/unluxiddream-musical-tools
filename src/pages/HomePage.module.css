@@ -11,7 +11,6 @@
   justify-items: start;
 }
 
-/* 아이브로: 앞에 짧은 막대 + 대문자 자간 */
 .eyebrow {
   display: flex;
   align-items: center;
@@ -69,7 +68,6 @@
     color 0.2s;
 }
 
-/* 주 버튼: 우상단 사선 컷 */
 .primary {
   border-color: var(--accent);
   background: var(--accent);
@@ -104,7 +102,6 @@
   gap: var(--space-5);
 }
 
-/* 섹션 머리: 아래 구분선 + 오른쪽 '전체 보기' */
 .sectionHead {
   display: flex;
   align-items: baseline;
@@ -121,7 +118,6 @@
   letter-spacing: -0.03em;
 }
 
-/* 제목 앞 사선 막대 */
 .sectionHead h2::before {
   content: '';
   flex: none;

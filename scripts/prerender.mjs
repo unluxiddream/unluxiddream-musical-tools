@@ -1,15 +1,3 @@
-/**
- * 빌드 후처리: 언어별 페이지를 실제 HTML 파일로 만들고 sitemap.xml을 쓴다.
- *
- * 왜 필요한가
- *   GitHub Pages는 파일이 없는 주소(/en/train/ 등)를 404.html로 응답한다. 화면은 앱이 그려 주지만
- *   HTTP 상태가 404라서 검색엔진이 그 페이지를 색인하지 않는다.
- *   그래서 페이지마다 dist/{언어}/{경로}/index.html을 만들어 200으로 응답되게 하고,
- *   각 파일에 그 언어의 <html lang>, 제목, 설명, 다른 언어 주소(hreflang)를 미리 적어 둔다.
- *   본문은 기존처럼 앱(JavaScript)이 그린다.
- *
- * 실행: npm run build 마지막 단계 (Node 22.18+ / 24: .ts 파일을 직접 불러올 수 있음)
- */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -24,7 +12,6 @@ const ORIGIN = 'https://tools.unluxiddream.com'
 const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
 const DICT = { ko, en, ja, zh }
 
-/** 색인할 페이지 목록. 준비 중인 툴은 내용이 없으므로 만들지 않는다. */
 const PAGES = [
   { path: '/', title: () => undefined, desc: (s) => s.meta.description, sitemap: true },
   { path: '/train', title: (s) => s.category.train.title, desc: (s) => s.meta.description, sitemap: true },
@@ -36,8 +23,6 @@ const PAGES = [
     desc: (s, lang) => `${s.tools[t.id].desc}${lang === 'ja' || lang === 'zh' ? '。' : '. '}${s.meta.description}`,
     sitemap: true,
   })),
-  // 툴 안의 하위 주소 (메트로놈의 폴리리듬, 변박 등). 새로고침해도 200으로 응답되게 파일을 만든다.
-  // 아직 준비 중인 화면(ready: false)은 색인하지 않는다 (noindex, sitemap 제외, canonical은 툴 첫 화면)
   ...TOOLS.filter((t) => t.status === 'ready' && t.subpaths).flatMap((t) =>
     t.subpaths.map((sub) => ({
       path: `/${t.category}/${t.id}/${sub.id}`,
@@ -60,7 +45,6 @@ function alternates(path) {
   ]
 }
 
-/** 링크 미리보기 이미지 (1200×630, 언어별 public/brand/og-{언어}.png) */
 function ogImage(lang) {
   const s = DICT[lang]
   return [
@@ -107,7 +91,6 @@ for (const lang of LANGS) {
   }
 }
 
-// 루트(/)는 언어를 골라 옮겨 주는 입구. 각 언어 첫 화면을 알려 둔다.
 writeFileSync(
   join(DIST, 'index.html'),
   render(template, {
@@ -126,7 +109,6 @@ writeFileSync(
   }),
 )
 
-// sitemap.xml: 모든 언어 페이지 + 언어별 대응 주소
 const urls = LANGS.flatMap((lang) =>
   PAGES.filter((p) => p.sitemap).map((p) =>
     [

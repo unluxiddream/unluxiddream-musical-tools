@@ -11,18 +11,10 @@ import s from './Header.module.css'
 
 const MENU_ID = 'site-menu'
 
-/**
- * 상단바: 로고 · 훈련/도구 탭 · (오른쪽) 볼륨 · 테마 · 언어 · ☰
- * ☰ 메뉴에는 모든 설정과 소개, 개발자 링크가 들어 있다 (별도 설정 페이지 없음).
- * 좁은 화면에서는 상단바의 빠른 조작이 차례로 숨는다 (메뉴 안에서 같은 조작 가능).
- *   <720px : 마스터 볼륨 숨김
- *   <560px : 테마 버튼, 언어 드롭다운 숨김 (메뉴 안에 언어 선택이 나타남)
- */
 export function Header() {
   const strings = useStrings()
   const lp = useLangPath()
   const { pathname } = useLocation()
-  // 메뉴는 연 경로에서만 열려 있다 → 다른 페이지로 이동하면 자동으로 닫힌다
   const [menuPath, setMenuPath] = useState<string | null>(null)
   const menuOpen = menuPath === pathname
   const wrapRef = useRef<HTMLDivElement>(null)
@@ -30,7 +22,6 @@ export function Header() {
 
   const closeMenu = () => setMenuPath(null)
 
-  // Esc로 닫고 ☰ 버튼으로 포커스, 메뉴 바깥을 누르면 닫기
   useEffect(() => {
     if (!menuOpen) return
     const onKey = (e: KeyboardEvent) => {
@@ -59,7 +50,6 @@ export function Header() {
       </a>
       <div className={`container ${s.bar}`}>
         <Link to={lp()} className={s.logo} aria-label={strings.nav.home}>
-          {/* 로고 이미지가 준비되면 public/brand/에 넣고 여기를 <img>로 교체 */}
           <Wordmark className={s.wordmark} />
         </Link>
 

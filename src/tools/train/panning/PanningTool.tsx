@@ -28,13 +28,11 @@ import s from './PanningTool.module.css'
 
 const TOOL_ID = 'panning'
 const DURATION = 2
-/** 핑크노이즈는 RMS -18dBFS로 만들어 두었으므로 0dB 기준에 흔들기만 더한다 */
 const BASE_DB = 0
 
 interface PanQuestion {
   pan: number
   levelDb: number
-  /** 같은 위치가 연달아 나와도 입력이 초기화되도록 */
   id: number
 }
 
@@ -112,7 +110,6 @@ function makePanningQuiz(sourceId: MonoSourceId): QuizDefinition<PanQuestion, nu
         gainDb: BASE_DB + source.trimDb + q.levelDb,
         pan: panToAudio(q.pan),
       }),
-    // 가장자리 보정 설정은 채점하는 순간의 값을 따른다
     grade: (q, a, d) => gradePan(q.pan, a, d, getSettings().panEdgeBonus),
     AnswerInput: PanAnswer,
     Feedback: PanFeedback,
@@ -122,7 +119,6 @@ function makePanningQuiz(sourceId: MonoSourceId): QuizDefinition<PanQuestion, nu
 
 function HeadphoneCheck({ sourceId }: { sourceId: MonoSourceId }) {
   const t = useStrings().panning
-  // 지금 울리고 있는 확인음. 다른 쪽을 누르면 이전 소리를 페이드아웃으로 바로 끊는다.
   const voiceRef = useRef<Voice | null>(null)
 
   useEffect(() => () => voiceRef.current?.stop(), [])

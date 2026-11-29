@@ -1,8 +1,3 @@
-/**
- * localStorage 래퍼.
- * 사파리 비공개 모드, 저장소 차단, 용량 초과, 깨진 JSON 등 어떤 경우에도 앱이 멈추지 않도록
- * 모든 읽기/쓰기를 try/catch로 감싼다. 실패하면 기본값으로 동작한다.
- */
 const PREFIX = 'unluxid:'
 
 export function readJSON<T>(key: string, fallback: T): T {
@@ -32,7 +27,6 @@ export function removeKey(key: string): void {
   }
 }
 
-/** 접두사로 시작하는 키를 모두 지운다 (예: 'records:') */
 export function removeByPrefix(prefix: string): void {
   try {
     const full = PREFIX + prefix

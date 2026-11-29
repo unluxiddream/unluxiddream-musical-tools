@@ -73,7 +73,7 @@ describe('세분 자동 해제', () => {
 
   it('쓸 수 없는 세분은 고를 수 없다', () => {
     expect(setSub(at(280), 4).sub).toBe(1)
-    expect(setSub(at(120), 6).sub).toBe(1) // 단순박자에 6분할 없음
+    expect(setSub(at(120), 6).sub).toBe(1)
   })
 
   it('박자를 바꿔서 선택지에 없는 세분이 되면 없음으로 (안내 없음)', () => {

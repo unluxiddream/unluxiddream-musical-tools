@@ -31,7 +31,6 @@
     box-shadow 0.3s var(--ease);
 }
 
-/* 호버 시: 안쪽 프레임 + 우상단 삼각형 */
 .corner {
   position: absolute;
   top: 0;
@@ -70,8 +69,6 @@
   outline-offset: 2px;
 }
 
-/* 준비 중: 누를 수 없는 카드. 줄무늬는 --line과 --bg-2를 반씩 섞은 옅은 색으로,
- * 줄무늬 위의 설명 글자도 대비 4.5:1 이상을 유지한다 (라이트, 다크 모두 계산으로 확인) */
 .disabled {
   background:
     repeating-linear-gradient(
@@ -124,7 +121,6 @@
   color: var(--text-2);
 }
 
-/* 준비 중: 제비꼬리 모양 태그 */
 .soon {
   padding: 1px 14px 1px 8px;
   background: var(--surface-2);

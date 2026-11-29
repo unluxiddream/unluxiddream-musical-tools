@@ -9,7 +9,6 @@ const SHAPE: Record<Exclude<ClickLevel, 'sub'>, { r: number; fill: boolean }> = 
   weak: { r: 7.5, fill: false },
 }
 
-/** 박 표시 두 줄 (레이어 A, B). 들리지 않는 레이어(뮤트, 솔로에서 빠짐)는 흐리게 */
 export function PolyBeatRows({ settings, pos }: { settings: PolySettings; pos: PolyPosition }) {
   const strings = useStrings()
   const t = strings.metronome

@@ -132,7 +132,7 @@ describe('템포 규칙과 마디', () => {
 
   it('그룹이 없는 블록은 박자별 기본 강세, 있으면 그룹대로', () => {
     const [plain, grouped] = seqOf('7/8, 7/8(3+2+2)').blocks
-    expect(blockAccents(plain, 'unit')).toEqual(['strong', 'weak', 'medium', 'weak', 'medium', 'weak', 'weak']) // 첫 프리셋 2+2+3
+    expect(blockAccents(plain, 'unit')).toEqual(['strong', 'weak', 'medium', 'weak', 'medium', 'weak', 'weak'])
     expect(blockAccents(grouped, 'unit')).toEqual(['strong', 'weak', 'weak', 'medium', 'weak', 'medium', 'weak'])
   })
 
@@ -143,7 +143,6 @@ describe('템포 규칙과 마디', () => {
   })
 
   it('쓸 수 없는 세분은 그 블록에서만 빠진다', () => {
-    // 4분음표 280: 4/4 박 0.214초 → 4분할 53.6ms(불가), 2/2 박 0.429초 → 4분할 107ms(가능)
     const s = seqOf('4/4, 2/2', { quarterBpm: 280, sub: 4 })
     expect(subSkipped(s, s.blocks[0])).toBe(true)
     expect(subSkipped(s, s.blocks[1])).toBe(false)
@@ -240,7 +239,6 @@ describe('스케줄러와 함께 (엔진은 그대로, 공급자만 새로)', ()
   }
 
   it('블록 경계가 정확하고, 반복이 꺼져 있으면 끝 이벤트로 멈춘다', () => {
-    // 4분음표 120: 2/4 (1초) → 3/8 (0.75초, 8분음표 0.25초)
     const s = seqOf('2/4, 3/8', { quarterBpm: 120, repeat: false })
     const r = run(() => s, (h) => h.advance(3))
     expect(r.audible).toEqual([0.1, 0.6, 1.1, 1.35, 1.6])
@@ -251,7 +249,6 @@ describe('스케줄러와 함께 (엔진은 그대로, 공급자만 새로)', ()
   it('반복이 켜져 있으면 처음 블록으로 돌아간다', () => {
     const s = seqOf('2/4, 3/8', { quarterBpm: 120, repeat: true })
     const r = run(() => s, (h) => h.advance(3))
-    // 2/4: 0.1, 0.6 / 3/8: 1.1, 1.35, 1.6 / 다시 2/4: 1.85, 2.35 / 3/8: 2.85
     expect(r.audible.slice(5, 8)).toEqual([1.85, 2.35, 2.85])
   })
 
@@ -260,13 +257,12 @@ describe('스케줄러와 함께 (엔진은 그대로, 공급자만 새로)', ()
     const r = run(
       () => s,
       (h) => {
-        h.advance(0.3) // 4/4 첫 박 0.1 울림, 다음 박 0.6
-        s = { ...s, blocks: moveBlock(s.blocks, 1, 0) } // 3/4가 앞으로
+        h.advance(0.3)
+        s = { ...s, blocks: moveBlock(s.blocks, 1, 0) }
         h.replan()
         h.advance(2)
       },
     )
-    // 0번 마디가 이제 3/4: 박 1(0.6), 박 2(1.1)까지, 다음 마디(4/4)는 1.6부터
     expect(r.audible.slice(0, 5)).toEqual([0.1, 0.6, 1.1, 1.6, 2.1])
     const cut = r.events.find((e) => e.kind === 'cut' && Math.abs(e.time - 1.6) < 1e-6)
     expect(cut?.kind === 'cut' && cut.bar.meta?.block).toBe(1)

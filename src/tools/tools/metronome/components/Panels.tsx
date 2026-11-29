@@ -61,8 +61,6 @@ function Field({ label, children, hint }: { label: string; children: ReactNode; 
   )
 }
 
-// ── 박자 ───────────────────────────────────────────
-
 interface MeterProps {
   settings: MetronomeSettings
   onMeter: (m: Meter) => void
@@ -70,7 +68,6 @@ interface MeterProps {
   onReference: (r: NoteValue) => void
 }
 
-/** 자주 쓰는 박자 + 분자, 분모 선택 (일반, 폴리리듬 공용) */
 export function MeterFields({ meter, onMeter }: { meter: Meter; onMeter: (m: Meter) => void }) {
   const t = useStrings().metronome.meter
   const numId = useId()
@@ -132,7 +129,6 @@ export function MeterFields({ meter, onMeter }: { meter: Meter; onMeter: (m: Met
   )
 }
 
-/** 템포 기준 음표 선택 (일반, 폴리리듬 공용) */
 export function ReferenceField({ value, onChange, hint }: { value: NoteValue; onChange: (r: NoteValue) => void; hint: string }) {
   const strings = useStrings()
   const t = strings.metronome.meter
@@ -202,8 +198,6 @@ export function MeterPanel({ settings, onMeter, onUnit, onReference }: MeterProp
     </Section>
   )
 }
-
-// ── 강세 ───────────────────────────────────────────
 
 interface AccentProps {
   settings: MetronomeSettings
@@ -292,8 +286,6 @@ export function AccentPanel({ settings, onGroups }: AccentProps) {
   )
 }
 
-// ── 세분과 스윙 ─────────────────────────────────────
-
 interface SubProps {
   settings: MetronomeSettings
   onSub: (sub: Subdivision) => void
@@ -369,8 +361,6 @@ export function SubdivisionPanel({ settings, onSub, onSwing }: SubProps) {
   )
 }
 
-// ── 소리 ───────────────────────────────────────────
-
 interface SoundProps {
   value: SoundId
   onChange: (id: SoundId) => void
@@ -406,12 +396,9 @@ export function SoundPanel({ value, onChange, onPreview }: SoundProps) {
   )
 }
 
-// ── 볼륨 ───────────────────────────────────────────
-
 interface VolumeProps {
   value: LevelVolumes
   onChange: (v: LevelVolumes) => void
-  /** 보여 줄 레벨 (폴리리듬은 강, 약만) */
   levels?: readonly ('strong' | 'medium' | 'weak' | 'sub')[]
 }
 
@@ -469,8 +456,6 @@ export function VolumePanel({ value, onChange, levels = ALL_LEVELS }: VolumeProp
   )
 }
 
-// ── 단축키 ─────────────────────────────────────────
-
 export function ShortcutsPanel() {
   const t = useStrings().metronome.shortcuts
   return (
@@ -483,8 +468,6 @@ export function ShortcutsPanel() {
     </Section>
   )
 }
-
-// ── 화면과 재생 ─────────────────────────────────────
 
 interface DisplayProps {
   flash: FlashMode

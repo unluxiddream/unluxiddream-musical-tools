@@ -6,7 +6,6 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* 하단 헤어라인: 가운데가 진하고 양 끝이 사라지는 선 */
 .header::after {
   content: '';
   position: absolute;
@@ -18,7 +17,6 @@
   pointer-events: none;
 }
 
-/* 키보드로 포커스했을 때만 보이는 '본문으로 건너뛰기' */
 .skip {
   position: fixed;
   left: 8px;
@@ -66,8 +64,6 @@
   letter-spacing: -0.03em;
 }
 
-
-/* ── 탭: 하단 3px 막대 + 활성 탭 상단의 작은 삼각형 ── */
 .tabs {
   display: flex;
   align-items: stretch;
@@ -133,14 +129,12 @@
   }
 }
 
-/* ── 볼륨 (테마 버튼 바로 왼쪽) ── */
 .volume {
   display: flex;
   align-items: center;
   margin-right: var(--space-1);
 }
 
-/* ── 오른쪽 컨트롤 ── */
 .right {
   display: flex;
   align-items: center;
@@ -153,13 +147,11 @@
   display: inline-flex;
 }
 
-/* ☰ 버튼 + 메뉴 패널 (패널은 이 요소 기준으로 오른쪽 정렬해 펼쳐진다) */
 .menuWrap {
   position: relative;
   display: inline-flex;
 }
 
-/* ── 반응형: 좁아질수록 상단바의 빠른 조작을 숨긴다 (메뉴 안에서 같은 조작 가능) ── */
 @media (max-width: 719px) {
   .volume {
     display: none;
@@ -173,7 +165,6 @@
   }
 }
 
-/* 좁은 화면: 로고, 탭 간격을 줄여 한 줄에 맞춘다 (영어 'Train' 기준으로 검증) */
 @media (max-width: 479px) {
   .bar {
     gap: var(--space-2);

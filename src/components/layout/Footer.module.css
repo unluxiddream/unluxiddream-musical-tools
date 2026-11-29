@@ -1,4 +1,3 @@
-/* 공식 사이트(unluxiddream.com) 푸터와 같은 배치 */
 .footer {
   margin-top: auto;
   border-top: 1px solid var(--line);
@@ -53,7 +52,6 @@
   list-style: none;
 }
 
-/* 보이는 아이콘은 22px, 터치 영역은 44px */
 .social a {
   display: grid;
   place-items: center;
@@ -103,7 +101,6 @@
   color: var(--accent-ink);
 }
 
-/* SNS 아이콘 줄(터치 영역 44px)과 같은 높이로 만들어 세로 가운데를 맞춘다 */
 .copy {
   display: flex;
   align-items: center;
@@ -112,7 +109,6 @@
   color: var(--muted);
 }
 
-/* 좁은 화면: 오른쪽 묶음을 아래로 내리고 왼쪽 정렬 */
 @media (max-width: 560px) {
   .meta {
     align-items: flex-start;

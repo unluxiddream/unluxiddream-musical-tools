@@ -15,22 +15,16 @@ interface Props<Q, A, G extends Grade> {
   def: QuizDefinition<Q, A, G>
   title: string
   intro: string
-  /** 난이도별 출제·인정 범위 설명 */
   infoLine: (d: Difficulty) => ReactNode
-  /** 패널 위에 보이는 주의 문구 (소리를 내기 전에 읽어야 하는 것) */
   notices?: ReactNode
-  /** 패널 아래에 보이는 참고 안내 */
   footnotes?: ReactNode
-  /** 세트 시작 전에만 보이는 준비 영역 (헤드폰 확인, 소스 선택 등) */
   setup?: ReactNode
 }
-
 
 function isDifficulty(v: unknown): v is Difficulty {
   return typeof v === 'number' && (DIFFICULTIES as readonly number[]).includes(v)
 }
 
-/** 키 입력이 글자 입력란에서 일어났는지 */
 function isTextEntry(el: EventTarget | null): boolean {
   if (!(el instanceof HTMLElement)) return false
   if (el.isContentEditable) return true
@@ -39,7 +33,6 @@ function isTextEntry(el: EventTarget | null): boolean {
   return false
 }
 
-/** Enter를 눌렀을 때 그 요소 자체의 동작(버튼 누르기 등)을 우선해야 하는지 */
 function ownsEnter(el: EventTarget | null): boolean {
   if (!(el instanceof HTMLElement)) return false
   return !!el.closest('button, a, [role="radio"], [data-owns-enter="true"]')
@@ -80,18 +73,13 @@ export function QuizShell<Q, A, G extends Grade>({
     writeJSON(diffKey, d)
   }
 
-  // 포커스 이동: 제출 후엔 "다음" 버튼, 새 문제엔 답 입력, 결과엔 "다시" 버튼으로
   useEffect(() => {
-    // preventScroll: 포커스를 옮겨도 화면은 움직이지 않게 한다.
-    // (기본 focus()는 그 요소가 화면 밖이면 페이지를 그 위치까지 스크롤한다.
-    //  답을 클릭하는 순간 화면 아래의 "다음 문제" 버튼으로 페이지가 튀던 원인)
     const opts: FocusOptions = { preventScroll: true }
     if (phase === 'answered') nextRef.current?.focus(opts)
     if (phase === 'question') answerAreaRef.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus(opts)
     if (phase === 'summary') restartRef.current?.focus(opts)
   }, [phase, items.length])
 
-  // 단축키: Space = 다시 듣기, Enter = 다음 문제
   const { replay, next } = session
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

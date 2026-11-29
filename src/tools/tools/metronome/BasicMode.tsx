@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useState } from 'react'
+import { IconMenu } from '../../../components/ui/IconMenu'
 import { fmt, useStrings } from '../../../i18n'
 import { readJSON, writeJSON } from '../../../lib/storage'
 import { FlashOverlay, MessageLine, Transport } from './common'
@@ -25,7 +26,6 @@ import {
 import { PresetPanel } from './components/PresetPanel'
 import { TempoControl } from './components/TempoControl'
 import { TempoGrid } from './components/TempoGrid'
-import { Toolbar } from './components/Toolbar'
 import { clampSwing } from './logic/bar'
 import {
   applyGroups,
@@ -55,7 +55,6 @@ export default function BasicMode() {
   const reducedMotion = useReducedMotion()
   const { ref: flashRef, flash } = useFlash(settings.flash, reducedMotion)
 
-  // 마지막 설정 자동 저장
   useEffect(() => {
     writeJSON(SETTINGS_KEY, settings)
   }, [settings])
@@ -77,7 +76,8 @@ export default function BasicMode() {
   return (
     <>
       <FlashOverlay flashRef={flashRef} />
-      <Toolbar
+      <IconMenu
+        className={s.toolbar}
         label={t.toolbar}
         items={[
           {

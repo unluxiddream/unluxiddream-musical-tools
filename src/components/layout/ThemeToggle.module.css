@@ -13,7 +13,6 @@
     color 0.2s;
 }
 
-/* 터치 영역 44px */
 .toggle::before {
   content: '';
   position: absolute;

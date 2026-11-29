@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useState } from 'react'
 import { dbToGain } from '../../../audio/gain'
+import { IconMenu } from '../../../components/ui/IconMenu'
 import { fmt, useStrings } from '../../../i18n'
 import { readJSON, writeJSON } from '../../../lib/storage'
 import { FlashOverlay, MessageLine, Transport } from './common'
@@ -9,7 +10,6 @@ import { PolyBeatRows } from './components/PolyBeatRows'
 import { PresetPanel } from './components/PresetPanel'
 import { TempoControl } from './components/TempoControl'
 import { TempoGrid } from './components/TempoGrid'
-import { Toolbar } from './components/Toolbar'
 import {
   SETTINGS_KEY,
   TimingDebug,
@@ -45,12 +45,10 @@ import s from './MetronomeTool.module.css'
 const POLY_KEY = 'metronome:poly'
 const PRESETS_KEY = 'metronome:poly:presets'
 
-/** 마디에 영향을 주는 설정 (볼륨, 솔로, 뮤트는 예약하는 순간에 반영하므로 넣지 않는다) */
 function barKey(p: PolySettings): string {
   return JSON.stringify([p.quarterBpm, p.ref, p.span, p.meter, p.layers.map((l) => [l.count, l.sound, l.pan])])
 }
 
-/** 저장된 폴리리듬 설정 + 일반 모드와 공유하는 템포, 기준 음표 */
 function loadPoly(): PolySettings {
   const basic = sanitizeSettings(readJSON<unknown>(SETTINGS_KEY, null))
   const raw = readJSON<Record<string, unknown> | null>(POLY_KEY, null) ?? {}
@@ -67,7 +65,6 @@ export default function PolyMode() {
   const reducedMotion = useReducedMotion()
   const { ref: flashRef, flash } = useFlash(settings.flash, reducedMotion)
 
-  // 자동 저장. 템포와 기준 음표는 일반 모드 설정에도 써 넣는다 (두 모드가 공유)
   useEffect(() => {
     writeJSON(POLY_KEY, settings)
   }, [settings])
@@ -138,7 +135,8 @@ export default function PolyMode() {
   return (
     <>
       <FlashOverlay flashRef={flashRef} />
-      <Toolbar
+      <IconMenu
+        className={s.toolbar}
         label={t.toolbar}
         items={[
           {

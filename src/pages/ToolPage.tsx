@@ -7,14 +7,12 @@ import { useDocumentTitle } from '../lib/useDocumentTitle'
 import { findTool, toolSubpath, toolText, type ToolCategory } from '../tools/registry'
 import s from './Page.module.css'
 
-/** /train/:toolId, /tools/:toolId — 레지스트리에서 툴을 찾아 lazy 컴포넌트를 띄운다 */
 export default function ToolPage({ category }: { category: ToolCategory }) {
   const strings = useStrings()
   const t = strings.toolPage
   const lp = useLangPath()
   const params = useParams()
   const found = findTool(category, params.toolId)
-  // 툴에 없는 하위 주소(/tools/metronome/xyz)는 존재하지 않는 툴로
   const tool = found && toolSubpath(found, params['*']) !== null ? found : undefined
   const name = tool ? toolText(strings, tool.id).name : undefined
   useDocumentTitle(name ?? t.notFoundTitle)

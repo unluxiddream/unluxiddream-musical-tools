@@ -4,7 +4,6 @@
   padding-block: var(--space-6) var(--space-8);
 }
 
-/* 페이지 머리: 아래 구분선 + 끝이 사선인 굵은 막대 */
 .head {
   position: relative;
   display: grid;
@@ -149,7 +148,6 @@
   font-size: var(--fs-sm);
 }
 
-/* ── 진행 중 ── */
 .session {
   display: grid;
   gap: var(--space-4);
@@ -252,7 +250,6 @@
   border-top: 1px solid var(--line);
 }
 
-/* ── 결과 ── */
 .summary {
   display: grid;
   gap: var(--space-4);
@@ -265,7 +262,6 @@
   font-size: var(--fs-xl);
 }
 
-/* 제목 앞 사선 막대 */
 .summaryTitle::before {
   content: '';
   flex: none;
@@ -348,7 +344,6 @@
   background: var(--wrong-soft);
 }
 
-/* 단축키 안내: 한 줄에 하나씩 (문구의 \n을 줄바꿈으로) */
 .shortcuts {
   color: var(--muted);
   font-size: var(--fs-xs);

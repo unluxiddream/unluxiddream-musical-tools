@@ -1,9 +1,5 @@
 import { NOTE_VALUES, type NoteValue } from '../logic/tempo'
 
-/**
- * 음표 기호 (SVG). 유니코드 음악 기호(𝅗𝅥 등)는 글꼴에 따라 깨져 보여서 직접 그린다.
- * 글자 크기에 맞춰 커지고, 색은 currentColor.
- */
 export function NoteGlyph({ value, label, className }: { value: NoteValue; label?: string; className?: string }) {
   const base = value.replace('.', '') as 'half' | 'quarter' | 'eighth' | 'sixteenth'
   const dotted = value.endsWith('.')

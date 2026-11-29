@@ -1,8 +1,3 @@
-/**
- * 일반 메트로놈 설정과 상태 전환 (순수 함수, 테스트 대상)
- *
- * 화면은 이 함수들로만 설정을 바꾼다. 각 함수는 새 설정과, 사용자에게 알릴 안내(있다면)를 돌려준다.
- */
 import { DEFAULT_SOUND, isSoundId, type SoundId } from '../../../../audio/sounds'
 import {
   beatSeconds,
@@ -31,9 +26,7 @@ import { changeReference, displayTempo, isNoteValue, setDisplayTempo, TEMPO_MAX,
 export type FlashMode = 'off' | 'first' | 'all'
 
 export interface LevelVolumes {
-  /** 메트로놈 전체 볼륨 0~1 (슬라이더 위치, dB 곡선으로 변환) */
   master: number
-  /** 레벨별 볼륨(dB) */
   strong: number
   medium: number
   weak: number
@@ -44,18 +37,13 @@ export const LEVEL_DB_MIN = -30
 export const LEVEL_DB_MAX = 0
 
 export interface MetronomeSettings {
-  /** 4분음표 기준 BPM (실제 속도). 화면 숫자는 ref에 맞게 환산 */
   quarterBpm: number
   meter: Meter
-  /** 복합박자 클릭 단위 (단순박자에서는 무시) */
   unit: ClickUnit
-  /** 템포 기준 음표 */
   ref: NoteValue
   accents: AccentLevel[]
-  /** 고른 강세 그룹 프리셋 id 또는 직접 입력한 그룹 문자열. 손으로 고치면 null */
   groups: string | null
   sub: Subdivision
-  /** 스윙 % (50~75, 2분할에서만) */
   swing: number
   sound: SoundId
   volume: LevelVolumes
@@ -82,7 +70,6 @@ export const DEFAULT_METRONOME: MetronomeSettings = {
   countIn: false,
 }
 
-/** 사용자에게 알릴 안내 */
 export type Notice =
   | { kind: 'clamped'; value: number }
   | { kind: 'subOff' }
@@ -98,12 +85,10 @@ export function beatSec(s: MetronomeSettings): number {
   return beatSeconds(s.quarterBpm, s.meter, s.unit)
 }
 
-/** 화면 템포 숫자 */
 export function shownTempo(s: MetronomeSettings): number {
   return displayTempo(s.quarterBpm, s.ref)
 }
 
-/** 세분이 지금 박자, 템포에서 쓸 수 없으면 없음으로 */
 function fixSub(s: MetronomeSettings, notices: Notice[]): MetronomeSettings {
   if (s.sub === 1) return s
   if (!subdivisionOptions(s.meter, s.unit).includes(s.sub)) return { ...s, sub: 1 }
@@ -114,7 +99,6 @@ function fixSub(s: MetronomeSettings, notices: Notice[]): MetronomeSettings {
   return s
 }
 
-/** 화면 숫자로 템포를 정한다 (범위 밖은 경계값 + 안내) */
 export function setTempo(s: MetronomeSettings, display: number): Change {
   const notices: Notice[] = []
   const r = setDisplayTempo(display, s.ref)
@@ -122,7 +106,6 @@ export function setTempo(s: MetronomeSettings, display: number): Change {
   return { settings: fixSub({ ...s, quarterBpm: r.quarterBpm }, notices), notices }
 }
 
-/** 기준 음표 변경: 실제 속도 유지, 숫자만 환산 (범위 밖이면 경계값 + 안내) */
 export function setReference(s: MetronomeSettings, ref: NoteValue): Change {
   const notices: Notice[] = []
   const r = changeReference(s.quarterBpm, ref)
@@ -130,7 +113,6 @@ export function setReference(s: MetronomeSettings, ref: NoteValue): Change {
   return { settings: fixSub({ ...s, ref, quarterBpm: r.quarterBpm }, notices), notices }
 }
 
-/** 박자 또는 클릭 단위 변경: 기준 음표, 강세를 기본값으로. 실제 속도(4분음표 길이)는 유지 */
 function changeMeterOrUnit(s: MetronomeSettings, meter: Meter, unit: ClickUnit): Change {
   const next: MetronomeSettings = { ...s, meter, unit, accents: defaultAccents(meter, unit), groups: null }
   const r = setReference(next, defaultReference(meter, unit))
@@ -146,13 +128,11 @@ export function setUnit(s: MetronomeSettings, unit: ClickUnit): Change {
   return changeMeterOrUnit(s, s.meter, unit)
 }
 
-/** 강세 그룹 적용 (null = 첫 박만). id는 프리셋 id 또는 입력 문자열 */
 export function applyGroups(s: MetronomeSettings, groups: readonly number[] | null, id: string): MetronomeSettings {
   const beats = beatsPerBar(s.meter, s.unit)
   return { ...s, accents: groups ? accentsFromGroups(groups) : firstOnly(beats), groups: id }
 }
 
-/** 박 하나의 강세를 순환 (손으로 고치면 프리셋 선택 표시는 지운다) */
 export function cycleAccent(s: MetronomeSettings, beat: number): MetronomeSettings {
   if (beat < 0 || beat >= s.accents.length) return s
   const accents = s.accents.map((l, i) => (i === beat ? nextLevel(l) : l))
@@ -164,12 +144,9 @@ export function setSub(s: MetronomeSettings, sub: Subdivision): MetronomeSetting
   return { ...s, sub }
 }
 
-// ── 저장값 검증 ───────────────────────────────────
-
 const num = (v: unknown, min: number, max: number, fallback: number) =>
   typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max ? v : fallback
 
-/** 저장된 값을 검증해서 설정으로. 깨진 값은 기본값으로 바꾼다 */
 export function sanitizeSettings(raw: unknown): MetronomeSettings {
   const d = DEFAULT_METRONOME
   if (!raw || typeof raw !== 'object') return d
@@ -182,7 +159,6 @@ export function sanitizeSettings(raw: unknown): MetronomeSettings {
       : d.meter
   const unit: ClickUnit = r.unit === 'unit' || r.unit === 'big' ? r.unit : d.unit
   const ref = isNoteValue(r.ref) ? r.ref : defaultReference(meter, unit)
-  // 화면 숫자가 범위 안에 들어오는 4분음표 BPM만 받는다
   const q = typeof r.quarterBpm === 'number' && Number.isFinite(r.quarterBpm) ? r.quarterBpm : d.quarterBpm
   const quarterBpm = setDisplayTempo(Math.min(TEMPO_MAX, Math.max(TEMPO_MIN, displayTempo(q, ref))), ref).quarterBpm
 
@@ -213,12 +189,9 @@ export function sanitizeSettings(raw: unknown): MetronomeSettings {
   return fixSub(s, [])
 }
 
-// ── 내 프리셋 ─────────────────────────────────────
-
 export const PRESET_MAX = 20
 export const PRESET_NAME_MAX = 30
 
-/** 내 프리셋. 모드마다 설정 모양이 달라 T로 받는다 (목록도 모드별로 따로 저장) */
 export interface UserPreset<T = MetronomeSettings> {
   name: string
   settings: T
@@ -247,7 +220,6 @@ export type SavePresetResult<T> =
   | { ok: true; presets: UserPreset<T>[] }
   | { ok: false; reason: 'empty' | 'full' | 'exists' }
 
-/** 저장. 같은 이름이 있으면 overwrite가 true일 때만 덮어쓴다 */
 export function savePreset<T>(
   presets: readonly UserPreset<T>[],
   name: string,

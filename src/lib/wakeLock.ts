@@ -1,12 +1,3 @@
-/**
- * 화면 꺼짐 방지 (Screen Wake Lock API).
- * 지원하지 않거나 거부되면 조용히 무시한다. 탭이 숨겨지면 브라우저가 자동으로 해제하므로,
- * 다시 보일 때 요청한다.
- *
- *   const release = keepScreenOn()
- *   ...
- *   release()
- */
 interface WakeLockSentinelLike {
   release(): Promise<void>
 }

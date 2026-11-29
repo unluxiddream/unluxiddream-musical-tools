@@ -52,10 +52,8 @@ describe('가장자리 보정', () => {
   })
 
   it('보정이 채점에 반영된다', () => {
-    // 최상 ±3 → R90은 보정되어 ±3.75: 오차 3은 정답, 4는 오답
     expect(gradePan(90, 94, 5, true).correct).toBe(false)
     expect(gradePan(90, 93, 5, true).correct).toBe(true)
-    // 중 ±12 → ±15
     expect(gradePan(-80, -95, 3, true).correct).toBe(true)
     expect(gradePan(-80, -95, 3, false).correct).toBe(false)
   })

@@ -1,4 +1,3 @@
-/** 선 아이콘 모음 (24×24, stroke 기반, currentColor). 외부 아이콘 라이브러리 없이 직접 그렸다. */
 const PATHS = {
   sine: 'M2 12c2.5-7 5-7 7.5 0s5 7 7.5 0 4-5 5-3',
   pan: 'M3 12h18M12 7v10M5 9l-3 3 3 3M19 9l3 3-3 3',
@@ -14,11 +13,9 @@ const PATHS = {
   convert: 'M4 8h13l-3-3M20 16H7l3 3',
   meter: 'M4 18a8 8 0 1 1 16 0M12 18l4-6M4 18h16',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5',
-  // 그룹
   score: 'M2 6h20M2 10h20M2 14h20M2 18h20M16 17V3l4 2',
   fork: 'M9 2v8a3 3 0 0 0 6 0V2M12 13v6M9 22h6M12 19v3',
   fader: 'M6 3v18M12 3v18M18 3v18M4 13h4v4H4zM10 6h4v4h-4zM16 10h4v4h-4z',
-  // 툴
   interval: 'M8 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM8 19V6M22 13a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM22 13V3M8 6l14-3',
   scale: 'M3 20h4v-4h4v-4h4V8h4V4h2',
   voices: 'M3 5c4 0 6 2 9 2s5-2 9-2M3 10c4 0 6 1 9 1s5 1 9 1M3 15c4 0 6-1 9-1s5 2 9 2M3 20h18',
@@ -67,7 +64,6 @@ interface IconProps {
   size?: number
   strokeWidth?: number
   className?: string
-  /** 의미 있는 아이콘이면 label을 준다. 없으면 장식으로 숨긴다. */
   label?: string
 }
 
