@@ -451,6 +451,8 @@ export const ko = {
     interval: {
       quality: { P: '완전', M: '장', m: '단', A: '증', d: '감', AA: '겹증', dd: '겹감' },
       name: '{quality}{number}도',
+      /** 도수 숫자 표기: arabic | ordinal(영어 서수) | hanzi(한자 숫자) */
+      numbers: 'arabic',
     },
     history: {
       title: '코드 진행',
@@ -477,7 +479,7 @@ export const ko = {
       octaveUp: '한 옥타브 위로',
       below: '왼쪽 화면 밖에 누적된 음 {n}개 쪽으로 이동',
       above: '오른쪽 화면 밖에 누적된 음 {n}개 쪽으로 이동',
-      middleC: '가온 다',
+      middleC: '가온 도',
       reset: '리셋',
       resetHint: 'Backspace: 리셋',
       play: '코드 듣기',
@@ -503,8 +505,8 @@ export const ko = {
       dim: '디미니시',
       aug: '어그먼트',
       octave: '옥타브 이름',
-      scientific: '가온 다 = C4(기본)',
-      yamaha: '가온 다 = C3(MIDI)',
+      scientific: '가온 도 = C4(기본)',
+      yamaha: '가온 도 = C3(MIDI)',
       german: '독일식 음이름 (B = B♭, H = B)',
       movable: '계이름을 이동도로 해석 (도 = Key의 으뜸음)',
       movableDisabled: '조를 지정하면 켤 수 있습니다.',
