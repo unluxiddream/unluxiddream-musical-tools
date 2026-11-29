@@ -8,7 +8,8 @@ import { ResultBadge } from './components/ResultBadge'
 import { loadRecords, type SetRecord } from './records'
 import { currentStreak } from './summary'
 import { DIFFICULTIES, SET_SIZE, type Difficulty, type Grade, type QuizDefinition } from './types'
-import { useQuizSession } from './useQuizSession'
+import { isTextEntry, ownsEnter } from './keys'
+import { useQuizSession, type Phase } from './useQuizSession'
 import s from './QuizShell.module.css'
 
 interface Props<Q, A, G extends Grade> {
@@ -19,23 +20,18 @@ interface Props<Q, A, G extends Grade> {
   notices?: ReactNode
   footnotes?: ReactNode
   setup?: ReactNode
+  /** 기본 다시 듣기 버튼 대신 넣을 재생 영역 (def.play가 없는 툴) */
+  player?: (ctx: { question: Q; phase: Phase }) => ReactNode
+  /** 문제 안내 문구 (기본: 그래프를 클릭하십시오) */
+  prompt?: string
+  /** 단축키 안내 (기본: 다시 듣기 Space, 다음 문제 Enter) */
+  shortcuts?: string
+  /** 세트 결과 아래에 붙는 안내 */
+  summaryNotes?: ReactNode
 }
 
 function isDifficulty(v: unknown): v is Difficulty {
   return typeof v === 'number' && (DIFFICULTIES as readonly number[]).includes(v)
-}
-
-function isTextEntry(el: EventTarget | null): boolean {
-  if (!(el instanceof HTMLElement)) return false
-  if (el.isContentEditable) return true
-  if (el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) return true
-  if (el instanceof HTMLInputElement) return !['button', 'checkbox', 'radio', 'range'].includes(el.type)
-  return false
-}
-
-function ownsEnter(el: EventTarget | null): boolean {
-  if (!(el instanceof HTMLElement)) return false
-  return !!el.closest('button, a, [role="radio"], [data-owns-enter="true"]')
 }
 
 export function QuizShell<Q, A, G extends Grade>({
@@ -46,6 +42,10 @@ export function QuizShell<Q, A, G extends Grade>({
   notices,
   footnotes,
   setup,
+  player,
+  prompt,
+  shortcuts,
+  summaryNotes,
 }: Props<Q, A, G>) {
   const strings = useStrings()
   const t = strings.quiz
@@ -86,7 +86,7 @@ export function QuizShell<Q, A, G extends Grade>({
       if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return
       if (isTextEntry(e.target)) return
       if (document.querySelector('dialog[open]')) return
-      if (e.key === ' ' && inSet) {
+      if (e.key === ' ' && inSet && def.play) {
         e.preventDefault()
         replay()
       } else if (e.key === 'Enter' && phase === 'answered' && !ownsEnter(e.target)) {
@@ -96,7 +96,7 @@ export function QuizShell<Q, A, G extends Grade>({
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [inSet, phase, replay, next])
+  }, [inSet, phase, replay, next, def.play])
 
   const AnswerInput = def.AnswerInput
   const Feedback = def.Feedback
@@ -131,7 +131,13 @@ export function QuizShell<Q, A, G extends Grade>({
         {phase === 'idle' && (
           <div className={s.idle}>
             {setup && <div className={s.setup}>{setup}</div>}
-            <RecordsView toolId={def.toolId} difficulty={difficulty} formatError={def.formatError} />
+            <RecordsView
+              toolId={def.toolId}
+              difficulty={difficulty}
+              formatError={def.formatError}
+              errorLabel={def.errorLabel}
+              passMark={def.passMark}
+            />
             <div className={s.startRow}>
               <Button variant="primary" size="lg" icon="play" onClick={session.start}>
                 {t.start}
@@ -170,12 +176,19 @@ export function QuizShell<Q, A, G extends Grade>({
               </dl>
             </div>
 
-            <div className={s.playRow}>
-              <Button variant="secondary" icon="replay" onClick={session.replay} aria-keyshortcuts="Space">
-                {playing ? t.playing : t.replay}
-              </Button>
-              {phase === 'question' && <span className={s.prompt}>{t.answerPrompt}</span>}
-            </div>
+            {player ? (
+              <>
+                {player({ question: current.question, phase })}
+                {phase === 'question' && prompt && <p className={s.prompt}>{prompt}</p>}
+              </>
+            ) : (
+              <div className={s.playRow}>
+                <Button variant="secondary" icon="replay" onClick={session.replay} aria-keyshortcuts="Space">
+                  {playing ? t.playing : t.replay}
+                </Button>
+                {phase === 'question' && <span className={s.prompt}>{prompt ?? t.answerPrompt}</span>}
+              </div>
+            )}
 
             <div ref={answerAreaRef} className={s.answer}>
               <AnswerInput
@@ -230,6 +243,7 @@ export function QuizShell<Q, A, G extends Grade>({
                 <span className={s.summaryLevel}>, {t.levels[difficulty]}</span>
               </span>
             </h2>
+            {def.passMark !== undefined && <PassBadge passed={result.summary.correct >= def.passMark} />}
             {result.isNewBest && (
               <p className={s.newBest}>
                 <Icon name="trophy" size={18} /> {t.newBest}
@@ -244,7 +258,7 @@ export function QuizShell<Q, A, G extends Grade>({
                 </span>
               </div>
               <div>
-                <dt>{t.meanError}</dt>
+                <dt>{def.errorLabel?.(strings) ?? t.meanError}</dt>
                 <dd className="tnum">{def.formatError(result.summary.meanError, strings)}</dd>
               </div>
               <div>
@@ -262,6 +276,7 @@ export function QuizShell<Q, A, G extends Grade>({
                 </li>
               ))}
             </ol>
+            {summaryNotes && <div className={s.summaryNotes}>{summaryNotes}</div>}
             <div className={s.actions}>
               <Button variant="ghost" onClick={session.quit}>
                 {t.changeDifficulty}
@@ -273,7 +288,7 @@ export function QuizShell<Q, A, G extends Grade>({
           </div>
         )}
 
-        <p className={s.shortcuts}>{t.shortcuts}</p>
+        <p className={s.shortcuts}>{shortcuts ?? t.shortcuts}</p>
       </section>
 
       {footnotes && <div className={s.notices}>{footnotes}</div>}
@@ -281,20 +296,41 @@ export function QuizShell<Q, A, G extends Grade>({
   )
 }
 
+function PassBadge({ passed }: { passed: boolean }) {
+  const t = useStrings().quiz
+  return (
+    <p className={`${s.pass} ${passed ? s.passOk : s.passNo}`}>
+      <Icon name={passed ? 'check' : 'cross'} size={18} strokeWidth={2.5} />
+      {passed ? t.pass : t.fail}
+    </p>
+  )
+}
+
 function RecordsView({
   toolId,
   difficulty,
   formatError,
+  errorLabel,
+  passMark,
 }: {
   toolId: string
   difficulty: Difficulty
   formatError: (n: number, strings: Strings) => string
+  errorLabel?: (strings: Strings) => string
+  passMark?: number
 }) {
   const strings = useStrings()
   const t = strings.quiz
   const rec = loadRecords(toolId)[difficulty]
-  const line = (r: SetRecord) =>
-    fmt(t.recordLine, { correct: r.correct, total: r.total, error: formatError(r.meanError, strings) })
+  const line = (r: SetRecord) => {
+    const base = fmt(t.recordLine, {
+      correct: r.correct,
+      total: r.total,
+      label: errorLabel?.(strings) ?? t.meanError,
+      error: formatError(r.meanError, strings),
+    })
+    return passMark === undefined ? base : `${base}, ${r.correct >= passMark ? t.pass : t.fail}`
+  }
 
   return (
     <div className={s.records}>

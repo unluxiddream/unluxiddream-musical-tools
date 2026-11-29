@@ -1,0 +1,240 @@
+/* A/D 비교 */
+
+.compare {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sides {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.side {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 72px;
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid var(--control-line);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.12s var(--ease),
+    border-color 0.12s var(--ease);
+}
+
+.side:hover {
+  border-color: var(--accent);
+}
+
+.sideKey {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid currentColor;
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.sideText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sideName {
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+
+.sideState {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+/* 지금 듣는 쪽: 재생 중이면 채운 색, 정지 중이면 테두리만 */
+.sidePlaying {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.sidePlaying:hover {
+  border-color: var(--accent-hover);
+}
+
+.sidePlaying .sideState {
+  color: var(--on-accent);
+}
+
+.sideStopped {
+  border: 2px dashed var(--accent);
+  background: var(--accent-soft);
+}
+
+/* 재생 중 표시: 막대 세 개가 오르내린다 */
+.wave {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 3px 40% no-repeat,
+    linear-gradient(currentColor, currentColor) 50% 100% / 3px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 100% / 3px 70% no-repeat;
+  animation: wave 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes wave {
+  to {
+    background-size:
+      3px 90%,
+      3px 35%,
+      3px 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave {
+    animation: none;
+  }
+}
+
+.transport {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  width: 72px;
+  padding: var(--space-2);
+  border: 1.5px solid var(--control-line);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.transport:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.transportLabel {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+/* 선택지 */
+
+.choiceBlock {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.choice {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 96px;
+  padding: var(--space-3);
+  border: 2px solid var(--control-line);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    border-color 0.12s var(--ease),
+    background 0.12s var(--ease);
+}
+
+.choice:hover:not([aria-disabled='true']) {
+  border-color: var(--accent);
+}
+
+.choice[aria-disabled='true'] {
+  cursor: default;
+}
+
+.choiceValue {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.choiceSel {
+  border-color: var(--accent);
+  border-width: 3px;
+  background: var(--accent-soft);
+}
+
+.choiceCorrect {
+  border-color: var(--correct);
+  background: var(--correct-soft);
+  color: var(--correct);
+}
+
+.choiceWrong {
+  border-color: var(--wrong);
+  background: var(--wrong-soft);
+  color: var(--wrong);
+}
+
+.choiceDim {
+  opacity: 0.55;
+}
+
+.choiceIcon {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}
+
+/* 정답 공개 */
+
+.feedback {
+  display: grid;
+  gap: 2px;
+}
+
+.reviewHint {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .transport {
+    width: 60px;
+  }
+
+  .sides {
+    gap: var(--space-2);
+  }
+
+  .side {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 88px;
+    padding: var(--space-3);
+  }
+
+  .choice {
+    min-height: 88px;
+  }
+
+  .choiceValue {
+    font-size: var(--fs-lg);
+  }
+}

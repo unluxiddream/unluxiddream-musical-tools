@@ -49,7 +49,7 @@ describe('searchTools', () => {
   })
 
   it('설명으로 찾는다', () => {
-    expect(ids('핑크노이즈')).toEqual(['panning'])
+    expect(ids('L100')).toEqual(['panning'])
   })
 
   it('태그로 찾는다 (여러 툴, 레지스트리 순서)', () => {

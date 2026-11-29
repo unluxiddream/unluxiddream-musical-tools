@@ -59,7 +59,14 @@ const TOOL_LIST: readonly ToolDef[] = [
     Component: lazy(() => import('./train/panning/PanningTool')),
   },
   { id: 'eq-band', group: 'ear-audio', status: 'soon', icon: 'eq', tags: ['주파수', 'EQ', '믹싱', '청음'] },
-  { id: 'loudness-diff', group: 'ear-audio', status: 'soon', icon: 'level', tags: ['레벨', 'dB', '믹싱', '청음'] },
+  {
+    id: 'loudness-diff',
+    group: 'ear-audio',
+    status: 'ready',
+    icon: 'level',
+    tags: ['음량', '게인', 'dB', 'A/B 비교', '핑크노이즈', '믹싱', '청음'],
+    Component: lazy(() => import('./train/loudness-diff/LoudnessDiffTool')),
+  },
 
   {
     id: 'metronome',

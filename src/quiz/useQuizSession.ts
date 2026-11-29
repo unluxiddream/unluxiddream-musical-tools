@@ -32,10 +32,12 @@ export function useQuizSession<Q, A, G extends Grade>(def: QuizDefinition<Q, A, 
     voiceRef.current?.stop()
     voiceRef.current = null
     setPlaying(false)
-  }, [])
+    def.onStop?.()
+  }, [def])
 
   const playQuestion = useCallback(
     async (q: Q) => {
+      if (!def.play) return
       const ok = await requestAudio()
       if (!ok) return
       voiceRef.current?.stop()
@@ -52,12 +54,14 @@ export function useQuizSession<Q, A, G extends Grade>(def: QuizDefinition<Q, A, 
 
   const pushQuestion = useCallback(
     (reset: boolean) => {
-      const q = def.makeQuestion(difficulty, defaultRng)
+      const prevQ = reset ? undefined : items[items.length - 1]?.question
+      const q = def.makeQuestion(difficulty, defaultRng, prevQ)
       setItems((prev) => [...(reset ? [] : prev), { question: q, answer: null, grade: null }])
       setPhase('question')
-      void playQuestion(q)
+      if (def.play) void playQuestion(q)
+      else def.onQuestion?.(q, reset)
     },
-    [def, difficulty, playQuestion],
+    [def, difficulty, items, playQuestion],
   )
 
   const start = useCallback(() => {

@@ -94,7 +94,7 @@ export const en: Strings = {
     'absolute-pitch': { name: 'Absolute Pitch Training', desc: 'Name notes without a reference tone' },
     timbre: { name: 'Instrument Timbre Quiz', desc: 'Identify the instrument from a short phrase' },
     'eq-band': { name: 'EQ Band Quiz', desc: 'Find the boosted or cut band by ear' },
-    'loudness-diff': { name: 'Loudness Difference Quiz', desc: 'Guess the level difference between two sounds in dB' },
+    'loudness-diff': { name: 'Loudness Difference Quiz', desc: 'Train your sense of level differences by picking which of two choices is the applied gain' },
     'string-position': {
       name: 'String Positions, Double Stop Checker',
       desc: 'Check fingerboard positions and whether a double stop is playable',
@@ -168,9 +168,11 @@ export const en: Strings = {
     recent: 'Recent',
     newBest: 'New best',
     noRecord: 'No records yet',
-    recordLine: '{correct}/{total}, mean error {error}',
+    recordLine: '{correct}/{total}, {label} {error}',
     recordsHeading: '{level} records',
     changeLocked: 'Difficulty cannot be changed during a set.',
+    pass: 'Pass',
+    fail: 'Fail',
   },
 
   frequency: {
@@ -212,6 +214,30 @@ export const en: Strings = {
         'Turn off device effects such as EQ, spatial audio and Dolby Atmos. With them on, positions cannot be judged accurately.',
       loudness: 'To prevent guessing by loudness, the overall level changes randomly within ±1.5 dB for each question.',
     },
+  },
+
+  loudnessDiff: {
+    intro: 'Compare the original with the gain-applied sound, and pick which of the two choices is the applied gain.',
+    gapLine: 'Choices {gap} dB apart',
+    trapLine: 'some questions include a 0 dB (no difference) choice',
+    compareLabel: 'Comparison playback',
+    sides: { A: 'Original', D: 'Applied' },
+    sideHint: { A: 'No gain', D: 'Gain applied' },
+    nowPlaying: 'Playing',
+    nowStopped: 'Stopped',
+    nowListening: 'Now listening: {side}',
+    play: 'Play',
+    stop: 'Stop',
+    choicesLabel: 'Gain choices',
+    zero: '0 dB (no difference)',
+    resultCorrect: 'Correct. The applied gain was {gain}.',
+    resultWrong: 'Incorrect. The applied gain was {gain}.',
+    reviewHint: 'You can keep comparing now that the answer is shown.',
+    switchesLabel: 'Avg. A/D switches',
+    switchesValue: '{n}',
+    shortcuts: 'A original, D applied, Space play/stop\n← → choose, Enter submit/next question',
+    passNote: 'Guessing at random between two choices gets 5 right on average. 8 or more correct is judged to be skill, not chance.',
+    fatigue: 'Rest your ears every 10 to 15 minutes. Small differences are hard to tell apart when your ears are tired.',
   },
 
   metronome: {

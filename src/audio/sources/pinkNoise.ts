@@ -3,7 +3,11 @@ const TARGET_RMS = 0.125
 
 const cache = new WeakMap<BaseAudioContext, AudioBuffer>()
 
-export function generatePinkNoise(length: number, random: () => number = Math.random): Float32Array {
+/**
+ * 정규화하기 전 핑크노이즈 (Paul Kellet의 refined 필터: 백색잡음을 1차 필터 7개로 걸러 −3 dB/oct을 만든다).
+ * 레벨은 대략 RMS 0.1 안팎. 쓰는 쪽에서 원하는 기준으로 정규화한다.
+ */
+export function pinkNoiseRaw(length: number, random: () => number = Math.random): Float32Array {
   const out = new Float32Array(length)
   let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0
   for (let i = 0; i < length; i++) {
@@ -17,6 +21,11 @@ export function generatePinkNoise(length: number, random: () => number = Math.ra
     out[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362
     b6 = w * 0.115926
   }
+  return out
+}
+
+export function generatePinkNoise(length: number, random: () => number = Math.random): Float32Array {
+  const out = pinkNoiseRaw(length, random)
   let sum = 0
   let peak = 0
   for (let i = 0; i < length; i++) {

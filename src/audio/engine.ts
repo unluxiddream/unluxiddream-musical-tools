@@ -3,6 +3,26 @@ import { dbToGain, volumeToGain } from './gain'
 
 export const FADE_SEC = 0.015
 
+/** 공통 마스터 리미터 설정. 이 값보다 큰 신호가 들어오면 소리를 줄인다 */
+export const LIMITER = { threshold: -3, knee: 0, ratio: 20, attack: 0.002, release: 0.1 } as const
+
+/**
+ * 마스터 볼륨 → 리미터 → 출력. 실제 엔진과 오프라인 테스트가 같은 설정을 쓰도록 분리했다.
+ * input(마스터 볼륨) 게인은 1로 만들어 두고, 엔진이 사용자 볼륨으로 바꾼다.
+ */
+export function createMasterChain(c: BaseAudioContext): { input: GainNode; limiter: DynamicsCompressorNode } {
+  const limiter = c.createDynamicsCompressor()
+  limiter.threshold.value = LIMITER.threshold
+  limiter.knee.value = LIMITER.knee
+  limiter.ratio.value = LIMITER.ratio
+  limiter.attack.value = LIMITER.attack
+  limiter.release.value = LIMITER.release
+  limiter.connect(c.destination)
+  const input = c.createGain()
+  input.connect(limiter)
+  return { input, limiter }
+}
+
 let ctx: AudioContext | null = null
 let master: GainNode | null = null
 const buses = new Map<string, GainNode>()
@@ -20,18 +40,10 @@ function createGraph(): AudioContext {
 
   const c = new AudioContext({ latencyHint: 'interactive' })
 
-  const limiter = c.createDynamicsCompressor()
-  limiter.threshold.value = -3
-  limiter.knee.value = 0
-  limiter.ratio.value = 20
-  limiter.attack.value = 0.002
-  limiter.release.value = 0.1
-  limiter.connect(c.destination)
-
-  master = c.createGain()
+  const chain = createMasterChain(c)
+  master = chain.input
   const s = getSettings()
   master.gain.value = volumeToGain(s.volume, s.muted)
-  master.connect(limiter)
 
   subscribeSettings(() => {
     if (!master || !ctx) return

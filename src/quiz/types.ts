@@ -30,10 +30,23 @@ export interface FeedbackProps<Q, A, G extends Grade> {
 
 export interface QuizDefinition<Q, A, G extends Grade> {
   toolId: string
-  makeQuestion: (difficulty: Difficulty, rng: Rng) => Q
-  play: (question: Q) => Voice
+  /** prev: 같은 세트의 바로 앞 문제 (첫 문제면 없음) */
+  makeQuestion: (difficulty: Difficulty, rng: Rng, prev?: Q) => Q
+  /**
+   * 문제 소리를 한 번 재생한다. 없으면 툴이 재생을 직접 다룬다 (onQuestion, onStop).
+   * 이때 공통 틀은 Space(다시 듣기)를 처리하지 않는다.
+   */
+  play?: (question: Q) => Voice
+  /** play가 없을 때: 새 문제가 나왔다. first는 세트의 첫 문제 (시작 버튼 클릭 안에서 불린다) */
+  onQuestion?: (question: Q, first: boolean) => void
+  /** play가 없을 때: 세트가 끝나거나 중단되었다 */
+  onStop?: () => void
   grade: (question: Q, answer: A, difficulty: Difficulty) => G
   AnswerInput: ComponentType<AnswerInputProps<Q, A, G>>
   Feedback: ComponentType<FeedbackProps<Q, A, G>>
   formatError: (meanError: number, strings: Strings) => string
+  /** 결과와 기록에서 "평균 오차" 대신 쓸 이름 */
+  errorLabel?: (strings: Strings) => string
+  /** 이 개수 이상 맞히면 통과. 있으면 결과와 기록에 통과 여부를 보여 준다 */
+  passMark?: number
 }
