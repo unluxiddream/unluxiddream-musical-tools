@@ -1,24 +1,29 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { requestAudio } from '../../../audio/safetyGate'
+import { KeyboardDock } from '../../../components/keyboard/KeyboardDock'
 import { PianoKeyboard } from '../../../components/keyboard/PianoKeyboard'
 import { Button } from '../../../components/ui/Button'
 import { IconMenu } from '../../../components/ui/IconMenu'
 import { fmt, useStrings } from '../../../i18n'
 import { useMidi } from '../../../lib/midi/useMidi'
+import { NOTATION_FIELDS, updateNotation, useNotation, type NotationSettings } from '../../../lib/notation'
 import { readJSON, writeJSON } from '../../../lib/storage'
 import { parseNotes } from '../../../music/notation/parse'
 import { midiOf, pitchText, type PitchName } from '../../../music/pitch'
 import { Staff } from './components/Staff'
-import { CandidateList, HistoryLine, KeyBar, MidiPanel, NoteInput, SettingsPanel } from './components/Parts'
+import { CandidateList, HistoryLine, KeyBar, MidiCompact, MidiPanel, NoteInput, SettingsPanel } from './components/Parts'
 import { headline, intervalText, nameOf, romanOf, type LabelCtx } from './components/labels'
 import { analyze, spellNotes, type Candidate, type InputNote } from './logic/detect'
 import { pushHistory, chordKey, type HistoryEntry } from './logic/history'
 import { tonicSpelling, type Key } from './logic/keys'
 import { sanitizeChordSettings, type ChordSettings } from './logic/settings'
+import { NOTES_PARAM, parseNotesParam } from './logic/url'
 import { playNotes } from './sound'
 import s from './ChordFinderTool.module.css'
 
 const SETTINGS_KEY = 'chord-finder:settings'
+const UI_KEY = 'chord-finder:ui'
 
 function typingTarget(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && (target.isContentEditable || Boolean(target.closest('input, textarea, select, [role="dialog"]')))
@@ -27,16 +32,42 @@ function typingTarget(target: EventTarget | null): boolean {
 export default function ChordFinderTool() {
   const strings = useStrings()
   const t = strings.chordFinder
-  const [settings, setSettings] = useState<ChordSettings>(() => sanitizeChordSettings(readJSON<unknown>(SETTINGS_KEY, null)))
-  const [virtual, setVirtual] = useState<Map<number, PitchName | undefined>>(new Map())
+  // 툴 전용 값(Key, 건반 소리, MIDI)은 여기 저장하고, 표기 관련 값은 사이트 공통 설정에서 읽는다
+  const [local, setLocal] = useState<ChordSettings>(() => sanitizeChordSettings(readJSON<unknown>(SETTINGS_KEY, null)))
+  const notationSettings = useNotation()
+  // 화면 표시 설정 (코드 판별기 설정과 따로 저장)
+  const [ui, setUi] = useState(() => ({ keyboard: readJSON<{ keyboard?: unknown }>(UI_KEY, {}).keyboard !== false }))
+  useEffect(() => {
+    writeJSON(UI_KEY, ui)
+  }, [ui])
+  const settings: ChordSettings = useMemo(() => ({ ...local, ...notationSettings }), [local, notationSettings])
+  const [searchParams, setSearchParams] = useSearchParams()
+  // 다른 툴(스케일·모드 찾기 등)에서 ?notes=로 넘겨준 음. 처음 한 번만 읽고 주소에서 지운다
+  const [fromUrl] = useState(() => parseNotesParam(searchParams.get(NOTES_PARAM)))
+  const [virtual, setVirtual] = useState<Map<number, PitchName | undefined>>(() => new Map(fromUrl?.map((n) => [n.midi, n.name]) ?? []))
   const [source, setSource] = useState<'virtual' | 'midi'>('virtual')
-  const [history, setHistory] = useState<HistoryEntry[]>([])
+  const [history, setHistory] = useState<HistoryEntry[]>(() => (fromUrl?.length ? pushHistory([], fromUrl) : []))
+  useEffect(() => {
+    if (!searchParams.has(NOTES_PARAM)) return
+    const next = new URLSearchParams(searchParams)
+    next.delete(NOTES_PARAM)
+    setSearchParams(next, { replace: true })
+  }, [searchParams, setSearchParams])
   const [selected, setSelected] = useState<{ id: string; for: string } | null>(null)
 
   useEffect(() => {
-    writeJSON(SETTINGS_KEY, settings)
-  }, [settings])
-  const update = (patch: Partial<ChordSettings>) => setSettings((p) => ({ ...p, ...patch }))
+    writeJSON(SETTINGS_KEY, local)
+  }, [local])
+  const update = (patch: Partial<ChordSettings>) => {
+    const shared: Partial<NotationSettings> = {}
+    const own: Partial<ChordSettings> = {}
+    for (const [k, v] of Object.entries(patch)) {
+      if ((NOTATION_FIELDS as readonly string[]).includes(k)) Object.assign(shared, { [k]: v })
+      else Object.assign(own, { [k]: v })
+    }
+    if (Object.keys(shared).length) updateNotation(shared)
+    if (Object.keys(own).length) setLocal((p) => ({ ...p, ...own }))
+  }
 
   const key: Key | null = useMemo(
     () => (settings.tonicPc === null ? null : { tonic: tonicSpelling(settings.tonicPc, settings.mode), mode: settings.mode }),
@@ -134,6 +165,13 @@ export default function ChordFinderTool() {
 
   const accumulated = useMemo(() => new Set(source === 'virtual' ? virtual.keys() : []), [virtual, source])
   const held = useMemo(() => new Set(midi.sounding), [midi.sounding])
+  const midiProps = {
+    status: midi.status,
+    devices: midi.devices,
+    deviceId: settings.midiDevice,
+    onConnect: midi.connect,
+    onDevice: (midiDevice: string) => update({ midiDevice }),
+  }
   const historyItems = history.map((h) => {
     const a = analyze(h.notes, { key, notation: settings.notation })
     const c = a.kind === 'chord' || a.kind === 'interval' ? (a.candidates[0] ?? null) : null
@@ -170,7 +208,7 @@ export default function ChordFinderTool() {
         menu={
           <IconMenu
             label={t.settings.title}
-            items={[{ id: 'settings', icon: 'settings', label: t.settings.title, content: () => <SettingsPanel settings={settings} onChange={update} /> }]}
+            items={[{ id: 'settings', icon: 'settings', label: t.settings.title, content: () => <SettingsPanel settings={settings} onChange={update} keyboard={ui.keyboard} onKeyboard={(keyboard) => setUi({ keyboard })} /> }]}
           />
         }
       />
@@ -203,20 +241,6 @@ export default function ChordFinderTool() {
       />
 
       <section className={s.inputArea} aria-label={t.input.label}>
-        <PianoKeyboard
-          accumulated={accumulated}
-          held={held}
-          onToggle={(m) => void toggleKey(m)}
-          naming={settings.naming}
-          labels={{
-            keyboard: t.keyboard.label,
-            octaveDown: t.keyboard.octaveDown,
-            octaveUp: t.keyboard.octaveUp,
-            below: (n) => fmt(t.keyboard.below, { n }),
-            above: (n) => fmt(t.keyboard.above, { n }),
-            middleC: t.keyboard.middleC,
-          }}
-        />
         <div className={s.actions}>
           <Button icon="replay" onClick={resetVirtual}>
             {t.keyboard.reset}
@@ -229,15 +253,28 @@ export default function ChordFinderTool() {
         <NoteInput german={settings.german} movable={Boolean(key && settings.movable)} autoText={autoText} onSubmit={submitText} />
       </section>
 
-      <MidiPanel
-        status={midi.status}
-        devices={midi.devices}
-        deviceId={settings.midiDevice}
-        sustain={settings.sustain}
-        onConnect={midi.connect}
-        onDevice={(midiDevice) => update({ midiDevice })}
-        onSustain={(sustain) => update({ sustain })}
-      />
+      {/* MIDI 연결은 아래 고정 건반 윗줄에 둔다. 건반을 껐을 때만 여기에 보인다 */}
+      {!ui.keyboard && <MidiPanel {...midiProps} />}
+
+      {ui.keyboard && (
+        <KeyboardDock label={t.keyboard.label} aside={<MidiCompact {...midiProps} />}>
+          <PianoKeyboard
+            compact
+            accumulated={accumulated}
+            held={held}
+            onToggle={(m) => void toggleKey(m)}
+            naming={settings.naming}
+            labels={{
+              keyboard: t.keyboard.label,
+              octaveDown: t.keyboard.octaveDown,
+              octaveUp: t.keyboard.octaveUp,
+              below: (n) => fmt(t.keyboard.below, { n }),
+              above: (n) => fmt(t.keyboard.above, { n }),
+              middleC: t.keyboard.middleC,
+            }}
+          />
+        </KeyboardDock>
+      )}
     </div>
   )
 }

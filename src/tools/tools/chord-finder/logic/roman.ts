@@ -97,3 +97,18 @@ export function romanNumeral(c: Candidate, key: Key, notation: Notation, style: 
   const numeral = NUMERALS[degree]
   return notation === 'classical' ? classicalChord(c, numeral, prefix) : jazzChord(c, numeral, prefix, style)
 }
+
+/**
+ * 스케일 도수 위에 쌓은 화음의 로마숫자 (스케일·모드 찾기의 다이아토닉 코드용).
+ * 클래식: 그 스케일 자체가 기준이므로 ♭/♯ 없이 도수와 화음 종류만. 재즈: 장음계 기준 ♭/♯을 붙인다.
+ */
+export function degreeRoman(c: Candidate, degree: number, tonic: PitchName, notation: Notation, style: NameStyle): string {
+  const numeral = NUMERALS[degree]
+  if (notation === 'classical') return classicalChord(c, numeral, '')
+  const { prefix } = degreeOf(c.root, { tonic, mode: 'major' }, 'major')
+  return jazzChord(c, numeral, prefix, style)
+}
+
+export function plainNumeral(degree: number): string {
+  return NUMERALS[degree]
+}

@@ -1,14 +1,12 @@
 import { useId, useRef, useState } from 'react'
 import { Button } from '../../../../components/ui/Button'
+import { NotationFields } from '../../../../components/notation/NotationFields'
 import { SegmentedControl } from '../../../../components/ui/SegmentedControl'
 import { fmt, useStrings } from '../../../../i18n'
 import type { MidiDevice, MidiStatus } from '../../../../lib/midi/useMidi'
 import type { ParseError } from '../../../../music/notation/parse'
 import type { Candidate } from '../logic/detect'
 import { MODES, type Mode } from '../logic/keys'
-import { STYLE_OPTIONS } from '../logic/naming'
-
-type StyleKey = keyof typeof STYLE_OPTIONS
 import type { Notation } from '../logic/rank'
 import type { ChordSettings } from '../logic/settings'
 import s from '../ChordFinderTool.module.css'
@@ -178,11 +176,16 @@ export function NoteInput({
   movable,
   autoText,
   onSubmit,
+  placeholder,
+  submitLabel,
 }: {
   german: boolean
   movable: boolean
   autoText: string
   onSubmit: (text: string) => ParseError[]
+  /** 다른 툴에서 쓸 때 안내 문구와 버튼 이름을 바꾼다 */
+  placeholder?: string
+  submitLabel?: string
 }) {
   const t = useStrings().chordFinder.input
   const [text, setText] = useState(autoText)
@@ -237,7 +240,7 @@ export function NoteInput({
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
-            placeholder={t.placeholder}
+            placeholder={placeholder ?? t.placeholder}
             value={text}
             aria-invalid={errors.length ? true : undefined}
             aria-describedby={errors.length ? errId : undefined}
@@ -254,7 +257,7 @@ export function NoteInput({
         </div>
         {german && <span className={s.badge}>{t.german}</span>}
         {movable && <span className={s.badge}>{t.movable}</span>}
-        <Button type="submit">{t.submit}</Button>
+        <Button type="submit">{submitLabel ?? t.submit}</Button>
       </form>
       {messages.length > 0 && (
         <p id={errId} className={s.error} role="alert">
@@ -265,23 +268,16 @@ export function NoteInput({
   )
 }
 
-export function MidiPanel({
-  status,
-  devices,
-  deviceId,
-  sustain,
-  onConnect,
-  onDevice,
-  onSustain,
-}: {
+interface MidiProps {
   status: MidiStatus
   devices: readonly MidiDevice[]
   deviceId: string
-  sustain: boolean
   onConnect: () => void
   onDevice: (id: string) => void
-  onSustain: (v: boolean) => void
-}) {
+}
+
+/** 입력 영역에 두는 MIDI 패널. 아래 고정 건반을 껐을 때 쓴다 */
+export function MidiPanel({ status, devices, deviceId, onConnect, onDevice }: MidiProps) {
   const t = useStrings().chordFinder.midi
   const id = useId()
   return (
@@ -296,100 +292,106 @@ export function MidiPanel({
         </>
       )}
       {status === 'requesting' && <p className={s.small}>{t.requesting}</p>}
-      {status === 'ready' && (
+      {status === 'ready' &&
+        (devices.length === 0 ? (
+          <p className={s.small}>{t.noDevice}</p>
+        ) : (
+          <>
+            <span className={s.small}>{t.ready}</span>
+            <label htmlFor={id} className="visually-hidden">
+              {t.device}
+            </label>
+            <select id={id} className={s.select} value={deviceId} onChange={(e) => onDevice(e.target.value)}>
+              <option value="all">{t.all}</option>
+              {devices.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.name}
+                </option>
+              ))}
+            </select>
+          </>
+        ))}
+    </section>
+  )
+}
+
+/**
+ * 아래 고정 건반 윗줄 오른쪽에 붙는 작은 MIDI 연결 표시.
+ * 긴 안내 문구 대신 짧은 문구를 쓰고, 기기가 하나면 이름만 보여 준다.
+ */
+export function MidiCompact({ status, devices, deviceId, onConnect, onDevice }: MidiProps) {
+  const t = useStrings().chordFinder.midi
+  const id = useId()
+  const on = status === 'ready' && devices.length > 0
+  // 기기가 하나라도 예전에 고른 다른 기기가 저장돼 있으면 목록을 보여 줘야 바꿀 수 있다
+  const single = devices.length === 1 && (deviceId === 'all' || deviceId === devices[0].id)
+  return (
+    <div className={s.midiCompact} role="group" aria-label={t.title}>
+      <span className={`${s.midiDot} ${on ? s.midiOn : ''}`} aria-hidden="true" />
+      {status === 'unsupported' && <span title={t.unsupported}>{t.unsupportedShort}</span>}
+      {(status === 'idle' || status === 'denied') && (
+        <button type="button" className={s.midiConnect} onClick={onConnect}>
+          {t.connect}
+        </button>
+      )}
+      {status === 'denied' && (
+        <span className={s.error} role="alert">
+          {t.denied}
+        </span>
+      )}
+      {status === 'requesting' && <span role="status">{t.requestingShort}</span>}
+      {status === 'ready' && devices.length === 0 && <span title={t.noDevice}>{t.noDeviceShort}</span>}
+      {status === 'ready' && single && <span className={s.midiName}>{devices[0].name}</span>}
+      {status === 'ready' && devices.length > 0 && !single && (
         <>
-          {devices.length === 0 ? (
-            <p className={s.small}>{t.noDevice}</p>
-          ) : (
-            <>
-              <span className={s.small}>{t.ready}</span>
-              <label htmlFor={id} className="visually-hidden">
-                {t.device}
-              </label>
-              <select id={id} className={s.select} value={deviceId} onChange={(e) => onDevice(e.target.value)}>
-                <option value="all">{t.all}</option>
-                {devices.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.name}
-                  </option>
-                ))}
-              </select>
-            </>
-          )}
-          <label className={s.check}>
-            <input type="checkbox" checked={sustain} onChange={(e) => onSustain(e.target.checked)} />
-            {t.sustain}
+          <label htmlFor={id} className="visually-hidden">
+            {t.device}
           </label>
+          <select id={id} className={s.midiSelect} value={deviceId} onChange={(e) => onDevice(e.target.value)}>
+            <option value="all">{t.all}</option>
+            {devices.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.name}
+              </option>
+            ))}
+          </select>
         </>
       )}
-    </section>
+    </div>
   )
 }
 
 export function SettingsPanel({
   settings,
   onChange,
+  keyboard,
+  onKeyboard,
 }: {
   settings: ChordSettings
   onChange: (patch: Partial<ChordSettings>) => void
+  keyboard: boolean
+  onKeyboard: (v: boolean) => void
 }) {
-  const t = useStrings().chordFinder.settings
-  const rows: { key: StyleKey; label: string }[] = [
-    { key: 'maj7', label: t.maj7 },
-    { key: 'minor', label: t.minor },
-    { key: 'halfDim', label: t.halfDim },
-    { key: 'dim', label: t.dim },
-    { key: 'aug', label: t.aug },
-  ]
-  const examples: Record<StyleKey, (v: string) => string> = {
-    maj7: (v) => `C${v}`,
-    minor: (v) => `C${v}`,
-    halfDim: (v) => (v === 'ø' ? 'Cø' : `C${v}`),
-    dim: (v) => `C${v}`,
-    aug: (v) => `C${v}`,
-  }
-  const noKey = settings.tonicPc === null
+  const all = useStrings().chordFinder
+  const t = all.settings
+  const midiT = all.midi
   return (
     <section className={s.settings} aria-label={t.title}>
       <h2 className={s.sectionTitle}>{t.title}</h2>
-      <fieldset className={s.fieldset}>
-        <legend className={s.fieldLabel}>{t.style}</legend>
-        {rows.map((r) => (
-          <div key={r.key} className={s.styleRow}>
-            <span className={s.styleLabel}>{r.label}</span>
-            <SegmentedControl<string>
-              label={r.label}
-              value={settings.style[r.key]}
-              onChange={(v) => onChange({ style: { ...settings.style, [r.key]: v } })}
-              options={(STYLE_OPTIONS[r.key] as readonly string[]).map((v) => ({ value: v, label: examples[r.key](v) }))}
-            />
-          </div>
-        ))}
-      </fieldset>
-      <fieldset className={`${s.fieldset} ${s.tight}`}>
-        <legend className={s.fieldLabel}>{t.octave}</legend>
-        <label className={s.check}>
-          <input type="radio" name="octave-naming" checked={settings.naming === 'scientific'} onChange={() => onChange({ naming: 'scientific' })} />
-          {t.scientific}
-        </label>
-        <label className={s.check}>
-          <input type="radio" name="octave-naming" checked={settings.naming === 'yamaha'} onChange={() => onChange({ naming: 'yamaha' })} />
-          {t.yamaha}
-        </label>
-      </fieldset>
+      {/* 표기 설정은 사이트 공통 설정. 다른 툴과 같이 바뀐다 */}
+      <NotationFields movableEnabled={settings.tonicPc !== null} />
       <div className={s.tight}>
         <label className={s.check}>
-          <input type="checkbox" checked={settings.german} onChange={(e) => onChange({ german: e.target.checked })} />
-          {t.german}
+          <input type="checkbox" checked={keyboard} onChange={(e) => onKeyboard(e.target.checked)} />
+          {t.keyboard}
         </label>
-        <label className={s.check}>
-          <input type="checkbox" checked={!noKey && settings.movable} disabled={noKey} onChange={(e) => onChange({ movable: e.target.checked })} />
-          {t.movable}
-        </label>
-        {noKey && <p className={`${s.small} ${s.checkHint}`}>{t.movableDisabled}</p>}
         <label className={s.check}>
           <input type="checkbox" checked={settings.keySound} onChange={(e) => onChange({ keySound: e.target.checked })} />
           {t.keySound}
+        </label>
+        <label className={s.check}>
+          <input type="checkbox" checked={settings.sustain} onChange={(e) => onChange({ sustain: e.target.checked })} />
+          {midiT.sustain}
         </label>
       </div>
     </section>

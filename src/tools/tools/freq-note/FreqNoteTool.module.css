@@ -1,0 +1,388 @@
+.page {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-4) var(--space-8);
+  min-width: 0;
+}
+
+.head {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 120px;
+  height: 3px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+}
+
+.title {
+  font-size: var(--fs-2xl);
+}
+
+.intro {
+  max-width: 760px;
+  color: var(--text-2);
+}
+
+.small {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.error {
+  font-size: var(--fs-sm);
+  color: var(--wrong);
+}
+
+.toolbar {
+  margin-bottom: calc(var(--space-5) * -1 + var(--space-3));
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+/* 화면 건반은 아래에 고정되므로 변환 영역 하나만 둔다 */
+.layout > .main {
+  max-width: 760px;
+}
+
+.main {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-4);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  background: var(--surface);
+  min-width: 0;
+}
+
+/* 현재 음 */
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: var(--space-3);
+  text-align: center;
+}
+
+.summaryNote {
+  font-size: clamp(2.75rem, 2rem + 4vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.summaryCents {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.others {
+  flex-basis: 100%;
+  min-height: 1.5em;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+/* 입력 */
+
+.fields {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+@media (min-width: 560px) {
+  .fields {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 0.8fr);
+    align-items: start;
+  }
+}
+
+.notePair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.inputWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--control-line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.hzField .input,
+.centsField .input {
+  padding-right: 3.5em;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--wrong);
+}
+
+.suffix {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  transform: translateY(-50%);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* 결과 값 */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.stat {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.statLabel {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.statValue {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  min-height: var(--tap);
+  padding: var(--space-2);
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  touch-action: manipulation;
+}
+
+.statValue:hover {
+  border-color: var(--accent);
+}
+
+.statUnit {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.copyIcon {
+  margin-left: auto;
+  align-self: center;
+  flex: none;
+  color: var(--muted);
+}
+
+.playBtn {
+  justify-self: center;
+  width: 100%;
+  max-width: 280px;
+}
+
+/* 섹션 */
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  min-width: 0;
+}
+
+.sectionTitle {
+  font-size: var(--fs-md);
+}
+
+.section :global([role='radiogroup']) {
+  flex-wrap: wrap;
+}
+
+/* 주파수 표 */
+
+.tableBlock {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.tableToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  min-height: var(--tap);
+  padding: 0 var(--space-3) 0 var(--space-2);
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.tableToggle:hover {
+  border-color: var(--accent);
+}
+
+.chev {
+  transition: transform 0.15s ease;
+}
+
+.chevOpen {
+  transform: rotate(180deg);
+  transition: transform 0.15s ease;
+}
+
+.tableBody {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.tableBody[hidden] {
+  display: none;
+}
+
+.tableWrap {
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+}
+
+.table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.table thead th {
+  padding: var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table .rowHead {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding: var(--space-2);
+  background: var(--surface);
+  text-align: center;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.table thead .rowHead {
+  font-weight: 500;
+}
+
+.cell {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cell:hover {
+  border-color: var(--accent);
+}
+
+.cellOn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.blank {
+  background: var(--surface-2);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap);
+  cursor: pointer;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--accent);
+}

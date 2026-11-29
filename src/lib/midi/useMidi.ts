@@ -11,7 +11,7 @@ export interface MidiDevice {
 interface Options {
   sustain: boolean
   deviceId: string
-  onNoteOn?: () => void
+  onNoteOn?: (note: number) => void
   onRelease?: (chord: readonly number[]) => void
 }
 
@@ -39,7 +39,7 @@ export function useMidi(opts: Options) {
     const r = reduceMidi(prev, msg, optsRef.current.sustain)
     stateRef.current = r.state
     setState(r.state)
-    if (msg.type === 'on') optsRef.current.onNoteOn?.()
+    if (msg.type === 'on') optsRef.current.onNoteOn?.(msg.note)
     if (r.released) optsRef.current.onRelease?.(r.state.chord)
   }, [])
 

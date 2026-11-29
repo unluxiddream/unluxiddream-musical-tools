@@ -6,3 +6,5 @@ Encoded files mirrored from the smplr sample set:
   https://github.com/smpldsnds/sfzinstruments-splendid-grand-piano
 
 Mirrored here so the site does not request audio from third-party servers.
+
+File names: '#' in the original sample names is replaced with 's' (e.g. 'MF A#2' -> 'MF As2'), because some static servers cannot serve '%23' paths. src/audio/piano.ts rewrites request URLs to match.

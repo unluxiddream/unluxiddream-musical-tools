@@ -415,6 +415,58 @@
   background: var(--correct);
 }
 
+/* 아래 고정 건반 윗줄의 작은 MIDI 표시 */
+.midiCompact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.midiCompact .midiDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+}
+
+.midiCompact .error {
+  font-size: var(--fs-xs);
+  flex-basis: 100%;
+  text-align: right;
+}
+
+.midiConnect,
+.midiSelect {
+  min-height: 28px;
+  max-width: 14rem;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--control-line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--fs-xs);
+}
+
+.midiConnect {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.midiConnect:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.midiName {
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
 .settings {
   display: grid;
   gap: var(--space-3);

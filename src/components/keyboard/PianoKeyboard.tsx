@@ -19,6 +19,12 @@ interface Props {
   onToggle: (midi: number) => void
   naming: OctaveNaming
   labels: PianoLabels
+  /** 스케일 표시 (음 종류 0~11 기준, 모든 옥타브에 표시). input = 입력한 음, scale = 스케일에만 있는 음 */
+  scaleMarks?: { input: ReadonlySet<number>; scale: ReadonlySet<number>; tonic: number | null }
+  /** 지금 소리 나는 음 (MIDI 번호) */
+  active?: ReadonlySet<number>
+  /** 화면 아래에 고정할 때처럼 건반 높이를 낮춘다 */
+  compact?: boolean
 }
 
 const COARSE = '(pointer: coarse)'
@@ -37,7 +43,7 @@ function useTouch(): boolean {
 const BLACK = new Set([1, 3, 6, 8, 10])
 const BLACK_OFFSET: Record<number, number> = { 1: -0.1, 3: 0.1, 6: -0.12, 8: 0, 10: 0.12 }
 
-export function PianoKeyboard({ accumulated, held, onToggle, naming, labels }: Props) {
+export function PianoKeyboard({ accumulated, held, onToggle, naming, labels, scaleMarks, active, compact }: Props) {
   const touch = useTouch()
   const wrapRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
@@ -79,6 +85,10 @@ export function PianoKeyboard({ accumulated, held, onToggle, naming, labels }: P
     const midi = held.has(m)
     const isC = mod12(m) === 0
     const middle = m === 60
+    const pc = mod12(m)
+    const mark = scaleMarks ? (scaleMarks.input.has(pc) ? s.markInput : scaleMarks.scale.has(pc) ? s.markScale : '') : ''
+    const tonic = scaleMarks?.tonic === pc
+    const playing = active?.has(m) ?? false
     let style: React.CSSProperties
     if (black) {
       const leftWhite = whites.findIndex((w) => w > m)
@@ -91,7 +101,7 @@ export function PianoKeyboard({ accumulated, held, onToggle, naming, labels }: P
       <button
         key={m}
         type="button"
-        className={`${black ? s.black : s.white} ${on ? s.on : ''} ${midi ? s.held : ''} ${middle ? s.middle : ''}`}
+        className={`${black ? s.black : s.white} ${on ? s.on : ''} ${midi ? s.held : ''} ${middle ? s.middle : ''} ${mark} ${tonic ? s.tonic : ''} ${playing ? s.playing : ''}`}
         style={style}
         aria-label={label}
         aria-pressed={on}
@@ -141,7 +151,7 @@ export function PianoKeyboard({ accumulated, held, onToggle, naming, labels }: P
           </button>
         </div>
       </div>
-      <div ref={wrapRef} className={`${s.keys} ${touch ? s.touch : ''}`} role="group" aria-label={labels.keyboard}>
+      <div ref={wrapRef} className={`${s.keys} ${touch ? s.touch : ''} ${compact ? s.compact : ''}`} role="group" aria-label={labels.keyboard}>
         {whites.map(renderKey)}
         {keys.filter((m) => BLACK.has(mod12(m))).map(renderKey)}
       </div>

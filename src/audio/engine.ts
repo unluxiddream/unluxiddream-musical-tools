@@ -78,6 +78,8 @@ export interface PlayOptions {
   gainDb: number
   pan?: number
   fade?: number
+  /** 시작 시각 (AudioContext 시간). 없거나 지났으면 바로 */
+  when?: number
 }
 
 export function playVoice(opts: PlayOptions): Voice {
@@ -99,7 +101,7 @@ export function playVoice(opts: PlayOptions): Voice {
   tail.connect(bus)
 
   const peak = dbToGain(opts.gainDb)
-  const t0 = c.currentTime + 0.01
+  const t0 = Math.max(c.currentTime + 0.01, opts.when ?? 0)
   const t1 = t0 + Math.max(opts.duration, fade * 2)
   env.gain.setValueAtTime(0, t0)
   env.gain.linearRampToValueAtTime(peak, t0 + fade)

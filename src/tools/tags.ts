@@ -56,6 +56,15 @@ export const TAGS = {
   '룸 어쿠스틱': { en: ['room acoustics'], ja: ['ルームアコースティック', '室内音響'], zh: ['房间声学'] },
   모니터링: { en: ['monitoring'], ja: ['モニタリング'], zh: ['监听'] },
   저음: { en: ['bass', 'low end'], ja: ['低音', '低域'], zh: ['低音', '低频'] },
+  음계: { en: ['scale'], ja: ['音階'], zh: ['音阶'] },
+  선법: { en: ['mode', 'church modes'], ja: ['旋法', '教会旋法'], zh: ['调式', '教会调式'] },
+  펜타토닉: { en: ['pentatonic'], ja: ['ペンタトニック', '五音音階'], zh: ['五声音阶'] },
+  블루스: { en: ['blues'], ja: ['ブルース'], zh: ['布鲁斯', '蓝调'] },
+  재즈: { en: ['jazz'], ja: ['ジャズ'], zh: ['爵士'] },
+  요나누키: { en: ['yonanuki'], ja: ['ヨナ抜き'], zh: ['四七抜音阶'] },
+  국악: { en: ['korean traditional music', 'gugak'], ja: ['韓国伝統音楽', '国楽'], zh: ['韩国传统音乐', '国乐'] },
+  평조: { en: ['pyeongjo'], ja: ['平調'], zh: ['平调'] },
+  계면조: { en: ['gyemyeonjo'], ja: ['界面調'], zh: ['界面调'] },
 } as const satisfies Record<string, TagTranslation>
 
 export type Tag = keyof typeof TAGS

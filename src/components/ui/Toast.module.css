@@ -1,0 +1,77 @@
+.region {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--space-4);
+  pointer-events: none;
+}
+
+/* 0.2초 동안 살짝 올라오고, 1.4초 머문 뒤 0.6초에 걸쳐 사라진다 */
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+  animation: toast 2.2s ease forwards;
+}
+
+.icon {
+  flex: none;
+  color: var(--accent);
+}
+
+.error {
+  border-left-color: var(--wrong);
+}
+
+.error .icon {
+  color: var(--wrong);
+}
+
+@keyframes toast {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  9% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  73% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation-name: toast-fade;
+  }
+  @keyframes toast-fade {
+    0% {
+      opacity: 0;
+    }
+    9%,
+    73% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}

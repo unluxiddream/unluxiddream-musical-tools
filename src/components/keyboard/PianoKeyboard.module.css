@@ -221,3 +221,106 @@
   background: #0b1011;
   border-color: #000;
 }
+
+/* 다크 모드의 건반 색 규칙이 누른 건반 색보다 우선해서 누른 건반이 안 보이던 문제 */
+:root[data-theme='dark'] .white.on,
+:root[data-theme='dark'] .black.on {
+  background: var(--accent);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
+}
+
+/* 스케일 표시 (스케일·모드 찾기) */
+
+.white.markScale {
+  background: color-mix(in srgb, var(--accent) 28%, #fdfefe);
+  border-color: var(--control-line);
+}
+
+.black.markScale {
+  background: color-mix(in srgb, var(--accent) 55%, #1b2426);
+}
+
+.white.markInput,
+.black.markInput {
+  background: var(--accent);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
+}
+
+.tonic::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 22px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  box-shadow: 0 0 0 2px #fdfefe;
+}
+
+.black.tonic::before {
+  bottom: 10px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+}
+
+.white.playing,
+.black.playing {
+  background: var(--correct);
+  border-color: var(--correct);
+  color: #fff;
+}
+
+:root[data-theme='dark'] .white.markScale {
+  background: color-mix(in srgb, var(--accent) 40%, #e6eeee);
+}
+
+:root[data-theme='dark'] .black.markScale {
+  background: color-mix(in srgb, var(--accent) 50%, #1b2426);
+}
+
+:root[data-theme='dark'] .white.markInput,
+:root[data-theme='dark'] .black.markInput {
+  background: var(--accent-hover);
+}
+
+:root[data-theme='dark'] .tonic::before {
+  box-shadow: 0 0 0 2px #e6eeee;
+}
+
+@media (hover: hover) {
+  .white.markScale:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 38%, #fdfefe);
+  }
+  .white.markInput:hover:not(:disabled),
+  .black.markInput:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+}
+
+@media (hover: hover) {
+  .black.markScale:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 70%, #1b2426);
+  }
+}
+
+:root[data-theme='dark'] .white.playing,
+:root[data-theme='dark'] .black.playing {
+  background: var(--correct);
+  border-color: var(--correct);
+  color: #0e1416;
+}
+
+.keys.compact {
+  height: 112px;
+}
+
+@media (max-width: 480px), (max-height: 520px) {
+  .keys.compact {
+    height: 92px;
+  }
+}

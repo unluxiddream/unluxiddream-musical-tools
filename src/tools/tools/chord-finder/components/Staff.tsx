@@ -1,18 +1,11 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { loadVF, vfKey, type VF } from '../../../../components/staff/vexflow'
 import { useSettings } from '../../../../lib/settings'
 import { midiOf, tonalName, type SpelledPitch } from '../../../../music/pitch'
 import { parentMajor, type Key } from '../logic/keys'
 import { displayedAccidental, signatureAccidentals } from '../logic/staff'
 import s from '../ChordFinderTool.module.css'
 
-type VF = typeof import('vexflow/bravura')
-let vfPromise: Promise<VF> | null = null
-const loadVF = () => (vfPromise ??= import('vexflow/bravura'))
-
-function vfKey(p: SpelledPitch): string {
-  const acc = p.acc > 0 ? '#'.repeat(p.acc) : 'b'.repeat(-p.acc)
-  return `${p.letter.toLowerCase()}${acc}/${p.octave}`
-}
 
 interface Props {
   notes: readonly SpelledPitch[]
@@ -105,6 +98,8 @@ export function Staff({ notes, keyCtx, symbol, roman, emptyHint, label }: Props)
             if (a) note.addModifier(new VF.Accidental(a), i)
           })
           note.setStyle({ fillStyle: color, strokeStyle: color })
+          // 덧줄은 기본색(검정)으로 그려지므로 다크 모드에서 안 보인다. 글자색으로 맞춘다
+          note.setLedgerLineStyle({ fillStyle: color, strokeStyle: color })
           placed.push(note)
           accsOf.set(note, accs)
           return new VF.Voice({ numBeats: 4, beatValue: 4 }).addTickables([note])

@@ -1,0 +1,39 @@
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  border-top: 3px solid var(--accent);
+  background: var(--surface);
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.12);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.inner {
+  display: grid;
+  gap: 4px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 6px var(--gutter) 10px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px var(--space-3);
+  min-height: 28px;
+}
+
+.topMain {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.aside {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
