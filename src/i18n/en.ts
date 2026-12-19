@@ -91,7 +91,7 @@ export const en: Strings = {
   tools: {
     frequency: { name: 'Sine Frequency Finder', desc: 'Find the frequency of a sine wave on a log graph' },
     panning: { name: 'Pan Position Finder', desc: 'Locate pink noise between L100 and R100' },
-    'absolute-pitch': { name: 'Absolute Pitch Training', desc: 'Name notes without a reference tone' },
+    'absolute-pitch': { name: 'Absolute Pitch Training (Single Notes)', desc: 'Name notes without a reference tone' },
     timbre: { name: 'Instrument Timbre Quiz', desc: 'Identify the instrument from a short phrase' },
     'eq-band': { name: 'EQ Band Quiz', desc: 'Find the boosted or cut band by ear' },
     'loudness-diff': { name: 'Loudness Difference Quiz', desc: 'Train your sense of level differences by picking which of two choices is the applied gain' },
@@ -173,27 +173,26 @@ export const en: Strings = {
     changeLocked: 'Difficulty cannot be changed during a set.',
     pass: 'Pass',
     fail: 'Fail',
-    // TODO(번역): 평균 반응 시간
-    meanTime: '평균 반응 시간',
-    seconds: '{n}초',
+    meanTime: 'Mean response time',
+    seconds: '{n} s',
   },
 
-  // TODO(번역): 절대음감 훈련. 한국어 문구를 그대로 둔다
   absolutePitch: {
-    intro: '들은 음의 이름을 건반에서 고르십시오.',
-    prompt: '소리를 듣고 건반을 누르십시오.',
-    rangeLine: '출제 범위 {lo}~{hi}, {timbres}',
-    timbres: { piano: '피아노', sine: '사인파' },
-    solfegeOn: '계이름 표시',
-    whiteOnly: '흰건반만',
-    // TODO(번역)
-    shortcuts: '다시 듣기: Space\n다음 문제: Enter\n흰건반: A S D F G H J, 검은건반: W E T Y U',
-    keyboardLabel: '답 입력 건반',
-    resultCorrect: '정답입니다. {name}',
-    resultWrong: '오답입니다. 정답은 {answer}, 고른 음은 {pick}, {n}반음 차이입니다.',
-    semitones: '{n}반음',
+    intro: 'Pick the name of the note you heard on the keyboard.',
+    prompt: 'Listen, then press a key.',
+    rangeLine: 'Range {lo}~{hi}, {timbres}',
+    timbres: { piano: 'Piano', sine: 'Sine wave' },
+    solfegeOn: 'Solfège shown',
+    /** 고정도 계이름, 흰건반 C D E F G A B 순 (검은건반은 ♯을 붙인다) */
+    solfege: ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Ti'],
+    whiteOnly: 'White keys only',
+    shortcuts: 'Replay: Space\nNext: Enter\nWhite keys: A S D F G H J, black keys: W E T Y U',
+    keyboardLabel: 'Answer keyboard',
+    resultCorrect: 'Correct. {name}',
+    resultWrong: 'Incorrect. The answer is {answer} and you picked {pick}. Semitone distance: {n}.',
+    semitones: '{n} semitones',
     notices: {
-      speakers: '노트북, 휴대폰 스피커는 낮은 음이 잘 들리지 않을 수 있습니다. 헤드폰 사용을 권장합니다.',
+      speakers: 'Laptop and phone speakers may not reproduce low notes well. Headphones are recommended.',
     },
   },
 

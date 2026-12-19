@@ -90,7 +90,7 @@ export const zh: Strings = {
   tools: {
     frequency: { name: '正弦波频率辨识', desc: '在对数图上找出正弦波的频率' },
     panning: { name: '声像位置辨识', desc: '在 L100~R100 之间找出粉红噪声的位置' },
-    'absolute-pitch': { name: '绝对音感训练', desc: '不借助参考音辨认音名' },
+    'absolute-pitch': { name: '绝对音感训练（单音）', desc: '不借助参考音辨认音名' },
     timbre: { name: '乐器音色辨识', desc: '听短乐句辨认乐器' },
     'eq-band': { name: 'EQ 频段辨识', desc: '用耳朵找出被提升或衰减的频段' },
     'loudness-diff': { name: '音量差辨识', desc: '从两个选项中判断所施加的增益，训练分辨音量差的听感' },
@@ -162,27 +162,26 @@ export const zh: Strings = {
     changeLocked: '一组进行中无法更改难度。',
     pass: '通过',
     fail: '未通过',
-    // TODO(번역): 평균 반응 시간
-    meanTime: '평균 반응 시간',
-    seconds: '{n}초',
+    meanTime: '平均反应时间',
+    seconds: '{n} 秒',
   },
 
-  // TODO(번역): 절대음감 훈련. 한국어 문구를 그대로 둔다
   absolutePitch: {
-    intro: '들은 음의 이름을 건반에서 고르십시오.',
-    prompt: '소리를 듣고 건반을 누르십시오.',
-    rangeLine: '출제 범위 {lo}~{hi}, {timbres}',
-    timbres: { piano: '피아노', sine: '사인파' },
-    solfegeOn: '계이름 표시',
-    whiteOnly: '흰건반만',
-    // TODO(번역)
-    shortcuts: '다시 듣기: Space\n다음 문제: Enter\n흰건반: A S D F G H J, 검은건반: W E T Y U',
-    keyboardLabel: '답 입력 건반',
-    resultCorrect: '정답입니다. {name}',
-    resultWrong: '오답입니다. 정답은 {answer}, 고른 음은 {pick}, {n}반음 차이입니다.',
-    semitones: '{n}반음',
+    intro: '请在键盘上选出听到的音的音名。',
+    prompt: '听音后请按下琴键。',
+    rangeLine: '出题范围 {lo}~{hi}，{timbres}',
+    timbres: { piano: '钢琴', sine: '正弦波' },
+    solfegeOn: '显示唱名',
+    /** 고정도 계이름, 흰건반 C D E F G A B 순 (검은건반은 ♯을 붙인다) */
+    solfege: ['do', 're', 'mi', 'fa', 'sol', 'la', 'si'],
+    whiteOnly: '仅白键',
+    shortcuts: '再听一次: Space\n下一题: Enter\n白键: A S D F G H J，黑键: W E T Y U',
+    keyboardLabel: '答题键盘',
+    resultCorrect: '正确。{name}',
+    resultWrong: '错误。正确答案是 {answer}，你选的是 {pick}，相差 {n} 个半音。',
+    semitones: '{n} 个半音',
     notices: {
-      speakers: '노트북, 휴대폰 스피커는 낮은 음이 잘 들리지 않을 수 있습니다. 헤드폰 사용을 권장합니다.',
+      speakers: '笔记本电脑和手机扬声器可能难以清楚播放低音，建议使用耳机。',
     },
   },
 

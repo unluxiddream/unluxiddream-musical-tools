@@ -1,4 +1,4 @@
-import { isBlack, KEY_LETTERS, pcName, SOLFEGE } from '../logic/names'
+import { isBlack, KEY_LETTERS, pcName, solfegeName } from '../logic/names'
 import s from '../AbsolutePitchTool.module.css'
 
 export type KeyMark = 'correct' | 'answer' | 'wrong'
@@ -13,12 +13,13 @@ const PCS = Array.from({ length: 12 }, (_, i) => i)
  */
 export function OctaveKeyboard({
   label,
-  solfege,
+  syllables,
   marks,
   onPress,
 }: {
   label: string
-  solfege: boolean
+  /** 계이름 (언어별 흰건반 7개). 최하·하에서만 주고, 그 밖에는 null */
+  syllables: readonly string[] | null
   marks: Partial<Record<number, KeyMark>>
   onPress: (pc: number) => void
 }) {
@@ -32,7 +33,7 @@ export function OctaveKeyboard({
       type="button"
       className={`${cls} ${markClass(pc)}`}
       style={style}
-      aria-label={solfege ? `${pcName(pc)} ${SOLFEGE[pc]}` : pcName(pc)}
+      aria-label={syllables ? `${pcName(pc)} ${solfegeName(pc, syllables)}` : pcName(pc)}
       aria-keyshortcuts={KEY_LETTERS[pc]}
       // 마우스·터치로 눌러도 포커스를 가져가지 않는다. 정답 공개 뒤 건반을 눌러 비교한 다음 Enter로 다음 문제로 넘어갈 수 있게
       onMouseDown={(e) => e.preventDefault()}
@@ -40,7 +41,7 @@ export function OctaveKeyboard({
     >
       <span className={s.keyText} aria-hidden="true">
         {/* 음이름(C, C♯…)은 보이지 않는다. 계이름은 최하·하에서만 */}
-        {solfege && <span className={s.keySolfege}>{SOLFEGE[pc]}</span>}
+        {syllables && <span className={s.keySolfege}>{solfegeName(pc, syllables)}</span>}
         <span className={s.keyShortcut}>{KEY_LETTERS[pc]}</span>
       </span>
     </button>

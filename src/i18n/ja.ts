@@ -91,7 +91,7 @@ export const ja: Strings = {
   tools: {
     frequency: { name: 'サイン波の周波数当て', desc: 'サイン波の周波数を対数グラフで当てる' },
     panning: { name: 'パンニング位置当て', desc: 'ピンクノイズの位置を L100〜R100 で当てる' },
-    'absolute-pitch': { name: '絶対音感トレーニング', desc: '基準音なしで音名を当てる' },
+    'absolute-pitch': { name: '絶対音感トレーニング（単音）', desc: '基準音なしで音名を当てる' },
     timbre: { name: '楽器の音色当て', desc: '短いフレーズを聴いて楽器を当てる' },
     'eq-band': { name: 'EQ 帯域当て', desc: 'ブースト、カットされた帯域を耳で探す' },
     'loudness-diff': { name: '音量差当て', desc: '2つの選択肢から適用されたゲインを当て、音量差を聞き分ける感覚を鍛える' },
@@ -167,27 +167,26 @@ export const ja: Strings = {
     changeLocked: 'セットの途中で難易度は変更できません。',
     pass: '合格',
     fail: '不合格',
-    // TODO(번역): 평균 반응 시간
-    meanTime: '평균 반응 시간',
-    seconds: '{n}초',
+    meanTime: '平均反応時間',
+    seconds: '{n}秒',
   },
 
-  // TODO(번역): 절대음감 훈련. 한국어 문구를 그대로 둔다
   absolutePitch: {
-    intro: '들은 음의 이름을 건반에서 고르십시오.',
-    prompt: '소리를 듣고 건반을 누르십시오.',
-    rangeLine: '출제 범위 {lo}~{hi}, {timbres}',
-    timbres: { piano: '피아노', sine: '사인파' },
-    solfegeOn: '계이름 표시',
-    whiteOnly: '흰건반만',
-    // TODO(번역)
-    shortcuts: '다시 듣기: Space\n다음 문제: Enter\n흰건반: A S D F G H J, 검은건반: W E T Y U',
-    keyboardLabel: '답 입력 건반',
-    resultCorrect: '정답입니다. {name}',
-    resultWrong: '오답입니다. 정답은 {answer}, 고른 음은 {pick}, {n}반음 차이입니다.',
-    semitones: '{n}반음',
+    intro: '聴こえた音の名前を鍵盤で選んでください。',
+    prompt: '音を聴いて鍵盤を押してください。',
+    rangeLine: '出題範囲 {lo}〜{hi}、{timbres}',
+    timbres: { piano: 'ピアノ', sine: 'サイン波' },
+    solfegeOn: 'ドレミ表示',
+    /** 고정도 계이름, 흰건반 C D E F G A B 순 (검은건반은 ♯을 붙인다) */
+    solfege: ['ド', 'レ', 'ミ', 'ファ', 'ソ', 'ラ', 'シ'],
+    whiteOnly: '白鍵のみ',
+    shortcuts: 'もう一度聴く: Space\n次の問題: Enter\n白鍵: A S D F G H J、黒鍵: W E T Y U',
+    keyboardLabel: '回答用鍵盤',
+    resultCorrect: '正解です。{name}',
+    resultWrong: '不正解です。正解は {answer}、選んだ音は {pick}、{n}半音の差です。',
+    semitones: '{n}半音',
     notices: {
-      speakers: '노트북, 휴대폰 스피커는 낮은 음이 잘 들리지 않을 수 있습니다. 헤드폰 사용을 권장합니다.',
+      speakers: 'ノートパソコンやスマートフォンのスピーカーでは、低い音が聴き取りにくい場合があります。ヘッドホンの使用をおすすめします。',
     },
   },
 

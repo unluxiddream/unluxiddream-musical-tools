@@ -174,6 +174,8 @@ export const ko = {
     rangeLine: '출제 범위 {lo}~{hi}, {timbres}',
     timbres: { piano: '피아노', sine: '사인파' },
     solfegeOn: '계이름 표시',
+    /** 고정도 계이름, 흰건반 C D E F G A B 순 (검은건반은 ♯을 붙인다) */
+    solfege: ['도', '레', '미', '파', '솔', '라', '시'],
     whiteOnly: '흰건반만',
     shortcuts: '다시 듣기: Space\n다음 문제: Enter\n흰건반: A S D F G H J, 검은건반: W E T Y U',
     keyboardLabel: '답 입력 건반',

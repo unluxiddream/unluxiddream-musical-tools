@@ -58,19 +58,19 @@ export function PitchAnswerInput({ question, difficulty, answer, grade, locked, 
 
   return (
     <div className={s.answer}>
-      <OctaveKeyboard label={t.keyboardLabel} solfege={solfege} marks={marks} onPress={press} />
+      <OctaveKeyboard label={t.keyboardLabel} syllables={solfege ? t.solfege : null} marks={marks} onPress={press} />
     </div>
   )
 }
 
 export function PitchFeedback({ question, answer, grade, difficulty }: FeedbackProps<PitchQuestion, PitchAnswer, Grade>) {
   const t = useStrings().absolutePitch
-  const solfege = LEVELS[difficulty].solfege
+  const syllables = LEVELS[difficulty].solfege ? t.solfege : null
   return (
     <span>
       {grade.correct
-        ? fmt(t.resultCorrect, { name: pcLabel(question.pc, solfege) })
-        : fmt(t.resultWrong, { answer: pcLabel(question.pc, solfege), pick: pcLabel(answer.pc, solfege), n: grade.error })}
+        ? fmt(t.resultCorrect, { name: pcLabel(question.pc, syllables) })
+        : fmt(t.resultWrong, { answer: pcLabel(question.pc, syllables), pick: pcLabel(answer.pc, syllables), n: grade.error })}
     </span>
   )
 }

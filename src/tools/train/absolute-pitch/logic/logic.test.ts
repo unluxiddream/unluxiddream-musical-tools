@@ -4,7 +4,11 @@ import { mod12 } from '../../../../music/pitch'
 import { isBetter } from '../../../../quiz/records'
 import { formatSeconds, summarize } from '../../../../quiz/summary'
 import { DIFFICULTIES, type Difficulty } from '../../../../quiz/types'
-import { pcLabel, pcName } from './names'
+import { en } from '../../../../i18n/en'
+import { ja } from '../../../../i18n/ja'
+import { ko } from '../../../../i18n/ko'
+import { zh } from '../../../../i18n/zh'
+import { pcLabel, pcName, solfegeName } from './names'
 import { gradePitch, LEVELS, makeQuestion, pcDistance, SINE_HI, SINE_LO, type PitchQuestion } from './questions'
 
 const N = 3000
@@ -117,8 +121,17 @@ describe('표기', () => {
   })
 
   it('계이름(고정도)을 붙인다', () => {
-    expect(pcLabel(6, true)).toBe('F♯ (파♯)')
-    expect(pcLabel(0, true)).toBe('C (도)')
-    expect(pcLabel(11, false)).toBe('B')
+    const syl = ko.absolutePitch.solfege
+    expect(pcLabel(6, syl)).toBe('F♯ (파♯)')
+    expect(pcLabel(0, syl)).toBe('C (도)')
+    expect(pcLabel(11, null)).toBe('B')
+  })
+
+  it('언어별 계이름, 검은건반은 아래 흰건반 + ♯', () => {
+    const all = (syl: readonly string[]) => Array.from({ length: 12 }, (_, pc) => solfegeName(pc, syl)).join(' ')
+    expect(all(ko.absolutePitch.solfege)).toBe('도 도♯ 레 레♯ 미 파 파♯ 솔 솔♯ 라 라♯ 시')
+    expect(all(en.absolutePitch.solfege)).toBe('Do Do♯ Re Re♯ Mi Fa Fa♯ Sol Sol♯ La La♯ Ti')
+    expect(all(ja.absolutePitch.solfege)).toBe('ド ド♯ レ レ♯ ミ ファ ファ♯ ソ ソ♯ ラ ラ♯ シ')
+    expect(all(zh.absolutePitch.solfege)).toBe('do do♯ re re♯ mi fa fa♯ sol sol♯ la la♯ si')
   })
 })
