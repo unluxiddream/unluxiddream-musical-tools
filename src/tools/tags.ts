@@ -3,6 +3,7 @@ type TagTranslation = { en: readonly string[]; ja: readonly string[]; zh: readon
 export const TAGS = {
   음감: { en: ['pitch', 'perfect pitch'], ja: ['音感', '絶対音感'], zh: ['音感', '绝对音感'] },
   피아노: { en: ['piano'], ja: ['ピアノ'], zh: ['钢琴'] },
+  사인파: { en: ['sine wave', 'sine'], ja: ['サイン波', '正弦波'], zh: ['正弦波'] },
   청음: { en: ['ear training'], ja: ['聴音', 'イヤートレーニング'], zh: ['练耳'] },
   상대음감: { en: ['relative pitch'], ja: ['相対音感'], zh: ['相对音感'] },
   인터벌: { en: ['interval'], ja: ['インターバル', '音程'], zh: ['音程'] },

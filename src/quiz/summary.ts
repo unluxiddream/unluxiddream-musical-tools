@@ -6,6 +6,8 @@ export interface SetSummary {
   accuracy: number
   meanError: number
   bestStreak: number
+  /** 반응 시간을 잰 툴만 (ms) */
+  meanTime?: number
 }
 
 export function summarize(results: readonly Grade[]): SetSummary {
@@ -18,7 +20,15 @@ export function summarize(results: readonly Grade[]): SetSummary {
     streak = r.correct ? streak + 1 : 0
     bestStreak = Math.max(bestStreak, streak)
   }
-  return { correct, total, accuracy: total ? correct / total : 0, meanError, bestStreak }
+  const timed = results.filter((r) => r.time !== undefined)
+  const base = { correct, total, accuracy: total ? correct / total : 0, meanError, bestStreak }
+  if (!timed.length) return base
+  return { ...base, meanTime: timed.reduce((s, r) => s + (r.time ?? 0), 0) / timed.length }
+}
+
+/** ms → 초, 소수 첫째 자리 */
+export function formatSeconds(ms: number): string {
+  return (Math.round(ms / 100) / 10).toFixed(1)
 }
 
 export function currentStreak(results: readonly Grade[]): number {

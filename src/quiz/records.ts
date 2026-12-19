@@ -5,6 +5,8 @@ export interface SetRecord {
   correct: number
   total: number
   meanError: number
+  /** 평균 반응 시간 (ms). 재는 툴만 */
+  meanTime?: number
   date: number
 }
 
@@ -20,7 +22,8 @@ export const RECENT_LIMIT = 10
 export function isBetter(a: SetRecord, b: SetRecord | null): boolean {
   if (!b) return true
   if (a.correct !== b.correct) return a.correct > b.correct
-  return a.meanError < b.meanError
+  if (a.meanError !== b.meanError || a.meanTime === undefined || b.meanTime === undefined) return a.meanError < b.meanError
+  return a.meanTime < b.meanTime
 }
 
 export function addRecord(

@@ -38,7 +38,14 @@ export interface ToolEntry extends ToolDef {
 }
 
 const TOOL_LIST: readonly ToolDef[] = [
-  { id: 'absolute-pitch', group: 'ear-music', status: 'soon', icon: 'note', tags: ['음감', '피아노', '청음'] },
+  {
+    id: 'absolute-pitch',
+    group: 'ear-music',
+    status: 'ready',
+    icon: 'note',
+    tags: ['음감', '피아노', '사인파', '청음'],
+    Component: lazy(() => import('./train/absolute-pitch/AbsolutePitchTool')),
+  },
   { id: 'interval-chord', group: 'ear-music', status: 'soon', icon: 'interval', tags: ['상대음감', '인터벌', '화성', '청음'] },
   { id: 'timbre', group: 'ear-music', status: 'soon', icon: 'timbre', tags: ['음색', '오케스트레이션', '청음'] },
 

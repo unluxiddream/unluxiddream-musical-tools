@@ -45,7 +45,7 @@ describe('searchItems', () => {
 describe('searchTools', () => {
   it('툴 이름으로 찾는다', () => {
     expect(ids('메트로놈')).toEqual(['metronome'])
-    expect(ids('사인파')).toEqual(['frequency'])
+    expect(ids('주파수 찾기')).toEqual(['frequency'])
   })
 
   it('설명으로 찾는다', () => {

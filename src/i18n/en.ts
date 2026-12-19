@@ -173,6 +173,28 @@ export const en: Strings = {
     changeLocked: 'Difficulty cannot be changed during a set.',
     pass: 'Pass',
     fail: 'Fail',
+    // TODO(번역): 평균 반응 시간
+    meanTime: '평균 반응 시간',
+    seconds: '{n}초',
+  },
+
+  // TODO(번역): 절대음감 훈련. 한국어 문구를 그대로 둔다
+  absolutePitch: {
+    intro: '들은 음의 이름을 건반에서 고르십시오.',
+    prompt: '소리를 듣고 건반을 누르십시오.',
+    rangeLine: '출제 범위 {lo}~{hi}, {timbres}',
+    timbres: { piano: '피아노', sine: '사인파' },
+    solfegeOn: '계이름 표시',
+    whiteOnly: '흰건반만',
+    // TODO(번역)
+    shortcuts: '다시 듣기: Space\n다음 문제: Enter\n흰건반: A S D F G H J, 검은건반: W E T Y U',
+    keyboardLabel: '답 입력 건반',
+    resultCorrect: '정답입니다. {name}',
+    resultWrong: '오답입니다. 정답은 {answer}, 고른 음은 {pick}, {n}반음 차이입니다.',
+    semitones: '{n}반음',
+    notices: {
+      speakers: '노트북, 휴대폰 스피커는 낮은 음이 잘 들리지 않을 수 있습니다. 헤드폰 사용을 권장합니다.',
+    },
   },
 
   frequency: {

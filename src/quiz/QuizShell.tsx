@@ -6,7 +6,7 @@ import { fmt, useStrings, type Strings } from '../i18n'
 import { readJSON, writeJSON } from '../lib/storage'
 import { ResultBadge } from './components/ResultBadge'
 import { loadRecords, type SetRecord } from './records'
-import { currentStreak } from './summary'
+import { currentStreak, formatSeconds } from './summary'
 import { DIFFICULTIES, SET_SIZE, type Difficulty, type Grade, type QuizDefinition } from './types'
 import { isTextEntry, ownsEnter } from './keys'
 import { useQuizSession, type Phase } from './useQuizSession'
@@ -249,7 +249,7 @@ export function QuizShell<Q, A, G extends Grade>({
                 <Icon name="trophy" size={18} /> {t.newBest}
               </p>
             )}
-            <dl className={s.summaryStats}>
+            <dl className={`${s.summaryStats} ${result.summary.meanTime !== undefined ? s.summaryStats4 : ''}`}>
               <div>
                 <dt>{t.accuracy}</dt>
                 <dd className="tnum">{Math.round(result.summary.accuracy * 100)}%</dd>
@@ -265,6 +265,12 @@ export function QuizShell<Q, A, G extends Grade>({
                 <dt>{t.streak}</dt>
                 <dd className="tnum">{result.summary.bestStreak}</dd>
               </div>
+              {result.summary.meanTime !== undefined && (
+                <div>
+                  <dt>{t.meanTime}</dt>
+                  <dd className="tnum">{fmt(t.seconds, { n: formatSeconds(result.summary.meanTime) })}</dd>
+                </div>
+              )}
             </dl>
             <ol className={s.dots} aria-label={t.resultTitle}>
               {grades.map((g, i) => (
@@ -329,7 +335,8 @@ function RecordsView({
       label: errorLabel?.(strings) ?? t.meanError,
       error: formatError(r.meanError, strings),
     })
-    return passMark === undefined ? base : `${base}, ${r.correct >= passMark ? t.pass : t.fail}`
+    const timed = r.meanTime === undefined ? base : `${base}, ${t.meanTime} ${fmt(t.seconds, { n: formatSeconds(r.meanTime) })}`
+    return passMark === undefined ? timed : `${timed}, ${r.correct >= passMark ? t.pass : t.fail}`
   }
 
   return (

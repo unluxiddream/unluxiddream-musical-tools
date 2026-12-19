@@ -10,6 +10,15 @@ export const SET_SIZE = 10
 export interface Grade {
   correct: boolean
   error: number
+  /** 반응 시간 (ms). 재는 툴만 넣는다. 있으면 결과와 기록에 평균 반응 시간이 나온다 */
+  time?: number
+}
+
+export interface PlayContext {
+  /** 다시 듣기면 true, 새 문제면 false */
+  replay: boolean
+  /** 세트의 첫 문제 */
+  first: boolean
 }
 
 export interface AnswerInputProps<Q, A, G extends Grade> {
@@ -36,7 +45,7 @@ export interface QuizDefinition<Q, A, G extends Grade> {
    * 문제 소리를 한 번 재생한다. 없으면 툴이 재생을 직접 다룬다 (onQuestion, onStop).
    * 이때 공통 틀은 Space(다시 듣기)를 처리하지 않는다.
    */
-  play?: (question: Q) => Voice
+  play?: (question: Q, ctx: PlayContext) => Voice
   /** play가 없을 때: 새 문제가 나왔다. first는 세트의 첫 문제 (시작 버튼 클릭 안에서 불린다) */
   onQuestion?: (question: Q, first: boolean) => void
   /** play가 없을 때: 세트가 끝나거나 중단되었다 */

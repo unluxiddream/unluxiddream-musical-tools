@@ -1,0 +1,132 @@
+.answer {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* 한 옥타브 답 입력 건반 */
+
+.octave {
+  --black-w: 9%;
+  position: relative;
+  display: flex;
+  height: 200px;
+  max-width: 640px;
+  user-select: none;
+}
+
+.white,
+.black {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: background 0.08s var(--ease);
+}
+
+.white {
+  flex: 1 1 0;
+  min-width: 0;
+  border: 1.5px solid var(--control-line);
+  border-left-width: 0;
+  background: #fdfefe;
+  color: #33403f;
+  padding-bottom: var(--space-3);
+}
+
+.white:first-of-type {
+  border-left-width: 1.5px;
+}
+
+.black {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  width: var(--black-w);
+  height: 60%;
+  border: 1px solid #0b1011;
+  background: #1b2426;
+  color: #e6eeee;
+  padding-bottom: var(--space-2);
+}
+
+@media (hover: hover) {
+  .white:hover:not(.keyCorrect):not(.keyAnswer):not(.keyWrong) {
+    background: #eef6f6;
+  }
+  .black:hover:not(.keyCorrect):not(.keyAnswer):not(.keyWrong) {
+    background: #2c393b;
+  }
+}
+
+.white:active:not(.keyCorrect):not(.keyAnswer):not(.keyWrong) {
+  background: #dcecec;
+}
+
+.black:active:not(.keyCorrect):not(.keyAnswer):not(.keyWrong) {
+  background: #3a4a4c;
+}
+
+.keyText {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  line-height: 1.1;
+  pointer-events: none;
+}
+
+.keySolfege {
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+
+.black .keySolfege {
+  font-size: var(--fs-xs);
+}
+
+/* 단축키: 연한 글씨 */
+.keyShortcut {
+  font-size: var(--fs-sm);
+  opacity: 0.45;
+}
+
+.black .keyShortcut {
+  font-size: var(--fs-xs);
+}
+
+/* 정답 공개: 맞힌 음 청록, 틀리면 정답 연한 청록 + 고른 음 빨강 */
+.keyCorrect {
+  background: var(--accent);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
+}
+
+.keyAnswer {
+  background: color-mix(in srgb, var(--accent) 32%, #fdfefe);
+  border-color: var(--accent);
+  color: #0b3b3b;
+}
+
+.keyWrong {
+  background: var(--wrong);
+  border-color: var(--wrong);
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  .octave {
+    --black-w: 11%;
+    height: 180px;
+  }
+
+  .keySolfege {
+    font-size: var(--fs-sm);
+  }
+
+  .black .keySolfege {
+    font-size: 10px;
+    letter-spacing: -0.04em;
+  }
+}

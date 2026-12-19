@@ -88,7 +88,7 @@ export const ko = {
   tools: {
     frequency: { name: '사인파 주파수 찾기', desc: '사인파의 주파수를 로그 그래프에서 찾기' },
     panning: { name: '패닝 위치 찾기', desc: '핑크노이즈의 위치를 L100~R100에서 찾기' },
-    'absolute-pitch': { name: '절대음감 훈련', desc: '기준음 없이 음이름 맞히기' },
+    'absolute-pitch': { name: '절대음감 훈련 (단성 청음)', desc: '기준음 없이 음이름 맞히기' },
     timbre: { name: '악기 음색 맞히기', desc: '짧은 프레이즈를 듣고 악기 맞히기' },
     'eq-band': { name: 'EQ 대역 맞히기', desc: '부스트, 컷된 대역을 귀로 찾기' },
     'loudness-diff': { name: '음량 차이 맞히기', desc: '두 선택지 중 적용된 게인을 맞히며 음량 차이를 구분하는 감각을 훈련합니다.' },
@@ -164,6 +164,25 @@ export const ko = {
     changeLocked: '세트 진행 중에는 난이도를 변경할 수 없습니다.',
     pass: '통과',
     fail: '미통과',
+    meanTime: '평균 반응 시간',
+    seconds: '{n}초',
+  },
+
+  absolutePitch: {
+    intro: '들은 음의 이름을 건반에서 고르십시오.',
+    prompt: '소리를 듣고 건반을 누르십시오.',
+    rangeLine: '출제 범위 {lo}~{hi}, {timbres}',
+    timbres: { piano: '피아노', sine: '사인파' },
+    solfegeOn: '계이름 표시',
+    whiteOnly: '흰건반만',
+    shortcuts: '다시 듣기: Space\n다음 문제: Enter\n흰건반: A S D F G H J, 검은건반: W E T Y U',
+    keyboardLabel: '답 입력 건반',
+    resultCorrect: '정답입니다. {name}',
+    resultWrong: '오답입니다. 정답은 {answer}, 고른 음은 {pick}, {n}반음 차이입니다.',
+    semitones: '{n}반음',
+    notices: {
+      speakers: '노트북, 휴대폰 스피커는 낮은 음이 잘 들리지 않을 수 있습니다. 헤드폰 사용을 권장합니다.',
+    },
   },
 
   frequency: {

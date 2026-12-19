@@ -4,7 +4,7 @@ import { requestAudio } from '../audio/safetyGate'
 import { defaultRng } from '../lib/random'
 import { saveRecord } from './records'
 import { summarize, type SetSummary } from './summary'
-import { SET_SIZE, type Difficulty, type Grade, type QuizDefinition } from './types'
+import { SET_SIZE, type Difficulty, type Grade, type PlayContext, type QuizDefinition } from './types'
 
 export type Phase = 'idle' | 'question' | 'answered' | 'summary'
 
@@ -36,13 +36,13 @@ export function useQuizSession<Q, A, G extends Grade>(def: QuizDefinition<Q, A, 
   }, [def])
 
   const playQuestion = useCallback(
-    async (q: Q) => {
+    async (q: Q, ctx: PlayContext) => {
       if (!def.play) return
       const ok = await requestAudio()
       if (!ok) return
       voiceRef.current?.stop()
       const token = ++tokenRef.current
-      const v = def.play(q)
+      const v = def.play(q, ctx)
       voiceRef.current = v
       setPlaying(true)
       void v.ended.then(() => {
@@ -58,7 +58,7 @@ export function useQuizSession<Q, A, G extends Grade>(def: QuizDefinition<Q, A, 
       const q = def.makeQuestion(difficulty, defaultRng, prevQ)
       setItems((prev) => [...(reset ? [] : prev), { question: q, answer: null, grade: null }])
       setPhase('question')
-      if (def.play) void playQuestion(q)
+      if (def.play) void playQuestion(q, { replay: false, first: reset })
       else def.onQuestion?.(q, reset)
     },
     [def, difficulty, items, playQuestion],
@@ -71,7 +71,7 @@ export function useQuizSession<Q, A, G extends Grade>(def: QuizDefinition<Q, A, 
 
   const replay = useCallback(() => {
     const cur = items[items.length - 1]
-    if (cur && (phase === 'question' || phase === 'answered')) void playQuestion(cur.question)
+    if (cur && (phase === 'question' || phase === 'answered')) void playQuestion(cur.question, { replay: true, first: false })
   }, [items, phase, playQuestion])
 
   const submit = useCallback(
@@ -96,6 +96,7 @@ export function useQuizSession<Q, A, G extends Grade>(def: QuizDefinition<Q, A, 
         correct: summary.correct,
         total: summary.total,
         meanError: summary.meanError,
+        ...(summary.meanTime !== undefined ? { meanTime: summary.meanTime } : {}),
         date: Date.now(),
       })
       setResult({ summary, isNewBest })

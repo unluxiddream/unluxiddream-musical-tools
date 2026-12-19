@@ -314,6 +314,16 @@
   margin: 0;
 }
 
+.summaryStats4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 860px) {
+  .summaryStats4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .summaryStats > div {
   padding: var(--space-4);
   background: var(--surface);
