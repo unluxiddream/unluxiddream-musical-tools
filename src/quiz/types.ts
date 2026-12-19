@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import type { Voice } from '../audio/engine'
 import type { Strings } from '../i18n/ko'
 import type { Rng } from '../lib/random'
+import type { RankBy } from './records'
 
 export type Difficulty = 1 | 2 | 3 | 4 | 5
 export const DIFFICULTIES: readonly Difficulty[] = [1, 2, 3, 4, 5]
@@ -12,6 +13,18 @@ export interface Grade {
   error: number
   /** 반응 시간 (ms). 재는 툴만 넣는다. 있으면 결과와 기록에 평균 반응 시간이 나온다 */
   time?: number
+  /** 부분 점수 (0~1). 없으면 맞으면 1, 틀리면 0 */
+  credit?: number
+}
+
+/** 이 문제의 점수 (0~1) */
+export function creditOf(g: Grade): number {
+  return g.credit ?? (g.correct ? 1 : 0)
+}
+
+/** 틀렸지만 점수를 일부 받은 문제 */
+export function isPartial(g: Grade): boolean {
+  return !g.correct && creditOf(g) > 0
 }
 
 export interface PlayContext {
@@ -58,4 +71,8 @@ export interface QuizDefinition<Q, A, G extends Grade> {
   errorLabel?: (strings: Strings) => string
   /** 이 개수 이상 맞히면 통과. 있으면 결과와 기록에 통과 여부를 보여 준다 */
   passMark?: number
+  /** 부분 점수를 주는 툴. 점수를 소수 한 자리로 보여 주고, 기록도 점수로 비교한다 */
+  partialCredit?: boolean
+  /** 최고 기록 비교 순서. time이면 점수 → 반응 시간 → 오차 (기본: 점수 → 오차 → 반응 시간) */
+  rankBy?: RankBy
 }

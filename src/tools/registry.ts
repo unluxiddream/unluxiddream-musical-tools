@@ -46,7 +46,23 @@ const TOOL_LIST: readonly ToolDef[] = [
     tags: ['음감', '피아노', '사인파', '청음'],
     Component: lazy(() => import('./train/absolute-pitch/AbsolutePitchTool')),
   },
-  { id: 'interval-chord', group: 'ear-music', status: 'soon', icon: 'interval', tags: ['상대음감', '인터벌', '화성', '청음'] },
+  {
+    id: 'absolute-pitch-poly',
+    group: 'ear-music',
+    status: 'ready',
+    icon: 'triad',
+    tags: ['음감', '피아노', '청음'],
+    Component: lazy(() => import('./train/absolute-pitch-poly/AbsolutePitchPolyTool')),
+  },
+  {
+    id: 'interval-chord',
+    group: 'ear-music',
+    status: 'ready',
+    icon: 'interval',
+    tags: ['상대음감', '인터벌', '화성', '청음'],
+    Component: lazy(() => import('./train/interval-chord/IntervalChordTool')),
+    subpaths: [{ id: 'chord', ready: true }],
+  },
   { id: 'timbre', group: 'ear-music', status: 'soon', icon: 'timbre', tags: ['음색', '오케스트레이션', '청음'] },
 
   {

@@ -377,6 +377,11 @@
   background: var(--wrong-soft);
 }
 
+.dotPartial {
+  color: var(--partial);
+  background: var(--partial-soft);
+}
+
 .shortcuts {
   color: var(--muted);
   font-size: var(--fs-xs);

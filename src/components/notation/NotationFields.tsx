@@ -22,10 +22,13 @@ const EXAMPLES: Record<StyleKey, (v: string) => string> = {
 export function NotationFields({
   show = { style: true, octave: true, german: true, movable: true },
   movableEnabled = true,
+  plainHalfDim = false,
 }: {
   show?: { style?: boolean; octave?: boolean; german?: boolean; movable?: boolean }
   /** 이동도는 으뜸음(Key)이 있어야 의미가 있다 */
   movableEnabled?: boolean
+  /** 로마숫자(클래식/재즈) 구분이 없는 툴: 하프 디미니시 설명에서 클래식 안내를 뺀다 */
+  plainHalfDim?: boolean
 }) {
   const t = useStrings().chordFinder.settings
   const n = useNotation()
@@ -33,7 +36,7 @@ export function NotationFields({
   const rows: { key: StyleKey; label: string }[] = [
     { key: 'maj7', label: t.maj7 },
     { key: 'minor', label: t.minor },
-    { key: 'halfDim', label: t.halfDim },
+    { key: 'halfDim', label: plainHalfDim ? t.halfDimPlain : t.halfDim },
     { key: 'dim', label: t.dim },
     { key: 'aug', label: t.aug },
   ]

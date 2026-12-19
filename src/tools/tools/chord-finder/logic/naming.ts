@@ -20,7 +20,8 @@ export const STYLE_OPTIONS = {
   aug: ['aug', '+'],
 } as const satisfies { [K in keyof NameStyle]: readonly NameStyle[K][] }
 
-function majWord(style: NameStyle): string {
+/** 장3화음, maj9 등에 붙는 메이저 표기 (메이저 7 설정을 따른다) */
+export function majWord(style: NameStyle): string {
   return style.maj7 === 'M7' ? 'M' : style.maj7 === 'maj7' ? 'maj' : '△'
 }
 

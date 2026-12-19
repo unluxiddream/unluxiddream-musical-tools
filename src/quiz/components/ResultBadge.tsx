@@ -2,12 +2,14 @@ import { useStrings } from '../../i18n'
 import { Icon } from '../../components/ui/Icon'
 import s from './ResultBadge.module.css'
 
-export function ResultBadge({ correct, size = 'md' }: { correct: boolean; size?: 'md' | 'lg' }) {
-  const strings = useStrings()
+/** partial: 틀렸지만 부분 점수를 받음 (주황, 세모) */
+export function ResultBadge({ correct, partial = false, size = 'md' }: { correct: boolean; partial?: boolean; size?: 'md' | 'lg' }) {
+  const t = useStrings().quiz
+  const kind = correct ? 'correct' : partial ? 'partial' : 'wrong'
   return (
-    <span className={`${s.badge} ${correct ? s.correct : s.wrong} ${size === 'lg' ? s.lg : ''}`}>
-      <Icon name={correct ? 'check' : 'cross'} size={size === 'lg' ? 20 : 16} strokeWidth={2.5} />
-      {correct ? strings.quiz.correct : strings.quiz.wrong}
+    <span className={`${s.badge} ${s[kind]} ${size === 'lg' ? s.lg : ''}`}>
+      <Icon name={correct ? 'check' : partial ? 'triangle' : 'cross'} size={size === 'lg' ? 20 : 16} strokeWidth={2.5} />
+      {t[kind]}
     </span>
   )
 }

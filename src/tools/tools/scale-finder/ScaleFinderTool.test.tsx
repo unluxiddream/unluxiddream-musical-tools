@@ -15,7 +15,7 @@ const render = (url: string) =>
 it('찾기 모드 렌더', () => {
   const html = render('/ko/tools/scale-finder')
   expect(html).toContain('스케일·모드 찾기')
-  expect(html).toContain('음을 입력하세요')
+  expect(html).toContain('음을 입력하십시오')
 })
 it('사전 모드 렌더 (주소 반영)', () => {
   const html = render('/ko/tools/scale-finder/dictionary?tonic=Fs&scale=dorian')
@@ -24,6 +24,6 @@ it('사전 모드 렌더 (주소 반영)', () => {
   expect(html).toContain('다이아토닉 코드')
   const kor = render('/ko/tools/scale-finder/dictionary?tonic=G&scale=pyeongjo')
   expect(kor).toContain('시김새')
-  expect(kor).toContain('7음 음계에서만 표시돼요')
+  expect(kor).toContain('7음 음계에서만 표시됩니다')
   expect(kor).toContain('리쓰 음계')
 })

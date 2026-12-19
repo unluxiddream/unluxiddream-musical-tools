@@ -53,19 +53,19 @@
 }
 
 @media (hover: hover) {
-  .white:hover:not(.keyCorrect):not(.keyAnswer):not(.keyWrong) {
+  .white:hover:not(.keyCorrect):not(.keyAnswer):not(.keyWrong):not(.keySelected) {
     background: #eef6f6;
   }
-  .black:hover:not(.keyCorrect):not(.keyAnswer):not(.keyWrong) {
+  .black:hover:not(.keyCorrect):not(.keyAnswer):not(.keyWrong):not(.keySelected) {
     background: #2c393b;
   }
 }
 
-.white:active:not(.keyCorrect):not(.keyAnswer):not(.keyWrong) {
+.white:active:not(.keyCorrect):not(.keyAnswer):not(.keyWrong):not(.keySelected) {
   background: #dcecec;
 }
 
-.black:active:not(.keyCorrect):not(.keyAnswer):not(.keyWrong) {
+.black:active:not(.keyCorrect):not(.keyAnswer):not(.keyWrong):not(.keySelected) {
   background: #3a4a4c;
 }
 
@@ -107,6 +107,13 @@
   background: color-mix(in srgb, var(--accent) 32%, #fdfefe);
   border-color: var(--accent);
   color: #0b3b3b;
+}
+
+.keySelected {
+  background: var(--accent);
+  border-color: var(--accent-hover);
+  color: var(--on-accent);
+  box-shadow: inset 0 -5px 0 var(--accent-hover);
 }
 
 .keyWrong {

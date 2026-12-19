@@ -51,6 +51,8 @@
   --correct-soft: rgba(46, 122, 32, 0.12);
   --wrong: #b5421e;
   --wrong-soft: rgba(181, 66, 30, 0.12);
+  --partial: #a35c00;
+  --partial-soft: rgba(214, 128, 0, 0.14);
   --overlay: rgba(18, 26, 28, 0.45);
 
   --wave-a: #008b8b;
@@ -80,6 +82,8 @@
   --correct-soft: rgba(123, 203, 94, 0.14);
   --wrong: #f08458;
   --wrong-soft: rgba(240, 132, 88, 0.14);
+  --partial: #f2b14c;
+  --partial-soft: rgba(242, 177, 76, 0.14);
   --overlay: rgba(0, 0, 0, 0.6);
 
   --wave-a: #45caca;

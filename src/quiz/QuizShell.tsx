@@ -6,8 +6,8 @@ import { fmt, useStrings, type Strings } from '../i18n'
 import { readJSON, writeJSON } from '../lib/storage'
 import { ResultBadge } from './components/ResultBadge'
 import { loadRecords, type SetRecord } from './records'
-import { currentStreak, formatSeconds } from './summary'
-import { DIFFICULTIES, SET_SIZE, type Difficulty, type Grade, type QuizDefinition } from './types'
+import { currentStreak, formatScore, formatSeconds } from './summary'
+import { creditOf, DIFFICULTIES, isPartial, SET_SIZE, type Difficulty, type Grade, type QuizDefinition } from './types'
 import { isTextEntry, ownsEnter } from './keys'
 import { useQuizSession, type Phase } from './useQuizSession'
 import s from './QuizShell.module.css'
@@ -24,10 +24,12 @@ interface Props<Q, A, G extends Grade> {
   player?: (ctx: { question: Q; phase: Phase }) => ReactNode
   /** 문제 안내 문구 (기본: 그래프를 클릭하십시오) */
   prompt?: string
-  /** 단축키 안내 (기본: 다시 듣기 Space, 다음 문제 Enter) */
-  shortcuts?: string
+  /** 단축키 안내 (기본: 다시 듣기 Space, 다음 문제 Enter). 난이도마다 다르면 함수로 */
+  shortcuts?: string | ((d: Difficulty) => string)
   /** 세트 결과 아래에 붙는 안내 */
   summaryNotes?: ReactNode
+  /** 난이도 선택 위에 놓는 줄 (모드 전환 탭, 설정 메뉴 등) */
+  modeBar?: ReactNode
 }
 
 function isDifficulty(v: unknown): v is Difficulty {
@@ -46,6 +48,7 @@ export function QuizShell<Q, A, G extends Grade>({
   prompt,
   shortcuts,
   summaryNotes,
+  modeBar,
 }: Props<Q, A, G>) {
   const strings = useStrings()
   const t = strings.quiz
@@ -60,7 +63,7 @@ export function QuizShell<Q, A, G extends Grade>({
 
   const current = items[items.length - 1]
   const grades = items.map((it) => it.grade).filter((g): g is G => g !== null)
-  const score = grades.filter((g) => g.correct).length
+  const score = grades.reduce((sum, g) => sum + creditOf(g), 0)
   const streak = currentStreak(grades)
   const inSet = phase === 'question' || phase === 'answered'
 
@@ -111,6 +114,7 @@ export function QuizShell<Q, A, G extends Grade>({
       {notices && <div className={s.notices}>{notices}</div>}
 
       <section className={s.panel} aria-label={title}>
+        {modeBar}
         <div className={s.controls}>
           <div className={s.diff}>
             <span className={s.label} aria-hidden="true">
@@ -137,6 +141,7 @@ export function QuizShell<Q, A, G extends Grade>({
               formatError={def.formatError}
               errorLabel={def.errorLabel}
               passMark={def.passMark}
+              partialCredit={def.partialCredit}
             />
             <div className={s.startRow}>
               <Button variant="primary" size="lg" icon="play" onClick={session.start}>
@@ -167,7 +172,7 @@ export function QuizShell<Q, A, G extends Grade>({
               <dl className={s.stats}>
                 <div>
                   <dt>{t.score}</dt>
-                  <dd className="tnum">{score}</dd>
+                  <dd className="tnum">{formatScore(score, def.partialCredit)}</dd>
                 </div>
                 <div>
                   <dt>{t.streak}</dt>
@@ -204,7 +209,7 @@ export function QuizShell<Q, A, G extends Grade>({
             <div className={s.feedback} aria-live="polite">
               {phase === 'answered' && current.grade && current.answer !== null && (
                 <>
-                  <ResultBadge correct={current.grade.correct} />
+                  <ResultBadge correct={current.grade.correct} partial={isPartial(current.grade)} />
                   <div className={`${s.feedbackDetail} tnum`}>
                     <Feedback
                       question={current.question}
@@ -254,7 +259,7 @@ export function QuizShell<Q, A, G extends Grade>({
                 <dt>{t.accuracy}</dt>
                 <dd className="tnum">{Math.round(result.summary.accuracy * 100)}%</dd>
                 <span className={`${s.sub} tnum`}>
-                  {result.summary.correct} / {result.summary.total}
+                  {formatScore(result.summary.score, def.partialCredit)} / {result.summary.total}
                 </span>
               </div>
               <div>
@@ -273,14 +278,17 @@ export function QuizShell<Q, A, G extends Grade>({
               )}
             </dl>
             <ol className={s.dots} aria-label={t.resultTitle}>
-              {grades.map((g, i) => (
-                <li key={i} className={g.correct ? s.dotOk : s.dotNo}>
-                  <span className="visually-hidden">
-                    {i + 1}. {g.correct ? t.correct : t.wrong}
-                  </span>
-                  <Icon name={g.correct ? 'check' : 'cross'} size={14} strokeWidth={3} />
-                </li>
-              ))}
+              {grades.map((g, i) => {
+                const partial = isPartial(g)
+                return (
+                  <li key={i} className={g.correct ? s.dotOk : partial ? s.dotPartial : s.dotNo}>
+                    <span className="visually-hidden">
+                      {i + 1}. {g.correct ? t.correct : partial ? t.partial : t.wrong}
+                    </span>
+                    <Icon name={g.correct ? 'check' : partial ? 'triangle' : 'cross'} size={14} strokeWidth={3} />
+                  </li>
+                )
+              })}
             </ol>
             {summaryNotes && <div className={s.summaryNotes}>{summaryNotes}</div>}
             <div className={s.actions}>
@@ -294,7 +302,7 @@ export function QuizShell<Q, A, G extends Grade>({
           </div>
         )}
 
-        <p className={s.shortcuts}>{shortcuts ?? t.shortcuts}</p>
+        <p className={s.shortcuts}>{(typeof shortcuts === 'function' ? shortcuts(difficulty) : shortcuts) ?? t.shortcuts}</p>
       </section>
 
       {footnotes && <div className={s.notices}>{footnotes}</div>}
@@ -318,19 +326,21 @@ function RecordsView({
   formatError,
   errorLabel,
   passMark,
+  partialCredit,
 }: {
   toolId: string
   difficulty: Difficulty
   formatError: (n: number, strings: Strings) => string
   errorLabel?: (strings: Strings) => string
   passMark?: number
+  partialCredit?: boolean
 }) {
   const strings = useStrings()
   const t = strings.quiz
   const rec = loadRecords(toolId)[difficulty]
   const line = (r: SetRecord) => {
     const base = fmt(t.recordLine, {
-      correct: r.correct,
+      correct: partialCredit ? formatScore(r.score ?? r.correct, true) : r.correct,
       total: r.total,
       label: errorLabel?.(strings) ?? t.meanError,
       error: formatError(r.meanError, strings),

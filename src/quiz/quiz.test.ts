@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { addRecord, isBetter, RECENT_LIMIT, type SetRecord, type ToolRecords } from './records'
-import { currentStreak, summarize } from './summary'
+import { currentStreak, formatScore, summarize } from './summary'
+import { isPartial } from './types'
 
 const g = (correct: boolean, error = 0) => ({ correct, error })
 
@@ -15,7 +16,26 @@ describe('세트 요약', () => {
   })
 
   it('빈 세트', () => {
-    expect(summarize([])).toEqual({ correct: 0, total: 0, accuracy: 0, meanError: 0, bestStreak: 0 })
+    expect(summarize([])).toEqual({ correct: 0, score: 0, total: 0, accuracy: 0, meanError: 0, bestStreak: 0 })
+  })
+
+  it('부분 점수: 점수는 합계, 정답률은 점수 기준, 부분 점수는 연속을 끊는다', () => {
+    const p = (credit: number) => ({ correct: credit === 1, error: 0, credit })
+    const s = summarize([p(1), p(1), p(2 / 3), p(1), p(0)])
+    expect(s.correct).toBe(3)
+    expect(s.score).toBeCloseTo(3 + 2 / 3)
+    expect(s.accuracy).toBeCloseTo((3 + 2 / 3) / 5)
+    expect(s.bestStreak).toBe(2)
+    expect(currentStreak([p(1), p(0.5)])).toBe(0)
+    expect(isPartial(p(0.5))).toBe(true)
+    expect(isPartial(p(0))).toBe(false)
+    expect(isPartial(p(1))).toBe(false)
+  })
+
+  it('점수 표시: 부분 점수 툴은 소수 한 자리', () => {
+    expect(formatScore(3 + 2 / 3, true)).toBe('3.7')
+    expect(formatScore(7, true)).toBe('7.0')
+    expect(formatScore(7, false)).toBe('7')
   })
 
   it('현재 연속 정답', () => {
@@ -32,6 +52,11 @@ describe('기록', () => {
     expect(isBetter(rec(8, 0.3), rec(8, 0.4))).toBe(true)
     expect(isBetter(rec(8, 0.4), rec(8, 0.4))).toBe(false)
     expect(isBetter(rec(1, 9), null)).toBe(true)
+  })
+
+  it('부분 점수 기록은 점수로 비교한다', () => {
+    expect(isBetter({ ...rec(5, 2), score: 7.3 }, { ...rec(6, 1), score: 7.1 })).toBe(true)
+    expect(isBetter({ ...rec(5, 1), score: 7.3 }, { ...rec(5, 2), score: 7.3 })).toBe(true)
   })
 
   it('최고 기록 갱신과 최근 기록 누적', () => {

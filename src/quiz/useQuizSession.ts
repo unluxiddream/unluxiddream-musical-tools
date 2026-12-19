@@ -94,17 +94,18 @@ export function useQuizSession<Q, A, G extends Grade>(def: QuizDefinition<Q, A, 
       const summary = summarize(grades)
       const isNewBest = saveRecord(def.toolId, difficulty, {
         correct: summary.correct,
+        ...(def.partialCredit ? { score: summary.score } : {}),
         total: summary.total,
         meanError: summary.meanError,
         ...(summary.meanTime !== undefined ? { meanTime: summary.meanTime } : {}),
         date: Date.now(),
-      })
+      }, def.rankBy)
       setResult({ summary, isNewBest })
       setPhase('summary')
     } else {
       pushQuestion(false)
     }
-  }, [def.toolId, difficulty, items, phase, pushQuestion, stopSound])
+  }, [def.toolId, def.partialCredit, def.rankBy, difficulty, items, phase, pushQuestion, stopSound])
 
   const quit = useCallback(() => {
     stopSound()

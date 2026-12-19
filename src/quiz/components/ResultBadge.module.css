@@ -24,3 +24,8 @@
   color: var(--wrong);
   background: var(--wrong-soft);
 }
+
+.partial {
+  color: var(--partial);
+  background: var(--partial-soft);
+}
