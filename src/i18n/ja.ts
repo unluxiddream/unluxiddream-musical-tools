@@ -192,6 +192,27 @@ export const ja: Strings = {
     },
   },
 
+  eqBand: {
+    intro: '原音（A）と EQ を適用した音（D）を切り替えて聴き、EQ がかかった帯域をグラフ上で探してください。適用した音は原音と平均音量をそろえてあります。',
+    infoBoost: 'ブースト +{gain} dB、Q {q}、出題範囲 100 Hz～10 kHz、許容範囲 ±{tol} cent',
+    infoMixed: 'ブースト・カット ±{gain} dB、Q {q}（カット {cutQ}）、出題範囲 100 Hz～10 kHz、許容範囲 ±{tol} cent',
+    sideHint: { A: 'EQ なし', D: 'EQ 適用' },
+    boost: 'ブースト',
+    cut: 'カット',
+    guideBoost: 'ブーストされた帯域をグラフ上でクリックしてください。',
+    guideMixed: '0 dB の線より上をクリックするとブースト、下をクリックするとカットとして回答します。',
+    graphLabel: 'EQ 回答グラフ（100 Hz～10 kHz、対数スケール）',
+    keyboardHintBoost: 'キーボード: ←/→ 移動（Shift: 大きく）、Enter 回答',
+    keyboardHintMixed: 'キーボード: ←/→ 移動（Shift: 大きく）、↑/↓ ブースト/カット、Enter 回答',
+    shortcutsBoost: 'A 原音、D 適用、Space 再生/停止\nグラフ: ←/→ 周波数の移動（Shift: 大きく）、Enter 回答/次の問題',
+    shortcutsMixed: 'A 原音、D 適用、Space 再生/停止\nグラフ: ←/→ 周波数の移動（Shift: 大きく）、↑/↓ ブースト/カット、Enter 回答/次の問題',
+    resultCorrect: '正解です。{answer}、誤差 {error}',
+    resultWrong: '正解は {answer}、選んだ答えは {pick} です。誤差 {error}、許容範囲 ±{tol} cent',
+    signWrong: 'ブースト/カットの選択を誤ったため 0 点です。',
+    errorCents: '{n} cent',
+    speakers: 'ノートパソコンやスマートフォンのスピーカーでは、低音域の変化が聴き取りにくい場合があります。ヘッドホンの使用をおすすめします。',
+  },
+
   intervalChord: {
     modes: { label: 'トレーニングモード', interval: '音程', chord: 'コード' },
     settingsMenu: '設定メニュー',

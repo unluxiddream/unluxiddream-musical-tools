@@ -16,8 +16,17 @@ function skipKey(e: KeyboardEvent): boolean {
   return e.altKey || e.ctrlKey || e.metaKey || isTextEntry(e.target) || !!document.querySelector('dialog[open]')
 }
 
-/** A/D 비교 버튼과 재생/정지. 세트 진행 중에만 보인다 */
-export function ComparePanel({ api }: { api: CompareApi }) {
+/**
+ * A/D 비교 버튼과 재생/정지. 세트 진행 중에만 보인다.
+ * EQ 대역 맞히기도 같이 쓴다 (sideHint: 버튼 아래 설명만 바꾼다)
+ */
+export function ComparePanel({
+  api,
+  sideHint,
+}: {
+  api: Pick<CompareApi, 'side' | 'playing' | 'choose' | 'toggle'>
+  sideHint?: Record<Side, string>
+}) {
   const t = useStrings().loudnessDiff
   const { choose, toggle } = api
 
@@ -76,7 +85,7 @@ export function ComparePanel({ api }: { api: CompareApi }) {
                       {api.playing ? t.nowPlaying : t.nowStopped}
                     </>
                   ) : (
-                    t.sideHint[k]
+                    (sideHint ?? t.sideHint)[k]
                   )}
                 </span>
               </span>

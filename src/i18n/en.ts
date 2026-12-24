@@ -198,6 +198,27 @@ export const en: Strings = {
     },
   },
 
+  eqBand: {
+    intro: 'Switch between the original (A) and the EQ’d sound (D), and find the EQ’d band on the graph. The EQ’d sound is matched to the original in average loudness.',
+    infoBoost: 'Boost +{gain} dB, Q {q}, range 100 Hz–10 kHz, tolerance ±{tol} cents',
+    infoMixed: 'Boost/cut ±{gain} dB, Q {q} (cut {cutQ}), range 100 Hz–10 kHz, tolerance ±{tol} cents',
+    sideHint: { A: 'No EQ', D: 'EQ applied' },
+    boost: 'Boost',
+    cut: 'Cut',
+    guideBoost: 'Click the boosted band on the graph.',
+    guideMixed: 'Click above the 0 dB line to answer boost, or below it to answer cut.',
+    graphLabel: 'EQ answer graph (100 Hz–10 kHz, log scale)',
+    keyboardHintBoost: 'Keyboard: ←/→ move (Shift: larger steps), Enter submit',
+    keyboardHintMixed: 'Keyboard: ←/→ move (Shift: larger steps), ↑/↓ boost/cut, Enter submit',
+    shortcutsBoost: 'A original, D applied, Space play/stop\nGraph: ←/→ move frequency (Shift: larger steps), Enter submit/next question',
+    shortcutsMixed: 'A original, D applied, Space play/stop\nGraph: ←/→ move frequency (Shift: larger steps), ↑/↓ boost/cut, Enter submit/next question',
+    resultCorrect: 'Correct. {answer}, error {error}',
+    resultWrong: 'The answer was {answer}; you picked {pick}. Error {error}, tolerance ±{tol} cents',
+    signWrong: 'Boost and cut were mixed up, so this question scores 0.',
+    errorCents: '{n} cents',
+    speakers: 'Laptop and phone speakers may not reproduce changes in the low end well. Headphones are recommended.',
+  },
+
   intervalChord: {
     modes: { label: 'Training mode', interval: 'Intervals', chord: 'Chords' },
     settingsMenu: 'Settings menu',

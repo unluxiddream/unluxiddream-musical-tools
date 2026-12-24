@@ -189,6 +189,27 @@ export const ko = {
     },
   },
 
+  eqBand: {
+    intro: '원본(A)과 EQ를 적용한 소리(D)를 번갈아 들으며, EQ가 걸린 대역을 그래프에서 찾으십시오. 적용한 소리는 원본과 평균 음량을 맞춰 두었습니다.',
+    infoBoost: '부스트 +{gain} dB, Q {q}, 출제 범위 100 Hz~10 kHz, 인정 범위 ±{tol} cent',
+    infoMixed: '부스트·컷 ±{gain} dB, Q {q} (컷 {cutQ}), 출제 범위 100 Hz~10 kHz, 인정 범위 ±{tol} cent',
+    sideHint: { A: 'EQ 없음', D: 'EQ 적용' },
+    boost: '부스트',
+    cut: '컷',
+    guideBoost: '부스트된 대역을 그래프에서 클릭하십시오.',
+    guideMixed: '0 dB 선 위를 클릭하면 부스트, 아래를 클릭하면 컷으로 답합니다.',
+    graphLabel: 'EQ 답 입력 그래프 (100 Hz~10 kHz, 로그 스케일)',
+    keyboardHintBoost: '키보드: ←/→ 이동 (Shift: 크게), Enter 제출',
+    keyboardHintMixed: '키보드: ←/→ 이동 (Shift: 크게), ↑/↓ 부스트/컷, Enter 제출',
+    shortcutsBoost: 'A 원본, D 적용, Space 재생/정지\n그래프: ←/→ 주파수 이동 (Shift: 크게), Enter 제출/다음 문제',
+    shortcutsMixed: 'A 원본, D 적용, Space 재생/정지\n그래프: ←/→ 주파수 이동 (Shift: 크게), ↑/↓ 부스트/컷, Enter 제출/다음 문제',
+    resultCorrect: '정답입니다. {answer}, 오차 {error}',
+    resultWrong: '정답은 {answer}, 고른 답은 {pick}입니다. 오차 {error}, 인정 범위 ±{tol} cent',
+    signWrong: '부스트/컷을 잘못 골라 0점입니다.',
+    errorCents: '{n} cent',
+    speakers: '노트북, 휴대폰 스피커는 저음 쪽 변화가 잘 들리지 않을 수 있습니다. 헤드폰 사용을 권장합니다.',
+  },
+
   intervalChord: {
     modes: { label: '훈련 모드', interval: '음정', chord: '코드' },
     settingsMenu: '설정 메뉴',

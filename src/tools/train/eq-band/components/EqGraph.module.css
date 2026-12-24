@@ -1,0 +1,250 @@
+.root {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* 그래프 위 안내: 위를 누르면 부스트, 아래를 누르면 컷 */
+.guide {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.graph {
+  --plot-h: 240px;
+  position: relative;
+  display: grid;
+  grid-template-rows: 30px var(--plot-h) 22px 28px;
+  padding-inline: 2px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.above,
+.labels,
+.below {
+  position: relative;
+  min-width: 0;
+}
+
+.plot {
+  position: relative;
+  border: 1px solid var(--control-line);
+  border-top: 2px solid var(--control-line);
+  background: var(--surface);
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.locked .plot {
+  cursor: default;
+}
+
+.graph:not(.locked) .plot:hover {
+  border-color: var(--accent);
+}
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.svg line,
+.svg path,
+.svg rect {
+  vector-effect: non-scaling-stroke;
+}
+
+.gridMajor {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.gridMinor {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.zero {
+  stroke: var(--control-line);
+  stroke-width: 2;
+}
+
+/* 컷 영역은 살짝 어둡게 */
+.cutZone {
+  fill: color-mix(in srgb, var(--text) 4%, transparent);
+}
+
+.cursorLine {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.previewFill {
+  fill: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.previewLine {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+/* 정답 공개: 인정 범위, 정답 EQ 곡선, 고른 위치 */
+.band {
+  fill: var(--accent-soft);
+}
+
+.answerFill {
+  fill: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.answerLine {
+  fill: none;
+  stroke: var(--accent-ink);
+  stroke-width: 3;
+}
+
+.pickFill {
+  fill: currentColor;
+  fill-opacity: 0.14;
+}
+
+.pickCurve {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-dasharray: 7 4;
+}
+
+.pickDot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border: 2px solid currentColor;
+  background: var(--bg);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+/* 인정 범위 안: 파랑. 정답 곡선(청록)과 겹쳐도 구분되게 */
+.ok {
+  color: #2563c9;
+}
+
+:global(:root[data-theme='dark']) .ok {
+  color: #78a8ff;
+}
+
+.partial {
+  color: var(--partial);
+}
+
+.no {
+  color: var(--wrong);
+}
+
+/* 영역 이름과 게인 눈금 */
+.zoneBoost,
+.zoneCut {
+  position: absolute;
+  left: 8px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-2);
+  pointer-events: none;
+}
+
+.zoneBoost {
+  top: 6px;
+}
+
+.zoneCut {
+  margin-top: 6px;
+}
+
+.dbLabel {
+  position: absolute;
+  right: 6px;
+  translate: 0 -50%;
+  font-size: 0.6875rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.dbZero {
+  translate: 0 -120%;
+  font-weight: 700;
+}
+
+.labels span {
+  position: absolute;
+  top: 3px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.bubble,
+.tag,
+.targetTag {
+  position: absolute;
+  white-space: nowrap;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1;
+  padding: 5px 8px;
+  pointer-events: none;
+}
+
+.bubble {
+  top: 0;
+  background: var(--text);
+  color: var(--bg);
+  z-index: 2;
+}
+
+.tag {
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg);
+  border: 1px solid currentColor;
+  border-left-width: 3px;
+}
+
+.targetTag {
+  top: 4px;
+  background: var(--accent-ink);
+  color: var(--bg);
+}
+
+.hint {
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+@media (hover: none) {
+  .hint {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .graph {
+    --plot-h: 200px;
+  }
+  .labels span {
+    font-size: 0.6875rem;
+  }
+}

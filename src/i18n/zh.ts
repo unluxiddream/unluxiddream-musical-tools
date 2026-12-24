@@ -187,6 +187,27 @@ export const zh: Strings = {
     },
   },
 
+  eqBand: {
+    intro: '交替聆听原声（A）和施加 EQ 后的声音（D），在图表上找出施加了 EQ 的频段。施加 EQ 后的声音已与原声的平均响度对齐。',
+    infoBoost: '提升 +{gain} dB，Q {q}，出题范围 100 Hz~10 kHz，容许范围 ±{tol} cent',
+    infoMixed: '提升·衰减 ±{gain} dB，Q {q}（衰减 {cutQ}），出题范围 100 Hz~10 kHz，容许范围 ±{tol} cent',
+    sideHint: { A: '无 EQ', D: '已施加 EQ' },
+    boost: '提升',
+    cut: '衰减',
+    guideBoost: '请在图表上点击被提升的频段。',
+    guideMixed: '点击 0 dB 线上方即回答提升，点击下方即回答衰减。',
+    graphLabel: 'EQ 答题图表（100 Hz~10 kHz，对数刻度）',
+    keyboardHintBoost: '键盘: ←/→ 移动（Shift: 大幅），Enter 提交',
+    keyboardHintMixed: '键盘: ←/→ 移动（Shift: 大幅），↑/↓ 提升/衰减，Enter 提交',
+    shortcutsBoost: 'A 原声，D 施加，Space 播放/停止\n图表: ←/→ 移动频率（Shift: 大幅），Enter 提交/下一题',
+    shortcutsMixed: 'A 原声，D 施加，Space 播放/停止\n图表: ←/→ 移动频率（Shift: 大幅），↑/↓ 提升/衰减，Enter 提交/下一题',
+    resultCorrect: '正确。{answer}，误差 {error}',
+    resultWrong: '正确答案为 {answer}，你的答案为 {pick}。误差 {error}，容许范围 ±{tol} cent',
+    signWrong: '提升/衰减选错，本题得 0 分。',
+    errorCents: '{n} cent',
+    speakers: '笔记本电脑和手机扬声器可能难以听清低频段的变化，建议使用耳机。',
+  },
+
   intervalChord: {
     modes: { label: '训练模式', interval: '音程', chord: '和弦' },
     settingsMenu: '设置菜单',
