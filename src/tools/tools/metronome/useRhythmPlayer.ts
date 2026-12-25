@@ -24,7 +24,8 @@ export function emptyStats(): TimingStats {
   return { headroomMin: Infinity, headroomAvg: 0, dropped: 0, booked: 0, tickGapMax: 0, visualLagAvg: 0, visualLagMax: 0, latency: 0 }
 }
 
-function outputLatency(ctx: AudioContext): number {
+/** 예약한 소리가 실제로 들리기까지의 지연 (초) */
+export function outputLatency(ctx: AudioContext): number {
   const c = ctx as AudioContext & { outputLatency?: number }
   const out = typeof c.outputLatency === 'number' && Number.isFinite(c.outputLatency) ? c.outputLatency : 0
   const base = typeof ctx.baseLatency === 'number' && Number.isFinite(ctx.baseLatency) ? ctx.baseLatency : 0

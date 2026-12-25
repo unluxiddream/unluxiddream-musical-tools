@@ -128,7 +128,14 @@ const TOOL_LIST: readonly ToolDef[] = [
     subpaths: [{ id: 'dictionary', ready: true }],
   },
   { id: 'voice-leading', group: 'compose', status: 'soon', icon: 'voices', tags: ['화성', '4성부', '병행5도', '이론'] },
-  { id: 'hit-point', group: 'compose', status: 'soon', icon: 'target', tags: ['템포', '영상음악', '타임코드', '싱크'] },
+  {
+    id: 'hit-point',
+    group: 'compose',
+    status: 'ready',
+    icon: 'target',
+    tags: ['템포', '영상음악', '타임코드', '싱크'],
+    Component: lazy(() => import('./tools/hit-point/HitPointTool')),
+  },
 
   { id: 'instrument-range', group: 'instrument', status: 'soon', icon: 'range', tags: ['음역', '이조', '오케스트레이션'] },
   {
